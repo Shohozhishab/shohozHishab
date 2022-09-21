@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Controllers\Admin;
+
+use App\Controllers\BaseController;
+use App\Libraries\Permission;
+use App\Models\Customer_typeModel;
+
+
+class Role_ajax extends BaseController
+{
+
+    protected $customer_typeModel;
+    protected $permission;
+    protected $validation;
+    protected $session;
+    private $module_name = 'Role';
+
+    public function __construct()
+    {
+        $this->customer_typeModel = new Customer_typeModel();
+        $this->permission = new Permission();
+        $this->validation = \Config\Services::validation();
+        $this->session = \Config\Services::session();
+    }
+
+    public function index()
+    {
+        $isLoggedIn = $this->session->isLoggedIn;
+        $role_id = $this->session->role;
+        if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
+            return redirect()->to(site_url('Admin/login'));
+        }else {
+            $shopId = $this->session->shopId;
+            $rolesTable = DB()->table('roles');
+            $data['roles'] = $rolesTable->get()->getResult();
+
+
+            // All Permissions
+            //$perm = array('create','read','update','delete','mod_access');
+            $perm = $this->permission->module_permission_list($role_id, $this->module_name);
+            foreach($perm as $key=>$val){
+                $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
+            }
+            if ($data['mod_access'] == 1) {
+            echo view('Admin/Role/list',$data);
+            }else {
+                echo view('no_permission');
+            }
+        }
+    }
+
+    public function create(){
+        $isLoggedIn = $this->session->isLoggedIn;
+        $role_id = $this->session->role;
+        if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
+            return redirect()->to(site_url('Admin/login'));
+        }else {
+            $shopId = $this->session->shopId;
+            $data['action'] = base_url('Admin/Role/create_action');
+            $data['permission'] = json_decode($this->permission->all_permissions);
+
+
+            // All Permissions
+            //$perm = array('create','read','update','delete','mod_access');
+            $perm = $this->permission->module_permission_list($role_id, $this->module_name);
+            foreach($perm as $key=>$val){
+                $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
+            }
+            if ($data['create'] == 1) {
+                echo view('Admin/Role/create',$data);
+            }else {
+                echo view('no_permission');
+            }
+        }
+    }
+
+    public function update($id){
+        $isLoggedIn = $this->session->isLoggedIn;
+        $role_id = $this->session->role;
+        if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
+            return redirect()->to(site_url('Admin/login'));
+        }else {
+            $shopId = $this->session->shopId;
+            $rolesTable = DB()->table('roles');
+            $data['roles'] = $rolesTable->where('role_id',$id)->get()->getRow();
+            $data['permission'] = json_decode($data['roles']->permission);
+            $data['action'] = base_url('Admin/Role/update_action');
+
+
+            // All Permissions
+            //$perm = array('create','read','update','delete','mod_access');
+            $perm = $this->permission->module_permission_list($role_id, $this->module_name);
+            foreach($perm as $key=>$val){
+                $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
+            }
+            if ($data['update'] == 1) {
+                echo view('Admin/Role/update',$data);
+            }else {
+                echo view('no_permission');
+            }
+        }
+    }
+
+
+
+
+
+
+
+
+}

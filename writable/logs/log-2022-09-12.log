@@ -1,0 +1,230 @@
+CRITICAL - 2022-09-12 00:37:56 --> Undefined variable: button
+in APPPATH\Views\Admin\Transaction\create.php on line 108.
+ 1 APPPATH\Views\Admin\Transaction\create.php(108): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: button', 'APPPATH\\Views\\Admin\\Transaction\\create.php', 108, [...])
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\Transaction\\create.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Transaction/create', [], true)
+ 5 APPPATH\Controllers\Admin\Transaction.php(83): view('Admin/Transaction/create', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->create()
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 00:39:26 --> Undefined variable: button
+in APPPATH\Views\Admin\Transaction\create.php on line 108.
+ 1 APPPATH\Views\Admin\Transaction\create.php(108): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: button', 'APPPATH\\Views\\Admin\\Transaction\\create.php', 108, [...])
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\Transaction\\create.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Transaction/create', [], true)
+ 5 APPPATH\Controllers\Admin\Transaction_ajax.php(78): view('Admin/Transaction/create', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction_ajax->create()
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction_ajax))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 01:11:48 --> Undefined property: App\Controllers\Admin\Transaction::$db
+in APPPATH\Controllers\Admin\Transaction.php on line 127.
+ 1 APPPATH\Controllers\Admin\Transaction.php(127): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Transaction::$db', 'APPPATH\\Controllers\\Admin\\Transaction.php', 127, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->custData()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 01:11:55 --> Undefined property: App\Controllers\Admin\Transaction::$db
+in APPPATH\Controllers\Admin\Transaction.php on line 127.
+ 1 APPPATH\Controllers\Admin\Transaction.php(127): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Transaction::$db', 'APPPATH\\Controllers\\Admin\\Transaction.php', 127, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->custData()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+ERROR - 2022-09-12 01:58:06 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it.
+ in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:171
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php(171): mysqli->real_connect('localhost', 'root', '', 'shohozhishabci4', 3306, '', 0)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(382): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(588): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseBuilder.php(1585): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 C:\xampp\htdocs\shohozhishabci4\app\Libraries\Permission.php(21): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Transaction.php(78): App\Libraries\Permission->module_permission_list('5', 'Transaction')
+#6 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(904): App\Controllers\Admin\Transaction->create()
+#7 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+#8 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(67): CodeIgniter\CodeIgniter->run()
+#10 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it.
+ in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:215
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(382): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(588): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseBuilder.php(1585): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 C:\xampp\htdocs\shohozhishabci4\app\Libraries\Permission.php(21): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Transaction.php(78): App\Libraries\Permission->module_permission_list('5', 'Transaction')
+#5 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(904): App\Controllers\Admin\Transaction->create()
+#6 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+#7 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(67): CodeIgniter\CodeIgniter->run()
+#9 {main}
+CRITICAL - 2022-09-12 01:58:06 --> Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it.
+
+in SYSTEMPATH\Database\BaseConnection.php on line 418.
+ 1 SYSTEMPATH\Database\BaseConnection.php(588): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1585): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `roles`
+WHERE `role_id` = :role_id:', [...], false)
+ 3 APPPATH\Libraries\Permission.php(21): CodeIgniter\Database\BaseBuilder->get()
+ 4 APPPATH\Controllers\Admin\Transaction.php(78): App\Libraries\Permission->module_permission_list('5', 'Transaction')
+ 5 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->create()
+ 6 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 02:06:21 --> Call to a member function select() on null
+in APPPATH\Helpers\Global_helper.php on line 741.
+ 1 APPPATH\Controllers\Admin\Transaction.php(159): checkNagadBalance('600')
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->customer_transaction_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 02:06:28 --> A non-numeric value encountered
+in APPPATH\Controllers\Admin\Transaction.php on line 141.
+ 1 APPPATH\Controllers\Admin\Transaction.php(141): CodeIgniter\Debug\Exceptions->errorHandler(2, 'A non-numeric value encountered', 'APPPATH\\Controllers\\Admin\\Transaction.php', 141, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->customer_transaction_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 02:07:40 --> A non-numeric value encountered
+in APPPATH\Controllers\Admin\Transaction.php on line 141.
+ 1 APPPATH\Controllers\Admin\Transaction.php(141): CodeIgniter\Debug\Exceptions->errorHandler(2, 'A non-numeric value encountered', 'APPPATH\\Controllers\\Admin\\Transaction.php', 141, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->customer_transaction_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 02:08:08 --> Call to a member function select() on null
+in APPPATH\Helpers\Global_helper.php on line 741.
+ 1 APPPATH\Controllers\Admin\Transaction.php(159): checkNagadBalance('400')
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->customer_transaction_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 05:36:58 --> Call to a member function select() on null
+in APPPATH\Helpers\Global_helper.php on line 741.
+ 1 APPPATH\Controllers\Admin\Transaction.php(159): checkNagadBalance('500')
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->customer_transaction_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 08:29:54 --> Undefined property: App\Controllers\Admin\Transaction::$db
+in APPPATH\Controllers\Admin\Transaction.php on line 1726.
+ 1 APPPATH\Controllers\Admin\Transaction.php(1726): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Transaction::$db', 'APPPATH\\Controllers\\Admin\\Transaction.php', 1726, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->vat_pay_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 08:30:01 --> A non-numeric value encountered
+in APPPATH\Controllers\Admin\Transaction.php on line 1694.
+ 1 APPPATH\Controllers\Admin\Transaction.php(1694): CodeIgniter\Debug\Exceptions->errorHandler(2, 'A non-numeric value encountered', 'APPPATH\\Controllers\\Admin\\Transaction.php', 1694, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->vat_pay_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 08:31:24 --> A non-numeric value encountered
+in APPPATH\Controllers\Admin\Transaction.php on line 1694.
+ 1 APPPATH\Controllers\Admin\Transaction.php(1694): CodeIgniter\Debug\Exceptions->errorHandler(2, 'A non-numeric value encountered', 'APPPATH\\Controllers\\Admin\\Transaction.php', 1694, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->vat_pay_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 08:37:49 --> Undefined property: App\Controllers\Admin\Transaction::$db
+in APPPATH\Controllers\Admin\Transaction.php on line 1726.
+ 1 APPPATH\Controllers\Admin\Transaction.php(1726): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Transaction::$db', 'APPPATH\\Controllers\\Admin\\Transaction.php', 1726, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->vat_pay_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 08:37:57 --> A non-numeric value encountered
+in APPPATH\Controllers\Admin\Transaction.php on line 1694.
+ 1 APPPATH\Controllers\Admin\Transaction.php(1694): CodeIgniter\Debug\Exceptions->errorHandler(2, 'A non-numeric value encountered', 'APPPATH\\Controllers\\Admin\\Transaction.php', 1694, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->vat_pay_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 08:38:51 --> Undefined property: App\Controllers\Admin\Transaction::$db
+in APPPATH\Controllers\Admin\Transaction.php on line 1727.
+ 1 APPPATH\Controllers\Admin\Transaction.php(1727): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Transaction::$db', 'APPPATH\\Controllers\\Admin\\Transaction.php', 1727, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->vat_pay_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 08:41:07 --> Undefined property: App\Controllers\Admin\Transaction::$db
+in APPPATH\Controllers\Admin\Transaction.php on line 1824.
+ 1 APPPATH\Controllers\Admin\Transaction.php(1824): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Transaction::$db', 'APPPATH\\Controllers\\Admin\\Transaction.php', 1824, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->vat_pay_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 08:41:14 --> A non-numeric value encountered
+in APPPATH\Controllers\Admin\Transaction.php on line 1695.
+ 1 APPPATH\Controllers\Admin\Transaction.php(1695): CodeIgniter\Debug\Exceptions->errorHandler(2, 'A non-numeric value encountered', 'APPPATH\\Controllers\\Admin\\Transaction.php', 1695, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->vat_pay_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 08:41:42 --> Undefined property: App\Controllers\Admin\Transaction::$db
+in APPPATH\Controllers\Admin\Transaction.php on line 1824.
+ 1 APPPATH\Controllers\Admin\Transaction.php(1824): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Transaction::$db', 'APPPATH\\Controllers\\Admin\\Transaction.php', 1824, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction->vat_pay_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 09:10:15 --> Trying to get property 'customer_id' of non-object
+in APPPATH\Views\Admin\Transaction\read.php on line 38.
+ 1 APPPATH\Views\Admin\Transaction\read.php(38): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'customer_id\' of non-object', 'APPPATH\\Views\\Admin\\Transaction\\read.php', 38, [...])
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\Transaction\\read.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Transaction/read', [], true)
+ 5 APPPATH\Controllers\Admin\Transaction_ajax.php(139): view('Admin/Transaction/read', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction_ajax->read('1')
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction_ajax))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 09:10:22 --> Trying to get property 'customer_id' of non-object
+in APPPATH\Views\Admin\Transaction\read.php on line 38.
+ 1 APPPATH\Views\Admin\Transaction\read.php(38): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'customer_id\' of non-object', 'APPPATH\\Views\\Admin\\Transaction\\read.php', 38, [...])
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\Transaction\\read.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Transaction/read', [], true)
+ 5 APPPATH\Controllers\Admin\Transaction_ajax.php(139): view('Admin/Transaction/read', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction_ajax->read('1')
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction_ajax))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 09:10:30 --> Trying to get property 'customer_id' of non-object
+in APPPATH\Views\Admin\Transaction\read.php on line 38.
+ 1 APPPATH\Views\Admin\Transaction\read.php(38): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'customer_id\' of non-object', 'APPPATH\\Views\\Admin\\Transaction\\read.php', 38, [...])
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\Transaction\\read.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Transaction/read', [], true)
+ 5 APPPATH\Controllers\Admin\Transaction_ajax.php(139): view('Admin/Transaction/read', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Transaction_ajax->read('1')
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Transaction_ajax))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 23:23:18 --> Call to a member function select_sum() on null
+in APPPATH\Helpers\Global_helper.php on line 917.
+ 1 APPPATH\Controllers\Admin\Ledger_bank.php(74): get_total('ledger_bank', 'amount', 'Dr.', 'bank_id', '1')
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Ledger_bank->search_bankLedg()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Ledger_bank))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 23:23:53 --> Call to a member function select_sum() on null
+in APPPATH\Helpers\Global_helper.php on line 917.
+ 1 APPPATH\Controllers\Admin\Ledger_bank.php(74): get_total('ledger_bank', 'amount', 'Dr.', 'bank_id', '1')
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Ledger_bank->search_bankLedg()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Ledger_bank))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-12 23:24:00 --> Call to a member function select_sum() on null
+in APPPATH\Helpers\Global_helper.php on line 917.
+ 1 APPPATH\Controllers\Admin\Ledger_bank.php(74): get_total('ledger_bank', 'amount', 'Dr.', 'bank_id', null)
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Ledger_bank->search_bankLedg()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Ledger_bank))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()

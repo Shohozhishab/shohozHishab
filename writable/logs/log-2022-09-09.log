@@ -1,0 +1,11 @@
+CRITICAL - 2022-09-09 23:20:30 --> Undefined variable: bank_id
+in APPPATH\Views\Admin\Purchase\existing_product.php on line 93.
+ 1 APPPATH\Views\Admin\Purchase\existing_product.php(93): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: bank_id', 'APPPATH\\Views\\Admin\\Purchase\\existing_product.php', 93, [...])
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\Purchase\\existing_product.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Purchase/existing_product', [], true)
+ 5 APPPATH\Controllers\Admin\Purchase.php(224): view('Admin/Purchase/existing_product', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Purchase->existing_product()
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Purchase))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()

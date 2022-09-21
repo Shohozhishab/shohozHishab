@@ -1,0 +1,137 @@
+CRITICAL - 2022-09-07 00:01:54 --> Call to undefined function form_error()
+in APPPATH\Views\Admin\User\update.php on line 54.
+ 1 SYSTEMPATH\View\View.php(213): include()
+ 2 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/User/update', [], true)
+ 4 APPPATH\Controllers\Admin\User.php(138): view('Admin/User/update', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\User->update('6')
+ 6 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\User))
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-07 01:03:07 --> Undefined property: App\Controllers\Admin\User_ajax::$usersModel
+in APPPATH\Controllers\Admin\User_ajax.php on line 83.
+ 1 APPPATH\Controllers\Admin\User_ajax.php(83): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\User_ajax::$usersModel', 'APPPATH\\Controllers\\Admin\\User_ajax.php', 83, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\User_ajax->update('6')
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\User_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-07 01:03:11 --> Undefined property: App\Controllers\Admin\User_ajax::$usersModel
+in APPPATH\Controllers\Admin\User_ajax.php on line 83.
+ 1 APPPATH\Controllers\Admin\User_ajax.php(83): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\User_ajax::$usersModel', 'APPPATH\\Controllers\\Admin\\User_ajax.php', 83, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\User_ajax->update('6')
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\User_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-07 01:23:20 --> Undefined property: stdClass::$role
+in APPPATH\Views\Admin\User\view.php on line 48.
+ 1 APPPATH\Views\Admin\User\view.php(48): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: stdClass::$role', 'APPPATH\\Views\\Admin\\User\\view.php', 48, [...])
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\User\\view.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/User/view', [], true)
+ 5 APPPATH\Controllers\Admin\User_ajax.php(118): view('Admin/User/view', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\User_ajax->view('5')
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\User_ajax))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-07 01:23:27 --> Undefined property: stdClass::$role
+in APPPATH\Views\Admin\User\view.php on line 48.
+ 1 APPPATH\Views\Admin\User\view.php(48): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: stdClass::$role', 'APPPATH\\Views\\Admin\\User\\view.php', 48, [...])
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\User\\view.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/User/view', [], true)
+ 5 APPPATH\Controllers\Admin\User_ajax.php(118): view('Admin/User/view', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\User_ajax->view('5')
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\User_ajax))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-07 06:20:25 --> Undefined property: App\Controllers\Admin\Brand::$crop
+in APPPATH\Controllers\Admin\Brand.php on line 113.
+ 1 APPPATH\Controllers\Admin\Brand.php(113): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Brand::$crop', 'APPPATH\\Controllers\\Admin\\Brand.php', 113, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Brand->create_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Brand))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-07 06:32:40 --> Undefined variable: brandTable
+in APPPATH\Controllers\Admin\Brand_ajax.php on line 80.
+ 1 APPPATH\Controllers\Admin\Brand_ajax.php(80): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: brandTable', 'APPPATH\\Controllers\\Admin\\Brand_ajax.php', 80, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Brand_ajax->update('1')
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Brand_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-07 06:32:46 --> Undefined variable: brandTable
+in APPPATH\Controllers\Admin\Brand_ajax.php on line 80.
+ 1 APPPATH\Controllers\Admin\Brand_ajax.php(80): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: brandTable', 'APPPATH\\Controllers\\Admin\\Brand_ajax.php', 80, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Brand_ajax->update('1')
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Brand_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+ERROR - 2022-09-07 06:37:03 --> mysqli_sql_exception: Duplicate entry '1' for key 'PRIMARY' in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:292
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php(292): mysqli->query('INSERT INTO `br...', 0)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `br...')
+#2 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(620): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `br...')
+#3 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseBuilder.php(1916): CodeIgniter\Database\BaseConnection->query('INSERT INTO `br...', Array, false)
+#4 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Brand.php(196): CodeIgniter\Database\BaseBuilder->insert(Array)
+#5 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(904): App\Controllers\Admin\Brand->update_action()
+#6 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Brand))
+#7 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(67): CodeIgniter\CodeIgniter->run()
+#9 {main}
+CRITICAL - 2022-09-07 06:37:03 --> Duplicate entry '1' for key 'PRIMARY'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 292.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(292): mysqli->query('INSERT INTO `brand` (`brand_id`, `name`, `updatedBy`) VALUES (\'1\', \'Yo! Brand\', \'5\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `brand` (`brand_id`, `name`, `updatedBy`) VALUES (\'1\', \'Yo! Brand\', \'5\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(620): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `brand` (`brand_id`, `name`, `updatedBy`) VALUES (\'1\', \'Yo! Brand\', \'5\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1916): CodeIgniter\Database\BaseConnection->query('INSERT INTO `brand` (`brand_id`, `name`, `updatedBy`) VALUES (:brand_id.1:, :name:, :updatedBy:)', [...], false)
+ 5 APPPATH\Controllers\Admin\Brand.php(196): CodeIgniter\Database\BaseBuilder->insert([...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Brand->update_action()
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Brand))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-07 07:01:57 --> Call to a member function get_where() on null
+in APPPATH\Helpers\Global_helper.php on line 202.
+ 1 APPPATH\Views\Admin\Product_category\create.php(37): subCategoryListOption('ROOTPATH\\public_html', 'product_category', 'product_category')
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\Product_category\\create.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Product_category/create', [], true)
+ 5 APPPATH\Controllers\Admin\Product_category.php(74): view('Admin/Product_category/create', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Product_category->create()
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Product_category))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+ERROR - 2022-09-07 08:15:33 --> mysqli_sql_exception: Unknown column 'createdBy' in 'field list' in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:292
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php(292): mysqli->query('INSERT INTO `st...', 0)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `st...')
+#2 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(620): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `st...')
+#3 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseBuilder.php(1916): CodeIgniter\Database\BaseConnection->query('INSERT INTO `st...', Array, false)
+#4 C:\xampp\htdocs\shohozhishabci4\system\Model.php(278): CodeIgniter\Database\BaseBuilder->insert()
+#5 C:\xampp\htdocs\shohozhishabci4\system\BaseModel.php(738): CodeIgniter\Model->doInsert(Array)
+#6 C:\xampp\htdocs\shohozhishabci4\system\Model.php(666): CodeIgniter\BaseModel->insert(Array, true)
+#7 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Stores.php(103): CodeIgniter\Model->insert(Array)
+#8 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(904): App\Controllers\Admin\Stores->create_action()
+#9 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Stores))
+#10 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(67): CodeIgniter\CodeIgniter->run()
+#12 {main}
+CRITICAL - 2022-09-07 08:15:33 --> Unknown column 'createdBy' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 292.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(292): mysqli->query('INSERT INTO `stores` (`name`, `description`, `sch_id`, `createdBy`, `createdDtm`) VALUES (\'Test Stores \', \'sdfsdfsdfds\', \'5\', \'5\', \'2022-09-07 08:15:33\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `stores` (`name`, `description`, `sch_id`, `createdBy`, `createdDtm`) VALUES (\'Test Stores \', \'sdfsdfsdfds\', \'5\', \'5\', \'2022-09-07 08:15:33\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(620): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `stores` (`name`, `description`, `sch_id`, `createdBy`, `createdDtm`) VALUES (\'Test Stores \', \'sdfsdfsdfds\', \'5\', \'5\', \'2022-09-07 08:15:33\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1916): CodeIgniter\Database\BaseConnection->query('INSERT INTO `stores` (`name`, `description`, `sch_id`, `createdBy`, `createdDtm`) VALUES (:name:, :description:, :sch_id:, :createdBy:, :createdDtm:)', [...], false)
+ 5 SYSTEMPATH\Model.php(278): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(738): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(666): CodeIgniter\BaseModel->insert([...], true)
+ 8 APPPATH\Controllers\Admin\Stores.php(103): CodeIgniter\Model->insert([...])
+ 9 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Stores->create_action()
+10 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Stores))
+11 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-07 23:31:09 --> Undefined index: type_id
+in APPPATH\Controllers\Admin\Purchase.php on line 118.
+ 1 APPPATH\Controllers\Admin\Purchase.php(118): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined index: type_id', 'APPPATH\\Controllers\\Admin\\Purchase.php', 118, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Purchase->create_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Purchase))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()

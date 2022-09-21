@@ -1,0 +1,15 @@
+
+#example1_filter{
+    float: right;
+}
+#example1_paginate{
+    float: right;
+}
+
+.head-cash{
+    position: absolute;
+    left: 60px;
+    top: 10px;
+    color: #ffffff;
+    font-size: 18px;
+}

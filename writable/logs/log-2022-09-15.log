@@ -1,0 +1,99 @@
+CRITICAL - 2022-09-15 01:02:49 --> Undefined index: Closing
+in APPPATH\Libraries\Permission.php on line 23.
+ 1 APPPATH\Libraries\Permission.php(23): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined index: Closing', 'APPPATH\\Libraries\\Permission.php', 23, [...])
+ 2 APPPATH\Controllers\Admin\Closing_ajax.php(42): App\Libraries\Permission->module_permission_list('5', 'Closing')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing_ajax->index()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing_ajax))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-15 01:03:01 --> Undefined index: Closing
+in APPPATH\Libraries\Permission.php on line 23.
+ 1 APPPATH\Libraries\Permission.php(23): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined index: Closing', 'APPPATH\\Libraries\\Permission.php', 23, [...])
+ 2 APPPATH\Controllers\Admin\Closing_ajax.php(42): App\Libraries\Permission->module_permission_list('5', 'Closing')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing_ajax->index()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing_ajax))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-15 01:03:35 --> Undefined index: Closing
+in APPPATH\Libraries\Permission.php on line 23.
+ 1 APPPATH\Libraries\Permission.php(23): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined index: Closing', 'APPPATH\\Libraries\\Permission.php', 23, [...])
+ 2 APPPATH\Controllers\Admin\Closing_ajax.php(42): App\Libraries\Permission->module_permission_list('5', 'Closing')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing_ajax->index()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing_ajax))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-15 01:03:36 --> Undefined index: Closing
+in APPPATH\Libraries\Permission.php on line 23.
+ 1 APPPATH\Libraries\Permission.php(23): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined index: Closing', 'APPPATH\\Libraries\\Permission.php', 23, [...])
+ 2 APPPATH\Controllers\Admin\Closing_ajax.php(42): App\Libraries\Permission->module_permission_list('5', 'Closing')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing_ajax->index()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing_ajax))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-15 01:04:31 --> Undefined variable: data
+in APPPATH\Controllers\Admin\Closing_ajax.php on line 41.
+ 1 APPPATH\Controllers\Admin\Closing_ajax.php(41): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: data', 'APPPATH\\Controllers\\Admin\\Closing_ajax.php', 41, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing_ajax->index()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-15 01:05:33 --> Call to a member function from() on null
+in APPPATH\Helpers\Global_helper.php on line 991.
+ 1 APPPATH\Views\Admin\Closing\list.php(34): shop_opening_status()
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\Closing\\list.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Closing/list', [], true)
+ 5 APPPATH\Controllers\Admin\Closing.php(43): view('Admin/Closing/list', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->index()
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-15 01:06:26 --> Call to undefined method CodeIgniter\Database\MySQLi\Result::row()
+in APPPATH\Helpers\Global_helper.php on line 992.
+ 1 APPPATH\Views\Admin\Closing\list.php(34): shop_opening_status()
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\Closing\\list.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Closing/list', [], true)
+ 5 APPPATH\Controllers\Admin\Closing.php(43): view('Admin/Closing/list', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->index()
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-15 07:46:10 --> Invalid file: Admin/Closing/expense.php
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 33.
+ 1 SYSTEMPATH\View\View.php(201): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Closing/expense.php')
+ 2 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Closing/expense', [], true)
+ 3 APPPATH\Controllers\Admin\Closing_ajax.php(166): view('Admin/Closing/expense', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing_ajax->expense()
+ 5 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing_ajax))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-15 07:46:13 --> Invalid file: Admin/Closing/expense.php
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 33.
+ 1 SYSTEMPATH\View\View.php(201): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Closing/expense.php')
+ 2 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Closing/expense', [], true)
+ 3 APPPATH\Controllers\Admin\Closing_ajax.php(166): view('Admin/Closing/expense', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing_ajax->expense()
+ 5 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing_ajax))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-15 07:46:19 --> Invalid file: Admin/Closing/expense.php
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 33.
+ 1 SYSTEMPATH\View\View.php(201): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Closing/expense.php')
+ 2 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Closing/expense', [], true)
+ 3 APPPATH\Controllers\Admin\Closing_ajax.php(166): view('Admin/Closing/expense', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing_ajax->expense()
+ 5 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing_ajax))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-15 08:23:17 --> Undefined variable: cart
+in APPPATH\Views\Admin\Closing\products.php on line 139.
+ 1 APPPATH\Views\Admin\Closing\products.php(139): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: cart', 'APPPATH\\Views\\Admin\\Closing\\products.php', 139, [...])
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\Closing\\products.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Closing/products', [], true)
+ 5 APPPATH\Controllers\Admin\Closing.php(937): view('Admin/Closing/products', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->products()
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()

@@ -1,0 +1,164 @@
+CRITICAL - 2022-09-21 00:00:45 --> Undefined property: App\Controllers\Admin\Previous_data_show::$db
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 274.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(274): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Previous_data_show::$db', 'APPPATH\\Controllers\\Admin\\Previous_data_show.php', 274, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->customer()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 00:00:55 --> Undefined property: App\Controllers\Admin\Previous_data_show::$db
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 274.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(274): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Previous_data_show::$db', 'APPPATH\\Controllers\\Admin\\Previous_data_show.php', 274, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->customer()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 00:01:02 --> Undefined property: App\Controllers\Admin\Previous_data_show::$db
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 274.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(274): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Previous_data_show::$db', 'APPPATH\\Controllers\\Admin\\Previous_data_show.php', 274, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->customer()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 00:01:30 --> Trying to get property 'customer_name' of non-object
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 283.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(283): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'customer_name\' of non-object', 'APPPATH\\Controllers\\Admin\\Previous_data_show.php', 283, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->customer()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+ERROR - 2022-09-21 00:06:39 --> mysqli_sql_exception: Unknown database 'shohoz_backup_' in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:292
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php(292): mysqli->query('use shohoz_back...', 0)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('use shohoz_back...')
+#2 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(620): CodeIgniter\Database\BaseConnection->simpleQuery('use shohoz_back...')
+#3 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Previous_data_show.php(101): CodeIgniter\Database\BaseConnection->query('use shohoz_back...')
+#4 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->data()
+#5 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+#6 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(67): CodeIgniter\CodeIgniter->run()
+#8 {main}
+CRITICAL - 2022-09-21 00:06:39 --> Unknown database 'shohoz_backup_'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 292.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(292): mysqli->query('use shohoz_backup_', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('use shohoz_backup_')
+ 3 SYSTEMPATH\Database\BaseConnection.php(620): CodeIgniter\Database\BaseConnection->simpleQuery('use shohoz_backup_')
+ 4 APPPATH\Controllers\Admin\Previous_data_show.php(101): CodeIgniter\Database\BaseConnection->query('use shohoz_backup_')
+ 5 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->data()
+ 6 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 01:21:05 --> Call to undefined method CodeIgniter\Database\MySQLi\Connection::get_where()
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 631.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->suppliers_ledger()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+ERROR - 2022-09-21 05:21:15 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it.
+ in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:171
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php(171): mysqli->real_connect('localhost', 'root', '', 'shohozhishabci4', 3306, '', 0)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(382): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\xampp\htdocs\shohozhishabci4\system\Database\Database.php(67): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\xampp\htdocs\shohozhishabci4\system\Database\Config.php(105): CodeIgniter\Database\Database->loadForge(Object(CodeIgniter\Database\MySQLi\Connection))
+#4 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Previous_data_show.php(26): CodeIgniter\Database\Config::forge()
+#5 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(866): App\Controllers\Admin\Previous_data_show->__construct()
+#6 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(448): CodeIgniter\CodeIgniter->createController()
+#7 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(67): CodeIgniter\CodeIgniter->run()
+#9 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it.
+ in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:215
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(382): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\Database.php(67): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\shohozhishabci4\system\Database\Config.php(105): CodeIgniter\Database\Database->loadForge(Object(CodeIgniter\Database\MySQLi\Connection))
+#3 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Previous_data_show.php(26): CodeIgniter\Database\Config::forge()
+#4 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(866): App\Controllers\Admin\Previous_data_show->__construct()
+#5 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(448): CodeIgniter\CodeIgniter->createController()
+#6 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(67): CodeIgniter\CodeIgniter->run()
+#8 {main}
+CRITICAL - 2022-09-21 05:21:15 --> Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it.
+
+in SYSTEMPATH\Database\BaseConnection.php on line 418.
+ 1 SYSTEMPATH\Database\Database.php(67): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\Config.php(105): CodeIgniter\Database\Database->loadForge(Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 APPPATH\Controllers\Admin\Previous_data_show.php(26): CodeIgniter\Database\Config::forge()
+ 4 SYSTEMPATH\CodeIgniter.php(866): App\Controllers\Admin\Previous_data_show->__construct()
+ 5 SYSTEMPATH\CodeIgniter.php(448): CodeIgniter\CodeIgniter->createController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 05:21:15 --> Uncaught ErrorException: print_r(): Property access is not allowed yet in C:\xampp\htdocs\shohozhishabci4\app\Views\errors\html\error_exception.php:96
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'print_r(): Prop...', 'C:\\xampp\\htdocs...', 96, Array)
+#1 C:\xampp\htdocs\shohozhishabci4\app\Views\errors\html\error_exception.php(96): print_r(Object(CodeIgniter\Database\MySQLi\Connection), true)
+#2 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(251): include('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(254): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(138): CodeIgniter\Debug\Exceptions->render(Object(CodeIgniter\Database\Exceptions\DatabaseException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(CodeIgniter\Database\Exceptions\DatabaseException))
+#6 {main}
+  thrown
+in APPPATH\Views\errors\html\error_exception.php on line 96.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2022-09-21 06:20:10 --> Undefined property: App\Controllers\Admin\Previous_data_show::$db
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 1114.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(1114): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Previous_data_show::$db', 'APPPATH\\Controllers\\Admin\\Previous_data_show.php', 1114, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->vat_ledger()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 06:20:15 --> Undefined property: App\Controllers\Admin\Previous_data_show::$db
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 1114.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(1114): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Previous_data_show::$db', 'APPPATH\\Controllers\\Admin\\Previous_data_show.php', 1114, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->vat_ledger()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 06:20:45 --> Undefined property: App\Controllers\Admin\Previous_data_show::$db
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 1114.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(1114): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Previous_data_show::$db', 'APPPATH\\Controllers\\Admin\\Previous_data_show.php', 1114, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->vat_ledger()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 06:20:53 --> Undefined property: App\Controllers\Admin\Previous_data_show::$db
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 1114.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(1114): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Previous_data_show::$db', 'APPPATH\\Controllers\\Admin\\Previous_data_show.php', 1114, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->vat_ledger()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 06:21:29 --> Call to undefined method CodeIgniter\Database\MySQLi\Connection::get_where()
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 1364.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->invoice()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 06:39:50 --> Undefined property: App\Controllers\Admin\Previous_data_show::$input
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 1450.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(1450): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Previous_data_show::$input', 'APPPATH\\Controllers\\Admin\\Previous_data_show.php', 1450, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->store()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 06:39:59 --> Undefined property: App\Controllers\Admin\Previous_data_show::$input
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 1450.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(1450): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Admin\\Previous_data_show::$input', 'APPPATH\\Controllers\\Admin\\Previous_data_show.php', 1450, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->store()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 06:40:34 --> Call to undefined method CodeIgniter\Database\MySQLi\Connection::select()
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 1521.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->sale()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-21 06:49:00 --> Call to undefined method CodeIgniter\Database\MySQLi\Connection::select_sum()
+in APPPATH\Controllers\Admin\Previous_data_show.php on line 2021.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->oweAmount()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()

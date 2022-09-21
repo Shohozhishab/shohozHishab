@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Controllers\Admin;
+
+use App\Controllers\BaseController;
+use App\Libraries\Permission;
+
+
+class Bank_deposit_ajax extends BaseController
+{
+
+    protected $permission;
+    protected $validation;
+    protected $session;
+    protected $crop;
+    private $module_name = 'Bank_deposit';
+
+    public function __construct()
+    {
+        $this->permission = new Permission();
+        $this->validation = \Config\Services::validation();
+        $this->session = \Config\Services::session();
+        $this->crop = \Config\Services::image();
+    }
+
+    public function index()
+    {
+        $isLoggedIn = $this->session->isLoggedIn;
+        $role_id = $this->session->role;
+        if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
+            return redirect()->to(site_url('Admin/login'));
+        } else {
+            $shopId = $this->session->shopId;
+            $bank_depositTable = DB()->table('bank_deposit');
+            $data['bank_deposit'] = $bank_depositTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+
+            $bank = DB()->table('bank');
+            $data['bank'] = $bank->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+
+            // All Permissions
+            //$perm = array('create','read','update','delete','mod_access');
+            $perm = $this->permission->module_permission_list($role_id, $this->module_name);
+            foreach ($perm as $key => $val) {
+                $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
+            }
+            if ($data['mod_access'] == 1) {
+                echo view('Admin/Bank_deposit/list', $data);
+            } else {
+                echo view('no_permission');
+            }
+        }
+    }
+
+    public function create()
+    {
+        $isLoggedIn = $this->session->isLoggedIn;
+        $role_id = $this->session->role;
+        if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
+            return redirect()->to(site_url('Admin/login'));
+        } else {
+            $shopId = $this->session->shopId;
+            $data['action'] = base_url('Admin/Bank_deposit/create_action');
+
+
+            // All Permissions
+            //$perm = array('create','read','update','delete','mod_access');
+            $perm = $this->permission->module_permission_list($role_id, $this->module_name);
+            foreach ($perm as $key => $val) {
+                $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
+            }
+            if ($data['mod_access'] == 1) {
+                echo view('Admin/Bank_deposit/create', $data);
+            } else {
+                echo view('no_permission');
+            }
+        }
+    }
+
+
+
+
+
+
+
+}

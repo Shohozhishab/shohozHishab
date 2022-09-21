@@ -1,0 +1,166 @@
+CRITICAL - 2022-09-16 23:32:26 --> fopen(C:\xampp\htdocs\shohozhishabci4\public_html\/csvfile1663389146_75d615c471f8755a5b34.xlsx): failed to open stream: Permission denied
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(C:\\xampp\\htdocs\\shohozhishabci4\\public_html\\/csvfile1663389146_75d615c471f8755a5b34.xlsx): failed to open stream: Permission denied', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('FCPATH\\csvfile1663389146_75d615c471f8755a5b34.xlsx', 'r')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:33:04 --> fopen(C:\xampp\htdocs\shohozhishabci4\public_html\/csvfile1663389184_b8ce78e799ee0bf67afe.xlsx): failed to open stream: Permission denied
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(C:\\xampp\\htdocs\\shohozhishabci4\\public_html\\/csvfile1663389184_b8ce78e799ee0bf67afe.xlsx): failed to open stream: Permission denied', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('FCPATH\\csvfile1663389184_b8ce78e799ee0bf67afe.xlsx', 'r')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:34:46 --> fopen(C:\xampp\htdocs\shohozhishabci4\public_html\/csvfile/1663389285_3e8e41a4d0c3599c6a67.xlsx): failed to open stream: Permission denied
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(C:\\xampp\\htdocs\\shohozhishabci4\\public_html\\/csvfile/1663389285_3e8e41a4d0c3599c6a67.xlsx): failed to open stream: Permission denied', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('FCPATH\\csvfile\\1663389285_3e8e41a4d0c3599c6a67.xlsx', 'r')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:37:12 --> fopen(C:\xampp\htdocs\shohozhishabci4\public_html\/csvfile/): failed to open stream: No such file or directory
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(C:\\xampp\\htdocs\\shohozhishabci4\\public_html\\/csvfile/): failed to open stream: No such file or directory', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('FCPATH\\csvfile', 'r')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:39:31 --> fopen(../public/csvfile/1663389571_931672117b12e87b2edc.xlsx): failed to open stream: No such file or directory
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(../public/csvfile/1663389571_931672117b12e87b2edc.xlsx): failed to open stream: No such file or directory', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('../public/csvfile/1663389571_931672117b12e87b2edc.xlsx', 'r')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:40:16 --> fopen(../public/csvfile/1663389616_863db46d7d6fdf02f030.xlsx): failed to open stream: Permission denied
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(../public/csvfile/1663389616_863db46d7d6fdf02f030.xlsx): failed to open stream: Permission denied', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('ROOTPATH\\public\\csvfile\\1663389616_863db46d7d6fdf02f030.xlsx', 'r')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:40:25 --> fopen(../public/csvfile/1663389625_a515ff56f0a5747ba682.xlsx): failed to open stream: Permission denied
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(../public/csvfile/1663389625_a515ff56f0a5747ba682.xlsx): failed to open stream: Permission denied', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('ROOTPATH\\public\\csvfile\\1663389625_a515ff56f0a5747ba682.xlsx', 'r')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:40:41 --> fopen(../public/csvfile/1663389641_341559baf6281e676052.xlsx): failed to open stream: No such file or directory
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(../public/csvfile/1663389641_341559baf6281e676052.xlsx): failed to open stream: No such file or directory', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('../public/csvfile/1663389641_341559baf6281e676052.xlsx', 'r')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:40:54 --> fopen(../public/csvfile/1663389654_f89c4be4727ef0d08c09.xlsx): failed to open stream: No such file or directory
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(../public/csvfile/1663389654_f89c4be4727ef0d08c09.xlsx): failed to open stream: No such file or directory', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('../public/csvfile/1663389654_f89c4be4727ef0d08c09.xlsx', 'r')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:43:45 --> fopen(C:\xampp\htdocs\shohozhishabci4\public_html\/csvfile/1663389825_86c52dff70759bf6cc6f.xlsx): failed to open stream: Permission denied
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(C:\\xampp\\htdocs\\shohozhishabci4\\public_html\\/csvfile/1663389825_86c52dff70759bf6cc6f.xlsx): failed to open stream: Permission denied', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('FCPATH\\csvfile\\1663389825_86c52dff70759bf6cc6f.xlsx', 'r')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:44:50 --> fopen(C:\xampp\htdocs\shohozhishabci4\public_html\/csvfile/1663389890_f32ec122299d1317f5b0.xlsx): failed to open stream: Permission denied
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(C:\\xampp\\htdocs\\shohozhishabci4\\public_html\\/csvfile/1663389890_f32ec122299d1317f5b0.xlsx): failed to open stream: Permission denied', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('FCPATH\\csvfile\\1663389890_f32ec122299d1317f5b0.xlsx', 'w')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:45:04 --> fopen(C:\xampp\htdocs\shohozhishabci4\public_html\/csvfile/1663389904_df261942487c129c04a0.xlsx): failed to open stream: Permission denied
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(C:\\xampp\\htdocs\\shohozhishabci4\\public_html\\/csvfile/1663389904_df261942487c129c04a0.xlsx): failed to open stream: Permission denied', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('FCPATH\\csvfile\\1663389904_df261942487c129c04a0.xlsx', 'w')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:46:36 --> fopen(C:\xampp\htdocs\shohozhishabci4\public_html\/csvfile/1663389996_1e5ef0b7b502f0c294ec.xlsx): failed to open stream: Permission denied
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(C:\\xampp\\htdocs\\shohozhishabci4\\public_html\\/csvfile/1663389996_1e5ef0b7b502f0c294ec.xlsx): failed to open stream: Permission denied', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('FCPATH\\csvfile\\1663389996_1e5ef0b7b502f0c294ec.xlsx', 'r+')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:46:49 --> fopen(C:\xampp\htdocs\shohozhishabci4\public_html\/csvfile/1663390009_364aff784a4366a66ef6.xlsx): failed to open stream: Permission denied
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(C:\\xampp\\htdocs\\shohozhishabci4\\public_html\\/csvfile/1663390009_364aff784a4366a66ef6.xlsx): failed to open stream: Permission denied', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('FCPATH\\csvfile\\1663390009_364aff784a4366a66ef6.xlsx', 'r+')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:48:14 --> fopen(C:\xampp\htdocs\shohozhishabci4\public_html\/csvfile/1663390094_625951195c79c8056e38.xlsx): failed to open stream: Permission denied
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(C:\\xampp\\htdocs\\shohozhishabci4\\public_html\\/csvfile/1663390094_625951195c79c8056e38.xlsx): failed to open stream: Permission denied', 'APPPATH\\Controllers\\Admin\\Closing.php', 467, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(467): fopen('FCPATH\\csvfile\\1663390094_625951195c79c8056e38.xlsx', 'r+')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:51:28 --> Call to undefined function App\Controllers\Admin\write_file()
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:52:31 --> Call to undefined function App\Controllers\Admin\write_file()
+in APPPATH\Controllers\Admin\Closing.php on line 467.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:53:50 --> Call to undefined function App\Controllers\Admin\write_file()
+in APPPATH\Controllers\Admin\Closing.php on line 468.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:53:54 --> Call to undefined function App\Controllers\Admin\write_file()
+in APPPATH\Controllers\Admin\Closing.php on line 468.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:54:10 --> Call to undefined function App\Controllers\Admin\write_file()
+in APPPATH\Controllers\Admin\Closing.php on line 468.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:54:50 --> fgetcsv() expects parameter 1 to be resource, bool given
+in APPPATH\Controllers\Admin\Closing.php on line 474.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fgetcsv() expects parameter 1 to be resource, bool given', 'APPPATH\\Controllers\\Admin\\Closing.php', 474, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(474): fgetcsv(false, 1000, ',')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-16 23:55:28 --> fopen(C:\xampp\htdocs\shohozhishabci4\public_html\/csvfile/1663390528_6647f7e8d6f74fe09a98.xlsx): failed to open stream: Permission denied
+in APPPATH\Controllers\Admin\Closing.php on line 468.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fopen(C:\\xampp\\htdocs\\shohozhishabci4\\public_html\\/csvfile/1663390528_6647f7e8d6f74fe09a98.xlsx): failed to open stream: Permission denied', 'APPPATH\\Controllers\\Admin\\Closing.php', 468, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(468): fopen('FCPATH\\csvfile\\1663390528_6647f7e8d6f74fe09a98.xlsx', 'r+')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()

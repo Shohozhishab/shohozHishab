@@ -1,0 +1,449 @@
+<?php
+
+namespace App\Controllers\Admin;
+
+use App\Controllers\BaseController;
+use App\Libraries\Permission;
+use App\Models\Customer_typeModel;
+use App\Models\CustomersModel;
+
+
+class Customers extends BaseController
+{
+
+    protected $customersModel;
+    protected $customer_typeModel;
+    protected $permission;
+    protected $validation;
+    protected $session;
+    protected $crop;
+    private $module_name = 'Customers';
+
+    public function __construct()
+    {
+        $this->customersModel = new CustomersModel();
+        $this->customer_typeModel = new Customer_typeModel();
+        $this->permission = new Permission();
+        $this->validation = \Config\Services::validation();
+        $this->session = \Config\Services::session();
+        $this->crop = \Config\Services::image();
+    }
+
+    public function index()
+    {
+        $isLoggedIn = $this->session->isLoggedIn;
+        $role_id = $this->session->role;
+        if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
+            return redirect()->to(site_url('Admin/login'));
+        }else {
+            $shopId = $this->session->shopId;
+            $data['customer'] = $this->customersModel->where('sch_id',$shopId)->findAll();
+
+
+            // All Permissions
+            //$perm = array('create','read','update','delete','mod_access');
+            $perm = $this->permission->module_permission_list($role_id, $this->module_name);
+            foreach($perm as $key=>$val){
+                $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
+            }
+            echo view('Admin/header');
+            echo view('Admin/sidebar');
+            if ($data['mod_access'] == 1) {
+            echo view('Admin/Customers/list',$data);
+            }else {
+                echo view('no_permission');
+            }
+            echo view('Admin/footer');
+        }
+    }
+
+    public function create(){
+        $isLoggedIn = $this->session->isLoggedIn;
+        $role_id = $this->session->role;
+        if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
+            return redirect()->to(site_url('Admin/login'));
+        }else {
+            $shopId = $this->session->shopId;
+            $data['action'] = base_url('Admin/Customers/create_action');
+            $data['action2'] = base_url('Admin/Customers/existing_create_action');
+
+
+            // All Permissions
+            //$perm = array('create','read','update','delete','mod_access');
+            $perm = $this->permission->module_permission_list($role_id, $this->module_name);
+            foreach($perm as $key=>$val){
+                $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
+            }
+            echo view('Admin/header');
+            echo view('Admin/sidebar');
+            if ($data['create'] == 1) {
+                echo view('Admin/Customers/create',$data);
+            }else {
+                echo view('no_permission');
+            }
+            echo view('Admin/footer');
+        }
+    }
+
+    public function create_action(){
+        $shopId = $this->session->shopId;
+        $userId = $this->session->userId;
+
+        $mobile = $this->request->getPost('mobile');
+        $is_unique = is_unique('customers', 'mobile', $mobile);
+        if ($is_unique == true) {
+            $data['mobile'] = $this->request->getPost('mobile');
+            $data['customer_name'] = $this->request->getPost('customer_name');
+            $data['cus_type_id'] = $this->request->getPost('cus_type_id');
+            $data['sch_id'] = $shopId;
+            $data['createdBy'] = $userId;
+            $data['createdDtm'] = date('Y-m-d h:i:s');
+
+            $this->validation->setRules([
+                'mobile' => ['label' => 'Mobile', 'rules' => 'required'],
+                'customer_name' => ['label' => 'Name', 'rules' => 'required'],
+                'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
+            ]);
+            if ($this->validation->run($data) == FALSE) {
+                print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            } else {
+
+                if ($this->customersModel->insert($data)) {
+                    print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                } else {
+                    print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                }
+            }
+
+        }else{
+            print '<div class="alert alert-danger alert-dismissible" role="alert">This phone number is already in use<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+
+
+    }
+
+    public function existing_create_action(){
+        $shopId = $this->session->shopId;
+        $userId = $this->session->userId;
+
+        $mobile = $this->request->getPost('mobile');
+        $is_unique = is_unique('customers', 'mobile', $mobile);
+        if ($is_unique == true) {
+            $amount = $this->request->getPost('amount');
+            $transaction_type = $this->request->getPost('transaction_type');
+            $name = $this->request->getPost('customer_name');
+
+
+            $data['mobile'] = $this->request->getPost('mobile');
+            $data['customer_name'] = $this->request->getPost('customer_name');
+            $data['cus_type_id'] = $this->request->getPost('cus_type_id');
+            $data['transaction_type'] = $this->request->getPost('transaction_type');
+            $data['amount'] = $this->request->getPost('amount');
+
+            $this->validation->setRules([
+                'mobile' => ['label' => 'Mobile', 'rules' => 'required'],
+                'customer_name' => ['label' => 'Name', 'rules' => 'required'],
+                'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
+                'transaction_type' => ['label' => 'transaction_type', 'rules' => 'required'],
+                'amount' => ['label' => 'Amount', 'rules' => 'required'],
+            ]);
+            if ($this->validation->run($data) == FALSE) {
+                print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            } else {
+
+                DB()->transStart();
+
+                if ($transaction_type == '2') {
+                    $cusdata = array(
+                        'sch_id' => $shopId,
+                        'customer_name' => $this->request->getPost('customer_name'),
+                        'balance' => $amount,
+                        'mobile' => $this->request->getPost('mobile'),
+                        'cus_type_id' => $this->request->getPost('cus_type_id'),
+                        'createdBy' => $userId,
+                        'createdDtm' => date('Y-m-d h:i:s')
+                    );
+                    $this->customersModel->insert($cusdata);
+                    $customerId = $this->customersModel->getInsertID();
+
+
+                    //insert customer ledger table (start)
+                    $cusLedgdata = array(
+                        'sch_id' => $shopId,
+                        'customer_id' => $customerId,
+                        'particulars' => 'Customer last balance ',
+                        'trangaction_type' => 'Dr.',
+                        'amount' => $amount,
+                        'rest_balance' => $amount,
+                        'createdBy' => $userId,
+                        'createdDtm' => date('Y-m-d h:i:s')
+                    );
+                    $cusLedTable = DB()->table('ledger');
+                    $cusLedTable->insert($cusLedgdata);
+                    //insert customer ledger table (end)
+
+
+                    //update capital (start)
+                    $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                    $newcap = $oldCap - $amount;
+
+                    $capData = array(
+                        'capital' => $newcap
+                    );
+                    $shopTable = DB()->table('shops');
+                    $shopTable->where('sch_id', $shopId)->update($capData);
+
+                    $capLedgdata = array(
+                        'sch_id' => $shopId,
+                        'particulars' => 'Existing customer (' . $name . ') is added with existing balance',
+                        'trangaction_type' => 'Cr.',
+                        'amount' => $amount,
+                        'rest_balance' => $newcap,
+                        'createdBy' => $userId,
+                        'createdDtm' => date('Y-m-d h:i:s')
+                    );
+                    $ledger_capitalTable = DB()->table('ledger_capital');
+                    $ledger_capitalTable->insert($capLedgdata);
+                    //update capital (end)
+
+                    print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                    
+                } else {
+                    //capital
+                    $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                    if (-$oldCap >= $amount) {
+
+                        $cusdata2 = array(
+                            'sch_id' => $shopId,
+                            'customer_name' => $this->request->getPost('customer_name'),
+                            'balance' => -$amount,
+                            'mobile' => $this->request->getPost('mobile'),
+                            'cus_type_id' => $this->request->getPost('cus_type_id'),
+                            'createdBy' => $userId,
+                            'createdDtm' => date('Y-m-d h:i:s')
+                        );
+                        $this->customersModel->insert($cusdata2);
+                        $customerId = $this->customersModel->getInsertID();
+
+
+                        //insert customer ledger table (start)
+                        $cusLedgdata = array(
+                            'sch_id' => $shopId,
+                            'customer_id' => $customerId,
+                            'particulars' => 'Customer last balance ',
+                            'trangaction_type' => 'Cr.',
+                            'amount' => $amount,
+                            'rest_balance' => $amount,
+                            'createdBy' => $userId,
+                            'createdDtm' => date('Y-m-d h:i:s')
+                        );
+                        $cusLedTable = DB()->table('ledger');
+                        $cusLedTable->insert($cusLedgdata);
+                        //insert customer ledger table (end)
+
+
+                        //update capital (start)
+                        $newcap = $oldCap + $amount;
+
+                        $capData = array(
+                            'capital' => $newcap
+                        );
+                        $shopTable = DB()->table('shops');
+                        $shopTable->where('sch_id', $shopId)->update($capData);
+
+                        $capLedgdata = array(
+                            'sch_id' => $shopId,
+                            'particulars' => 'Existing customer (' . $name . ') is added with existing balance',
+                            'trangaction_type' => 'Dr.',
+                            'amount' => $amount,
+                            'rest_balance' => $newcap,
+                            'createdBy' => $userId,
+                            'createdDtm' => date('Y-m-d h:i:s')
+                        );
+                        $ledger_capitalTable = DB()->table('ledger_capital');
+                        $ledger_capitalTable->insert($capLedgdata);
+                        //update capital (end)
+
+                        print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+                    } else {
+                        print '<div class="alert alert-danger alert-dismissible" role="alert">Need to update capital for this transaction<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                        die();
+                    }
+                }
+
+                DB()->transComplete();
+
+            }
+        }else{
+            print '<div class="alert alert-danger alert-dismissible" role="alert">This phone number is already in use<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+
+    }
+
+
+
+    public function update($id){
+        $isLoggedIn = $this->session->isLoggedIn;
+        $role_id = $this->session->role;
+        if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
+            return redirect()->to(site_url('Admin/login'));
+        }else {
+            $shopId = $this->session->shopId;
+            $data['customer'] = $this->customersModel->where('customer_id',$id)->where('sch_id',$shopId)->first();
+
+
+            // All Permissions
+            //$perm = array('create','read','update','delete','mod_access');
+            $perm = $this->permission->module_permission_list($role_id, $this->module_name);
+            foreach($perm as $key=>$val){
+                $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
+            }
+            echo view('Admin/header');
+            echo view('Admin/sidebar');
+            if ($data['update'] == 1) {
+                echo view('Admin/Customers/update',$data);
+            }else {
+                echo view('no_permission');
+            }
+            echo view('Admin/footer');
+        }
+    }
+
+    public function general_update(){
+        $shopId = $this->session->shopId;
+        $userId = $this->session->userId;
+
+        $data['customer_id'] = $this->request->getPost('customer_id');
+        $data['cus_type_id'] = $this->request->getPost('cus_type_id');
+        $data['customer_name'] = $this->request->getPost('customer_name');
+        $data['mobile'] = $this->request->getPost('mobile');
+        $data['updatedBy'] = $userId;
+
+        $this->validation->setRules([
+            'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
+            'customer_name' => ['label' => 'customer_name', 'rules' => 'required'],
+            'mobile' => ['label' => 'mobile', 'rules' => 'required'],
+        ]);
+
+        if ($this->validation->run($data) == FALSE) {
+            print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }else{
+            if ($this->customersModel->update($data['customer_id'],$data)){
+                print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }else{
+                print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }
+        }
+    }
+
+    public function personal_update(){
+        $shopId = $this->session->shopId;
+        $userId = $this->session->userId;
+
+        $data['customer_id'] = $this->request->getPost('customer_id');
+        $data['father_name'] = $this->request->getPost('father_name');
+        $data['mother_name'] = $this->request->getPost('mother_name');
+        $data['address'] = $this->request->getPost('address');
+        $data['present_address'] = $this->request->getPost('present_address');
+        $data['age'] = $this->request->getPost('age');
+        $data['nid'] = $this->request->getPost('nid');
+        $data['updatedBy'] = $userId;
+
+        $this->validation->setRules([
+            'father_name' => ['label' => 'father_name', 'rules' => 'required'],
+        ]);
+
+        if ($this->validation->run($data) == FALSE) {
+            print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }else{
+            if ($this->customersModel->update($data['customer_id'],$data)){
+                print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }else{
+                print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }
+        }
+    }
+
+    public function photo_update(){
+        $shopId = $this->session->shopId;
+        $userId = $this->session->userId;
+
+        $data['customer_id'] = $this->request->getPost('customer_id');
+
+        if (!empty($_FILES['pic']['name'])){
+            $target_dir = FCPATH . '/uploads/customer_image/';
+            if(!file_exists($target_dir)){
+                mkdir($target_dir,0777);
+            }
+
+            //old image unlink
+            $old_img = get_data_by_id('pic','customers','customer_id',$data['customer_id']);
+            if (!empty($old_img)){
+                unlink($target_dir.''.$old_img);
+            }
+
+            //new image uplode
+            $pic = $this->request->getFile('pic');
+            $namePic = $pic->getRandomName();
+            $pic->move($target_dir,$namePic);
+            $pro_nameimg = 'customer_'.$pic->getName();
+            $this->crop->withFile($target_dir.''.$namePic)->fit(300, 300, 'center')->save($target_dir.''.$pro_nameimg);
+            unlink($target_dir.''.$namePic);
+            $data['pic'] = $pro_nameimg;
+
+
+            if ($this->customersModel->update($data['customer_id'],$data)){
+                print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }else{
+                print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }
+
+        }else{
+            print '<div class="alert alert-danger alert-dismissible" role="alert"> please select a image  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+
+
+
+
+    }
+
+    public function transaction($id){
+        $isLoggedIn = $this->session->isLoggedIn;
+        $role_id = $this->session->role;
+        if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
+            return redirect()->to(site_url('Admin/login'));
+        }else {
+            $shopId = $this->session->shopId;
+
+            $data['id'] = $id;
+
+            $table = DB()->table('ledger');
+            $data['transaction'] = $table->where('customer_id', $id)->orderBy('ledg_id', 'DESC')->get()->getResult();
+
+
+            // All Permissions
+            //$perm = array('create','read','update','delete','mod_access');
+            $perm = $this->permission->module_permission_list($role_id, $this->module_name);
+            foreach($perm as $key=>$val){
+                $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
+            }
+            echo view('Admin/header');
+            echo view('Admin/sidebar');
+            if ($data['mod_access'] == 1) {
+                echo view('Admin/Customers/transaction',$data);
+            }else {
+                echo view('no_permission');
+            }
+            echo view('Admin/footer');
+        }
+    }
+
+
+
+
+
+
+
+
+}

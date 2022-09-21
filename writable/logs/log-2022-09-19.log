@@ -1,0 +1,249 @@
+CRITICAL - 2022-09-19 01:44:41 --> shohoz_backup_2022 is not a valid database connection group.
+in SYSTEMPATH\Database\Config.php on line 65.
+ 1 SYSTEMPATH\Database\Config.php(103): CodeIgniter\Database\Config::connect('shohoz_backup_2022')
+ 2 APPPATH\Controllers\Admin\Previous_data_show.php(59): CodeIgniter\Database\Config::forge('shohoz_backup_2022')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->data()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 01:44:55 --> shohoz_backup_2022 is not a valid database connection group.
+in SYSTEMPATH\Database\Config.php on line 65.
+ 1 SYSTEMPATH\Database\Config.php(103): CodeIgniter\Database\Config::connect('shohoz_backup_2022')
+ 2 APPPATH\Controllers\Admin\Previous_data_show.php(59): CodeIgniter\Database\Config::forge('shohoz_backup_2022')
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->data()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 01:55:50 --> Argument 1 passed to CodeIgniter\Database\BaseUtils::getXMLFromResult() must be an instance of CodeIgniter\Database\ResultInterface, string given, called in C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Previous_data_show.php on line 62
+in SYSTEMPATH\Database\BaseUtils.php on line 227.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(62): CodeIgniter\Database\BaseUtils->getXMLFromResult('shohoz_backup_2022')
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->data()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 05:13:05 --> Argument 1 passed to CodeIgniter\Database\BaseUtils::getXMLFromResult() must be an instance of CodeIgniter\Database\ResultInterface, string given, called in C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Previous_data_show.php on line 62
+in SYSTEMPATH\Database\BaseUtils.php on line 227.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(62): CodeIgniter\Database\BaseUtils->getXMLFromResult('shohoz_backup_2022')
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->data()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 05:13:57 --> Argument 1 passed to CodeIgniter\Database\BaseUtils::getXMLFromResult() must be an instance of CodeIgniter\Database\ResultInterface, string given, called in C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Previous_data_show.php on line 62
+in SYSTEMPATH\Database\BaseUtils.php on line 227.
+ 1 APPPATH\Controllers\Admin\Previous_data_show.php(62): CodeIgniter\Database\BaseUtils->getXMLFromResult('shohoz_backup_2022')
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Previous_data_show->data()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Previous_data_show))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 06:35:30 --> Undefined variable: db
+in APPPATH\Controllers\Admin\Settings.php on line 228.
+ 1 APPPATH\Controllers\Admin\Settings.php(228): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: db', 'APPPATH\\Controllers\\Admin\\Settings.php', 228, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 06:35:52 --> Unsupported feature of the database platform you are using.
+in SYSTEMPATH\Database\MySQLi\Utils.php on line 43.
+ 1 SYSTEMPATH\Database\BaseUtils.php(312): CodeIgniter\Database\MySQLi\Utils->_backup([...])
+ 2 APPPATH\Controllers\Admin\Settings.php(229): CodeIgniter\Database\BaseUtils->backup([...], Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 06:37:23 --> Unsupported feature of the database platform you are using.
+in SYSTEMPATH\Database\MySQLi\Utils.php on line 43.
+ 1 SYSTEMPATH\Database\BaseUtils.php(312): CodeIgniter\Database\MySQLi\Utils->_backup([...])
+ 2 APPPATH\Controllers\Admin\Settings.php(231): CodeIgniter\Database\BaseUtils->backup([...], Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 06:37:37 --> Unsupported feature of the database platform you are using.
+in SYSTEMPATH\Database\MySQLi\Utils.php on line 43.
+ 1 SYSTEMPATH\Database\BaseUtils.php(312): CodeIgniter\Database\MySQLi\Utils->_backup([...])
+ 2 APPPATH\Controllers\Admin\Settings.php(231): CodeIgniter\Database\BaseUtils->backup([...], Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 06:38:06 --> Unsupported feature of the database platform you are using.
+in SYSTEMPATH\Database\MySQLi\Utils.php on line 43.
+ 1 SYSTEMPATH\Database\BaseUtils.php(312): CodeIgniter\Database\MySQLi\Utils->_backup([...])
+ 2 APPPATH\Controllers\Admin\Settings.php(231): CodeIgniter\Database\BaseUtils->backup([...], Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 06:41:01 --> Unsupported feature of the database platform you are using.
+in SYSTEMPATH\Database\MySQLi\Utils.php on line 43.
+ 1 SYSTEMPATH\Database\BaseUtils.php(312): CodeIgniter\Database\MySQLi\Utils->_backup([...])
+ 2 APPPATH\Controllers\Admin\Settings.php(231): CodeIgniter\Database\BaseUtils->backup([...], Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 06:43:41 --> Argument 1 passed to CodeIgniter\Database\Database::loadUtils() must implement interface CodeIgniter\Database\ConnectionInterface, string given, called in C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Settings.php on line 230
+in SYSTEMPATH\Database\Database.php on line 76.
+ 1 APPPATH\Controllers\Admin\Settings.php(230): CodeIgniter\Database\Database->loadUtils('shohozhishabci4')
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 06:43:50 --> Unsupported feature of the database platform you are using.
+in SYSTEMPATH\Database\MySQLi\Utils.php on line 43.
+ 1 SYSTEMPATH\Database\BaseUtils.php(312): CodeIgniter\Database\MySQLi\Utils->_backup([...])
+ 2 APPPATH\Controllers\Admin\Settings.php(231): CodeIgniter\Database\BaseUtils->backup([...], Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 06:47:16 --> Unsupported feature of the database platform you are using.
+in SYSTEMPATH\Database\MySQLi\Utils.php on line 43.
+ 1 SYSTEMPATH\Database\BaseUtils.php(312): CodeIgniter\Database\MySQLi\Utils->_backup([...])
+ 2 APPPATH\Controllers\Admin\Settings.php(231): CodeIgniter\Database\BaseUtils->backup([...], Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+ERROR - 2022-09-19 06:51:50 --> Error connecting to the database: mysqli_sql_exception: Unknown database 'ci4' in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:171
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php(171): mysqli->real_connect('localhost', 'root', '', 'ci4', 3306, '', 0)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(382): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\xampp\htdocs\shohozhishabci4\system\Database\Database.php(79): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Settings.php(230): CodeIgniter\Database\Database->loadUtils(Object(CodeIgniter\Database\MySQLi\Connection))
+#4 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+#5 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+#6 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(67): CodeIgniter\CodeIgniter->run()
+#8 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: Unknown database 'ci4' in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:215
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(382): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\Database.php(79): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Settings.php(230): CodeIgniter\Database\Database->loadUtils(Object(CodeIgniter\Database\MySQLi\Connection))
+#3 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+#4 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+#5 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#6 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(67): CodeIgniter\CodeIgniter->run()
+#7 {main}
+CRITICAL - 2022-09-19 06:51:50 --> Unable to connect to the database.
+Main connection [MySQLi]: Unknown database 'ci4'
+in SYSTEMPATH\Database\BaseConnection.php on line 418.
+ 1 SYSTEMPATH\Database\Database.php(79): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Controllers\Admin\Settings.php(230): CodeIgniter\Database\Database->loadUtils(Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 06:51:50 --> Uncaught ErrorException: print_r(): Property access is not allowed yet in C:\xampp\htdocs\shohozhishabci4\app\Views\errors\html\error_exception.php:96
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'print_r(): Prop...', 'C:\\xampp\\htdocs...', 96, Array)
+#1 C:\xampp\htdocs\shohozhishabci4\app\Views\errors\html\error_exception.php(96): print_r(Object(CodeIgniter\Database\MySQLi\Connection), true)
+#2 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(251): include('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(254): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(138): CodeIgniter\Debug\Exceptions->render(Object(CodeIgniter\Database\Exceptions\DatabaseException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(CodeIgniter\Database\Exceptions\DatabaseException))
+#6 {main}
+  thrown
+in APPPATH\Views\errors\html\error_exception.php on line 96.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2022-09-19 06:52:24 --> Error connecting to the database: mysqli_sql_exception: Unknown database 'ci4' in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:171
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php(171): mysqli->real_connect('localhost', 'root', '', 'ci4', 3306, '', 0)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(382): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\xampp\htdocs\shohozhishabci4\system\Database\Database.php(79): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Settings.php(230): CodeIgniter\Database\Database->loadUtils(Object(CodeIgniter\Database\MySQLi\Connection))
+#4 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+#5 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+#6 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(67): CodeIgniter\CodeIgniter->run()
+#8 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: Unknown database 'ci4' in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:215
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(382): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\Database.php(79): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Settings.php(230): CodeIgniter\Database\Database->loadUtils(Object(CodeIgniter\Database\MySQLi\Connection))
+#3 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+#4 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+#5 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#6 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(67): CodeIgniter\CodeIgniter->run()
+#7 {main}
+CRITICAL - 2022-09-19 06:52:24 --> Unable to connect to the database.
+Main connection [MySQLi]: Unknown database 'ci4'
+in SYSTEMPATH\Database\BaseConnection.php on line 418.
+ 1 SYSTEMPATH\Database\Database.php(79): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Controllers\Admin\Settings.php(230): CodeIgniter\Database\Database->loadUtils(Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 06:52:24 --> Uncaught ErrorException: print_r(): Property access is not allowed yet in C:\xampp\htdocs\shohozhishabci4\app\Views\errors\html\error_exception.php:96
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'print_r(): Prop...', 'C:\\xampp\\htdocs...', 96, Array)
+#1 C:\xampp\htdocs\shohozhishabci4\app\Views\errors\html\error_exception.php(96): print_r(Object(CodeIgniter\Database\MySQLi\Connection), true)
+#2 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(251): include('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(254): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(138): CodeIgniter\Debug\Exceptions->render(Object(CodeIgniter\Database\Exceptions\DatabaseException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(CodeIgniter\Database\Exceptions\DatabaseException))
+#6 {main}
+  thrown
+in APPPATH\Views\errors\html\error_exception.php on line 96.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2022-09-19 06:52:52 --> Unsupported feature of the database platform you are using.
+in SYSTEMPATH\Database\MySQLi\Utils.php on line 43.
+ 1 SYSTEMPATH\Database\BaseUtils.php(312): CodeIgniter\Database\MySQLi\Utils->_backup([...])
+ 2 APPPATH\Controllers\Admin\Settings.php(231): CodeIgniter\Database\BaseUtils->backup([...], Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 23:25:22 --> Call to undefined function App\Controllers\Admin\write_file()
+in APPPATH\Controllers\Admin\Settings.php on line 233.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 23:26:42 --> Call to undefined function App\Controllers\Admin\write_file()
+in APPPATH\Controllers\Admin\Settings.php on line 233.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 23:27:24 --> Unsupported feature of the database platform you are using.
+in SYSTEMPATH\Database\MySQLi\Utils.php on line 43.
+ 1 SYSTEMPATH\Database\BaseUtils.php(312): CodeIgniter\Database\MySQLi\Utils->_backup([...])
+ 2 APPPATH\Controllers\Admin\Settings.php(231): CodeIgniter\Database\BaseUtils->backup([...], Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 23:28:15 --> Call to undefined function App\Controllers\Admin\write_file()
+in APPPATH\Controllers\Admin\Settings.php on line 233.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 23:35:25 --> Call to undefined function App\Controllers\Admin\write_file()
+in APPPATH\Controllers\Admin\Settings.php on line 233.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 23:35:31 --> Call to undefined function App\Controllers\Admin\write_file()
+in APPPATH\Controllers\Admin\Settings.php on line 233.
+ 1 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 2 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-19 23:39:32 --> File not found: C:\xampp\htdocs\shohozhishabci4\public_html\/uploads/shohozhishabci4_19Sep2022_2339.sql
+in SYSTEMPATH\Files\File.php on line 46.
+ 1 SYSTEMPATH\Files\File.php(46): CodeIgniter\Files\Exceptions\FileNotFoundException::forFileNotFound('FCPATH\\/uploads/shohozhishabci4_19Sep2022_2339.sql')
+ 2 SYSTEMPATH\HTTP\DownloadResponse.php(97): CodeIgniter\Files\File->__construct('FCPATH\\/uploads/shohozhishabci4_19Sep2022_2339.sql', true)
+ 3 SYSTEMPATH\HTTP\ResponseTrait.php(781): CodeIgniter\HTTP\DownloadResponse->setFilePath('FCPATH\\/uploads/shohozhishabci4_19Sep2022_2339.sql')
+ 4 APPPATH\Controllers\Admin\Settings.php(234): CodeIgniter\HTTP\Response->download('shohozhishabci4_19Sep2022_2339.sql', null)
+ 5 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Settings->databaseBackup()
+ 6 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Settings))
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(67): CodeIgniter\CodeIgniter->run()
