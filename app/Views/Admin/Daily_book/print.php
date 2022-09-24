@@ -1,4 +1,4 @@
-<div class="content-wrapper">
+<div class="content-wrapper" id="viewpage">
     <!-- Content Header (Page header) -->
     <section class="content-header">
         <h1> Daily Book<small>Daily Book Print</small></h1>

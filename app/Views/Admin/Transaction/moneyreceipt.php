@@ -1,4 +1,4 @@
-<div class="content-wrapper">
+<div class="content-wrapper" id="viewpage">
     <!-- Content Header (Page header) -->
     <section class="content-header">
         <h1> Money Receipt <small>Money Receipt</small></h1>

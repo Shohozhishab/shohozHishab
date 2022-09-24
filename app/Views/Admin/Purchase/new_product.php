@@ -1,4 +1,4 @@
-<div class="content-wrapper">
+<div class="content-wrapper" id="viewpage">
     <!-- Content Header (Page header) -->
     <section class="content-header">
         <h1> Purchase New Product <small>Purchase New Product</small></h1>

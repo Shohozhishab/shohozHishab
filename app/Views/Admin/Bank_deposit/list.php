@@ -1,4 +1,4 @@
-<div class="content-wrapper">
+<div class="content-wrapper" id="viewpage">
     <!-- Content Header (Page header) -->
     <section class="content-header">
         <h1> Bank Deposit <small>Bank Deposit List</small></h1>
@@ -23,7 +23,7 @@
                             </div>
                             <div class="col-lg-3">
                                 <a href="javascript:void(0)"
-                                   onclick="showData('<?php echo site_url('/Admin/Bank_deposit_ajax/create/'); ?>','<?php echo '/Admin/Bank_deposit/create/'; ?>')"
+                                   onclick="showData('<?php echo site_url('/Admin/Bank_deposit_ajax/create/'); ?>','<?php echo '/Admin/Bank_deposit/create/'; ?>'),activeTab(this)"
                                    class="btn btn-block btn-primary">Deposit</a>
                             </div>
                             <div class="col-lg-12" style="margin-top: 20px;">

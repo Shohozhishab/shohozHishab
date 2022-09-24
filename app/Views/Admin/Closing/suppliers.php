@@ -1,4 +1,4 @@
-<div class="content-wrapper">
+<div class="content-wrapper" id="viewpage">
     <!-- Content Header (Page header) -->
     <section class="content-header">
         <h1> Suppliers balance update  <small>Suppliers balance update</small></h1>
@@ -72,9 +72,9 @@
                             <form id="geniusform" action="<?php echo site_url('/Admin/Closing/sup_bulk_action'); ?>" method="post" enctype="multipart/form-data">
                                 <div class="form-group">
                                     <label for="int">Bulk upload</label>
-                                    <input type="file" accept=".xls, .xlsx" class="form-control" name="file" required>
-                                    <small>support type: xls, xlsx</small><br>
-                                    <small><a href="<?php echo base_url()?>xlStracture/Untitled supplier.xlsx">Download sheets</a></small>
+                                    <input type="file" accept=".csv" class="form-control" name="file" required>
+                                    <small>support type: .csv</small><br>
+                                    <small><a href="<?php echo base_url()?>/xlStracture/supplier.csv">Download sheets</a></small>
                                 </div>
                                 <div class="form-group">
                                     <button type="submit" class="btn btn-primary geniusSubmit-btn">Upload</button>

@@ -40,13 +40,22 @@ class Balance_report extends BaseController
             //shops cash search(start)
 
             //total bank amount calculet(start)
+            $bankCash = 0;
             $bankTab = DB()->table('bank');
-            $bankCash = $bankTab->where('sch_id',$shopId)->get()->getRow()->balance;
+            $bankCashsearc = $bankTab->where('sch_id',$shopId)->get()->getRow();
+            if (!empty($bankCashsearc)){
+                $bankCash = $bankCashsearc->balance;
+            }
+
             //total bank amount calculet(end)
 
             //total customer balance calculet (start)
+            $customerCash = 0;
             $customersTab = DB()->table('customers');
-            $customerCash = $customersTab->where('sch_id',$shopId)->get()->getRow()->balance;
+            $customerCashsearch = $customersTab->where('sch_id',$shopId)->get()->getRow();
+            if (!empty($customerCashsearch)){
+                $customerCash = $customerCashsearch->balance;
+            }
             //total customer balance calculet (end)
 
             //total Lone provider balance calculet(start)
@@ -63,8 +72,12 @@ class Balance_report extends BaseController
 
 
             //total invoice profite calculet (start)
+            $invoiceCash = 0;
             $invoiceTab = DB()->table('invoice');
-            $invoiceCash = $invoiceTab->where('sch_id',$shopId)->get()->getRow()->profit;
+            $invoiceCashsearch = $invoiceTab->where('sch_id',$shopId)->get()->getRow();
+            if (!empty($invoiceCashsearch)){
+                $invoiceCash = $invoiceCashsearch->profit;
+            }
 
             $productsTab = DB()->table('products');
             $product = $productsTab->where('sch_id',$shopId)->get()->getResult();
@@ -76,8 +89,12 @@ class Balance_report extends BaseController
 
 
             //total other sale amount calculet (start)
+            $otherSaleCash = 0;
             $ledger_other_salesTab = DB()->table('ledger_other_sales');
-            $otherSaleCash = $ledger_other_salesTab->where('sch_id',$shopId)->get()->getRow()->amount;
+            $otherSaleCashSear = $ledger_other_salesTab->where('sch_id',$shopId)->get()->getRow();
+            if (!empty($otherSaleCashSear)){
+                $otherSaleCash = $otherSaleCashSear->amount;
+            }
             //total other sale amount calculet (end)
 
 
@@ -89,8 +106,12 @@ class Balance_report extends BaseController
 
 
             //total employee Balance (start)
+            $employeeBalan = 0;
             $employeeTab = DB()->table('employee');
-            $employeeBalan = $employeeTab->where('sch_id',$shopId)->get()->getRow()->balance;
+            $employeeBalanSear = $employeeTab->where('sch_id',$shopId)->get()->getRow();
+            if (!empty($employeeBalanSear)){
+                $employeeBalan = $employeeBalanSear->balance;
+            }
             //total employee Balance (end)
 
 

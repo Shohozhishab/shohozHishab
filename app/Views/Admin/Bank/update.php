@@ -1,4 +1,4 @@
-<div class="content-wrapper">
+<div class="content-wrapper" id="viewpage">
     <!-- Content Header (Page header) -->
     <section class="content-header">
         <h1> Bank <small>Bank Update</small> </h1>
@@ -38,7 +38,7 @@
 
 
                                     <button type="submit" class="btn btn-primary geniusSubmit-btn">Update</button>
-                                    <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Bank_ajax/'); ?>','<?php echo '/Admin/bank/'; ?>')" class="btn btn-default">Cancel</a>
+                                    <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Bank_ajax/'); ?>','<?php echo '/Admin/bank/'; ?>'),activeTab(this)" class="btn btn-default">Cancel</a>
                                 </form>
                             </div>
 

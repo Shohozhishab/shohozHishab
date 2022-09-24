@@ -1,0 +1,215 @@
+CRITICAL - 2022-09-24 01:07:03 --> Trying to get property 'balance' of non-object
+in APPPATH\Controllers\Admin\Balance_report_ajax.php on line 44.
+ 1 APPPATH\Controllers\Admin\Balance_report_ajax.php(44): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'balance\' of non-object', 'APPPATH\\Controllers\\Admin\\Balance_report_ajax.php', 44, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Balance_report_ajax->index()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Balance_report_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 01:07:15 --> Trying to get property 'balance' of non-object
+in APPPATH\Controllers\Admin\Balance_report_ajax.php on line 44.
+ 1 APPPATH\Controllers\Admin\Balance_report_ajax.php(44): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'balance\' of non-object', 'APPPATH\\Controllers\\Admin\\Balance_report_ajax.php', 44, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Balance_report_ajax->index()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Balance_report_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 01:07:27 --> Trying to get property 'balance' of non-object
+in APPPATH\Controllers\Admin\Balance_report_ajax.php on line 44.
+ 1 APPPATH\Controllers\Admin\Balance_report_ajax.php(44): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'balance\' of non-object', 'APPPATH\\Controllers\\Admin\\Balance_report_ajax.php', 44, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Balance_report_ajax->index()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Balance_report_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 01:07:37 --> Trying to get property 'balance' of non-object
+in APPPATH\Controllers\Admin\Balance_report_ajax.php on line 44.
+ 1 APPPATH\Controllers\Admin\Balance_report_ajax.php(44): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'balance\' of non-object', 'APPPATH\\Controllers\\Admin\\Balance_report_ajax.php', 44, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Balance_report_ajax->index()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Balance_report_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 01:09:43 --> syntax error, unexpected '}'
+in APPPATH\Controllers\Admin\Balance_report_ajax.php on line 48.
+ 1 SYSTEMPATH\Router\Router.php(499): CodeIgniter\Router\AutoRouter->getRoute('Admin/Balance_report_ajax')
+ 2 SYSTEMPATH\Router\Router.php(205): CodeIgniter\Router\Router->autoRoute('Admin/Balance_report_ajax')
+ 3 SYSTEMPATH\CodeIgniter.php(779): CodeIgniter\Router\Router->handle('Admin/Balance_report_ajax')
+ 4 SYSTEMPATH\CodeIgniter.php(406): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 01:09:53 --> Trying to get property 'balance' of non-object
+in APPPATH\Controllers\Admin\Balance_report_ajax.php on line 47.
+ 1 APPPATH\Controllers\Admin\Balance_report_ajax.php(47): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'balance\' of non-object', 'APPPATH\\Controllers\\Admin\\Balance_report_ajax.php', 47, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Balance_report_ajax->index()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Balance_report_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 01:10:12 --> Trying to get property 'balance' of non-object
+in APPPATH\Controllers\Admin\Balance_report_ajax.php on line 54.
+ 1 APPPATH\Controllers\Admin\Balance_report_ajax.php(54): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'balance\' of non-object', 'APPPATH\\Controllers\\Admin\\Balance_report_ajax.php', 54, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Balance_report_ajax->index()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Balance_report_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 01:10:59 --> Trying to get property 'profit' of non-object
+in APPPATH\Controllers\Admin\Balance_report_ajax.php on line 76.
+ 1 APPPATH\Controllers\Admin\Balance_report_ajax.php(76): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'profit\' of non-object', 'APPPATH\\Controllers\\Admin\\Balance_report_ajax.php', 76, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Balance_report_ajax->index()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Balance_report_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 01:12:11 --> Trying to get property 'amount' of non-object
+in APPPATH\Controllers\Admin\Balance_report_ajax.php on line 93.
+ 1 APPPATH\Controllers\Admin\Balance_report_ajax.php(93): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'amount\' of non-object', 'APPPATH\\Controllers\\Admin\\Balance_report_ajax.php', 93, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Balance_report_ajax->index()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Balance_report_ajax))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+ERROR - 2022-09-24 01:33:42 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it.
+ in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:171
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php(171): mysqli->real_connect('localhost', 'root', '', 'shohozhishabci4', 3306, '', 0)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(382): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\xampp\htdocs\shohozhishabci4\system\Database\Database.php(67): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\xampp\htdocs\shohozhishabci4\system\Database\Config.php(105): CodeIgniter\Database\Database->loadForge(Object(CodeIgniter\Database\MySQLi\Connection))
+#4 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Previous_data_show.php(26): CodeIgniter\Database\Config::forge()
+#5 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(866): App\Controllers\Admin\Previous_data_show->__construct()
+#6 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(448): CodeIgniter\CodeIgniter->createController()
+#7 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(148): CodeIgniter\CodeIgniter->run()
+#9 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it.
+ in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:215
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(382): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\Database.php(67): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\shohozhishabci4\system\Database\Config.php(105): CodeIgniter\Database\Database->loadForge(Object(CodeIgniter\Database\MySQLi\Connection))
+#3 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Previous_data_show.php(26): CodeIgniter\Database\Config::forge()
+#4 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(866): App\Controllers\Admin\Previous_data_show->__construct()
+#5 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(448): CodeIgniter\CodeIgniter->createController()
+#6 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(148): CodeIgniter\CodeIgniter->run()
+#8 {main}
+CRITICAL - 2022-09-24 01:33:42 --> Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it.
+
+in SYSTEMPATH\Database\BaseConnection.php on line 418.
+ 1 SYSTEMPATH\Database\Database.php(67): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\Config.php(105): CodeIgniter\Database\Database->loadForge(Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 APPPATH\Controllers\Admin\Previous_data_show.php(26): CodeIgniter\Database\Config::forge()
+ 4 SYSTEMPATH\CodeIgniter.php(866): App\Controllers\Admin\Previous_data_show->__construct()
+ 5 SYSTEMPATH\CodeIgniter.php(448): CodeIgniter\CodeIgniter->createController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 01:33:42 --> Uncaught ErrorException: print_r(): Property access is not allowed yet in C:\xampp\htdocs\shohozhishabci4\app\Views\errors\html\error_exception.php:96
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'print_r(): Prop...', 'C:\\xampp\\htdocs...', 96, Array)
+#1 C:\xampp\htdocs\shohozhishabci4\app\Views\errors\html\error_exception.php(96): print_r(Object(CodeIgniter\Database\MySQLi\Connection), true)
+#2 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(251): include('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(254): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(138): CodeIgniter\Debug\Exceptions->render(Object(CodeIgniter\Database\Exceptions\DatabaseException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(CodeIgniter\Database\Exceptions\DatabaseException))
+#6 {main}
+  thrown
+in APPPATH\Views\errors\html\error_exception.php on line 96.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2022-09-24 06:08:42 --> fclose() expects parameter 1 to be resource, object given
+in APPPATH\Controllers\Admin\Closing.php on line 485.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fclose() expects parameter 1 to be resource, object given', 'APPPATH\\Controllers\\Admin\\Closing.php', 485, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(485): fclose(Object(CodeIgniter\HTTP\Files\UploadedFile))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 06:11:48 --> syntax error, unexpected 'while' (T_WHILE)
+in APPPATH\Controllers\Admin\Closing.php on line 502.
+ 1 SYSTEMPATH\Router\Router.php(499): CodeIgniter\Router\AutoRouter->getRoute('Admin/Closing/cus_bulk_action')
+ 2 SYSTEMPATH\Router\Router.php(205): CodeIgniter\Router\Router->autoRoute('Admin/Closing/cus_bulk_action')
+ 3 SYSTEMPATH\CodeIgniter.php(779): CodeIgniter\Router\Router->handle('Admin/Closing/cus_bulk_action')
+ 4 SYSTEMPATH\CodeIgniter.php(406): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 06:15:00 --> Undefined offset: 1
+in APPPATH\Controllers\Admin\Closing.php on line 491.
+ 1 APPPATH\Controllers\Admin\Closing.php(491): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined offset: 1', 'APPPATH\\Controllers\\Admin\\Closing.php', 491, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+ERROR - 2022-09-24 06:15:55 --> mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`shohozhishabci4`.`customers`, CONSTRAINT `customers_ibfk_2` FOREIGN KEY (`cus_type_id`) REFERENCES `customer_type` (`cus_type_id`) ON UPDATE CASCADE) in C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php:292
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Database\MySQLi\Connection.php(292): mysqli->query('INSERT INTO `cu...', 0)
+#1 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `cu...')
+#2 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseConnection.php(620): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `cu...')
+#3 C:\xampp\htdocs\shohozhishabci4\system\Database\BaseBuilder.php(1916): CodeIgniter\Database\BaseConnection->query('INSERT INTO `cu...', Array, false)
+#4 C:\xampp\htdocs\shohozhishabci4\system\Model.php(278): CodeIgniter\Database\BaseBuilder->insert()
+#5 C:\xampp\htdocs\shohozhishabci4\system\BaseModel.php(738): CodeIgniter\Model->doInsert(Array)
+#6 C:\xampp\htdocs\shohozhishabci4\system\Model.php(666): CodeIgniter\BaseModel->insert(Array, true)
+#7 C:\xampp\htdocs\shohozhishabci4\app\Controllers\Admin\Closing.php(532): CodeIgniter\Model->insert(Array)
+#8 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+#9 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+#10 C:\xampp\htdocs\shohozhishabci4\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\xampp\htdocs\shohozhishabci4\public_html\index.php(148): CodeIgniter\CodeIgniter->run()
+#12 {main}
+CRITICAL - 2022-09-24 06:15:55 --> Cannot add or update a child row: a foreign key constraint fails (`shohozhishabci4`.`customers`, CONSTRAINT `customers_ibfk_2` FOREIGN KEY (`cus_type_id`) REFERENCES `customer_type` (`cus_type_id`) ON UPDATE CASCADE)
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 292.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(292): mysqli->query('INSERT INTO `customers` (`customer_name`, `mobile`, `balance`, `createdBy`, `sch_id`, `cus_type_id`) VALUES (\'customer_name	mobile	balance\', \'customer_name	mobile	balance\', \'customer_name	mobile	balance\', \'5\', \'5\', 0)', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `customers` (`customer_name`, `mobile`, `balance`, `createdBy`, `sch_id`, `cus_type_id`) VALUES (\'customer_name	mobile	balance\', \'customer_name	mobile	balance\', \'customer_name	mobile	balance\', \'5\', \'5\', 0)')
+ 3 SYSTEMPATH\Database\BaseConnection.php(620): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `customers` (`customer_name`, `mobile`, `balance`, `createdBy`, `sch_id`, `cus_type_id`) VALUES (\'customer_name	mobile	balance\', \'customer_name	mobile	balance\', \'customer_name	mobile	balance\', \'5\', \'5\', 0)')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1916): CodeIgniter\Database\BaseConnection->query('INSERT INTO `customers` (`customer_name`, `mobile`, `balance`, `createdBy`, `sch_id`, `cus_type_id`) VALUES (:customer_name:, :mobile:, :balance:, :createdBy:, :sch_id:, :cus_type_id:)', [...], false)
+ 5 SYSTEMPATH\Model.php(278): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(738): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(666): CodeIgniter\BaseModel->insert([...], true)
+ 8 APPPATH\Controllers\Admin\Closing.php(532): CodeIgniter\Model->insert([...])
+ 9 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+10 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+11 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 06:17:55 --> Undefined offset: 1
+in APPPATH\Controllers\Admin\Closing.php on line 493.
+ 1 APPPATH\Controllers\Admin\Closing.php(493): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined offset: 1', 'APPPATH\\Controllers\\Admin\\Closing.php', 493, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 06:24:15 --> Cannot use [] for reading
+in APPPATH\Controllers\Admin\Closing.php on line 501.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2022-09-24 06:26:44 --> fclose() expects parameter 1 to be resource, object given
+in APPPATH\Controllers\Admin\Closing.php on line 496.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'fclose() expects parameter 1 to be resource, object given', 'APPPATH\\Controllers\\Admin\\Closing.php', 496, [...])
+ 2 APPPATH\Controllers\Admin\Closing.php(496): fclose(Object(CodeIgniter\HTTP\Files\UploadedFile))
+ 3 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 4 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 06:32:56 --> Invalid argument supplied for foreach()
+in APPPATH\Controllers\Admin\Closing.php on line 498.
+ 1 APPPATH\Controllers\Admin\Closing.php(498): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Invalid argument supplied for foreach()', 'APPPATH\\Controllers\\Admin\\Closing.php', 498, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 06:36:08 --> Undefined offset: 1
+in APPPATH\Controllers\Admin\Closing.php on line 497.
+ 1 APPPATH\Controllers\Admin\Closing.php(497): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined offset: 1', 'APPPATH\\Controllers\\Admin\\Closing.php', 497, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 08:00:09 --> Trying to get property 'balance' of non-object
+in APPPATH\Controllers\Admin\Closing.php on line 500.
+ 1 APPPATH\Controllers\Admin\Closing.php(500): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Trying to get property \'balance\' of non-object', 'APPPATH\\Controllers\\Admin\\Closing.php', 500, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Closing->cus_bulk_action()
+ 3 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Closing))
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-09-24 08:00:09 --> Uncaught CodeIgniter\Format\Exceptions\FormatException: Failed to parse json string, error: "Type is not supported". in C:\xampp\htdocs\shohozhishabci4\system\Format\JSONFormatter.php:41
+Stack trace:
+#0 C:\xampp\htdocs\shohozhishabci4\system\Format\JSONFormatter.php(41): CodeIgniter\Format\Exceptions\FormatException::forInvalidJSON('Type is not sup...')
+#1 C:\xampp\htdocs\shohozhishabci4\system\API\ResponseTrait.php(348): CodeIgniter\Format\JSONFormatter->format(Array)
+#2 C:\xampp\htdocs\shohozhishabci4\system\API\ResponseTrait.php(99): CodeIgniter\Debug\Exceptions->format(Array)
+#3 C:\xampp\htdocs\shohozhishabci4\system\Debug\Exceptions.php(132): CodeIgniter\Debug\Exceptions->respond(Array, 500)
+#4 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#5 {main}
+  thrown
+in SYSTEMPATH\Format\JSONFormatter.php on line 41.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()

@@ -1,10 +1,11 @@
 <?php
 
 namespace App\Controllers\Admin;
-
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\CustomersModel;
+use App\Models\Loan_providerModel;
+use App\Models\SuppliersModel;
 
 
 class Closing extends BaseController
@@ -15,6 +16,8 @@ class Closing extends BaseController
     protected $validation;
     protected $session;
     protected $customersModel;
+    protected $loan_providerModel;
+    protected $suppliersModel;
     protected $crop;
     protected $cart;
     private $module_name = 'Closing';
@@ -23,6 +26,8 @@ class Closing extends BaseController
     {
         $this->permission = new Permission();
         $this->customersModel = new CustomersModel();
+        $this->loan_providerModel = new Loan_providerModel();
+        $this->suppliersModel = new SuppliersModel();
         $this->validation = \Config\Services::validation();
         $this->session = \Config\Services::session();
         $this->crop = \Config\Services::image();
@@ -458,7 +463,6 @@ class Closing extends BaseController
 
     public function cus_bulk_action()
     {
-        header('Content-Type: text/html; charset=UTF-8');
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -467,39 +471,14 @@ class Closing extends BaseController
         if ($file = $this->request->getFile('file')) {
             if ($file->isValid() && !$file->hasMoved()) {
 
-//                $newName = $file->getRandomName();
-//                $target_dir = FCPATH .'/csvfile';
-//                $file->move($target_dir,$newName);
-//
-//                $target_dir2 = $target_dir .'/'.$newName;
-//                $file = fopen($target_dir2, "r");
-//                $handle = fopen($file, "r");
+                $file2 = fopen($this->request->getFile('file'), "r");
                 $i = 0;
-                $numberOfFields = 6;
+                $numberOfFields = 3;
                 $csvArr = array();
 
-//                $filedata = fgetcsv($handle, 1000, ",");
-//                $data = array_map("utf8_encode", $filedata);
-//                print_r($filedata);
-
-                if (($handle = fopen($file, "r")) !== FALSE) {
-                    while (($data = fgetcsv($handle, 1000, ",")) !== FALSE) {
-                        $num = count($data);
-                        echo "<p> $num fields in line $i: <br /></p>\n";
-                        $i++;
-                        for ($c=0; $c < $num; $c++) {
-                            echo $data[$c] . "<br />\n";
-                        }
-                    }
-                    fclose($handle);
-                }
-
-
-
-
-                die();
-                while (($filedata = fgetcsv($file, 1000, ",")) !== FALSE) {
+                while (($filedata = fgetcsv($file2, 1000, ",")) !== FALSE) {
                     $num = count($filedata);
+
                     if ($i > 0 && $num == $numberOfFields) {
                         $csvArr[$i]['customer_name'] = $filedata[0];
                         $csvArr[$i]['mobile'] = $filedata[1];
@@ -508,24 +487,40 @@ class Closing extends BaseController
                         $csvArr[$i]['sch_id'] = $shopId;
                         $csvArr[$i]['cus_type_id'] = $cus_type_id;
                     }
+
                     $i++;
                 }
-                fclose($file);
+                fclose($file2);
                 $count = 0;
+                DB()->transStart();
                 foreach ($csvArr as $userdata) {
-//                    $students = new StudentModel();
-//                    $findRecord = $students->where('email', $userdata['email'])->countAllResults();
-//                    if ($findRecord == 0) {
-//                        if ($students->insert($userdata)) {
-//                            $count++;
-//                        }
-//                    }
-                    print_r($userdata);
-                    $count++;
-                    $this->customersModel->insert($userdata);
+                    $findRecord = $this->customersModel->where('mobile', $userdata['mobile'])->countAllResults();
+                    if ($findRecord == 0) {
+                        if ($this->customersModel->insert($userdata)) {
+                            $insert_id = $this->customersModel->getInsertID();
+
+                            $lgcusData = array(
+                                'sch_id' => $shopId,
+                                'customer_id' => $insert_id,
+                                'trangaction_type' => 'Dr.',
+                                'particulars' => 'Previous balance',
+                                'amount' => $userdata['balance'],
+                                'rest_balance' => $userdata['balance'],
+                                'createdBy' => $shopId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $ledgerTable = DB()->table('ledger');
+                            $ledgerTable->insert($lgcusData);
+
+                            $count++;
+                        }
+                    }
                 }
 
-               // print '<div class="alert alert-success alert-dismissible" role="alert">Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                DB()->transComplete();
+
+
+                print '<div class="alert alert-success alert-dismissible" role="alert">('.$count.')Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">File coud not be imported.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
@@ -636,6 +631,69 @@ class Closing extends BaseController
         }
     }
 
+    public function acc_bulk_action(){
+        $shopId = $this->session->shopId;
+        $userId = $this->session->userId;
+
+
+        if ($file = $this->request->getFile('file')) {
+            if ($file->isValid() && !$file->hasMoved()) {
+
+                $file2 = fopen($this->request->getFile('file'), "r");
+                $i = 0;
+                $numberOfFields = 3;
+                $csvArr = array();
+
+                while (($filedata = fgetcsv($file2, 1000, ",")) !== FALSE) {
+                    $num = count($filedata);
+
+                    if ($i > 0 && $num == $numberOfFields) {
+                        $csvArr[$i]['name'] = $filedata[0];
+                        $csvArr[$i]['phone'] = $filedata[1];
+                        $csvArr[$i]['balance'] = $filedata[2];
+                        $csvArr[$i]['createdBy'] = $shopId;
+                        $csvArr[$i]['sch_id'] = $shopId;
+                    }
+
+                    $i++;
+                }
+                fclose($file2);
+                $count = 0;
+                DB()->transStart();
+                foreach ($csvArr as $userdata) {
+                    $findRecord = $this->loan_providerModel->where('name', $userdata['name'])->countAllResults();
+                    if ($findRecord == 0) {
+                        if ($this->loan_providerModel->insert($userdata)) {
+                            $insert_id = $this->loan_providerModel->getInsertID();
+
+                            $lgedgData = array(
+                                'sch_id' => $shopId,
+                                'loan_pro_id' => $insert_id,
+                                'trangaction_type' => 'Dr.',
+                                'particulars' => 'Previous balance',
+                                'amount' => $userdata['balance'],
+                                'rest_balance' => $userdata['balance'],
+                                'createdBy' => $shopId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $ledger_loanTab = DB()->table('ledger_loan');
+                            $ledger_loanTab->insert($lgedgData);
+
+                            $count++;
+                        }
+                    }
+                }
+                DB()->transComplete();
+
+                print '<div class="alert alert-success alert-dismissible" role="alert">('.$count.')Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            } else {
+                print '<div class="alert alert-danger alert-dismissible" role="alert">File coud not be imported.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }
+        } else {
+            print '<div class="alert alert-danger alert-dismissible" role="alert">File coud not be imported<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+    }
+
 
     public function suppliers()
     {
@@ -734,6 +792,69 @@ class Closing extends BaseController
             } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">already exists! <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
+        }
+    }
+
+    public function sup_bulk_action(){
+        $shopId = $this->session->shopId;
+        $userId = $this->session->userId;
+
+
+        if ($file = $this->request->getFile('file')) {
+            if ($file->isValid() && !$file->hasMoved()) {
+
+                $file2 = fopen($this->request->getFile('file'), "r");
+                $i = 0;
+                $numberOfFields = 3;
+                $csvArr = array();
+
+                while (($filedata = fgetcsv($file2, 1000, ",")) !== FALSE) {
+                    $num = count($filedata);
+
+                    if ($i > 0 && $num == $numberOfFields) {
+                        $csvArr[$i]['name'] = $filedata[0];
+                        $csvArr[$i]['phone'] = $filedata[1];
+                        $csvArr[$i]['balance'] = $filedata[2];
+                        $csvArr[$i]['createdBy'] = $shopId;
+                        $csvArr[$i]['sch_id'] = $shopId;
+                    }
+
+                    $i++;
+                }
+                fclose($file2);
+                $count = 0;
+                DB()->transStart();
+                foreach ($csvArr as $userdata) {
+                    $findRecord = $this->suppliersModel->where('phone', $userdata['phone'])->countAllResults();
+                    if ($findRecord == 0) {
+                        if ($this->suppliersModel->insert($userdata)) {
+                            $insert_id = $this->suppliersModel->getInsertID();
+
+                            $lgedgData = array(
+                                'sch_id' => $shopId,
+                                'supplier_id' => $insert_id,
+                                'trangaction_type' => 'Dr.',
+                                'particulars' => 'Previous balance',
+                                'amount' => $userdata['balance'],
+                                'rest_balance' => $userdata['balance'],
+                                'createdBy' => $shopId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $ledger_suppliersTab = DB()->table('ledger_suppliers');
+                            $ledger_suppliersTab->insert($lgedgData);
+
+                            $count++;
+                        }
+                    }
+                }
+                DB()->transComplete();
+
+                print '<div class="alert alert-success alert-dismissible" role="alert">('.$count.')Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            } else {
+                print '<div class="alert alert-danger alert-dismissible" role="alert">File coud not be imported.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }
+        } else {
+            print '<div class="alert alert-danger alert-dismissible" role="alert">File coud not be imported<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         }
     }
 
@@ -1087,6 +1208,62 @@ class Closing extends BaseController
             }
         }
 
+    }
+
+    public function pro_bulk_action(){
+        $shopId = $this->session->shopId;
+        $userId = $this->session->userId;
+
+
+        if ($file = $this->request->getFile('file')) {
+            if ($file->isValid() && !$file->hasMoved()) {
+                $storesTab = DB()->table('stores');
+                $storeId = $storesTab->where('sch_id', $shopId)->where('is_default', 1)->get()->getRow()->store_id;
+                $file2 = fopen($this->request->getFile('file'), "r");
+                $i = 0;
+                $numberOfFields = 7;
+                $csvArr = array();
+
+                while (($filedata = fgetcsv($file2, 1000, ",")) !== FALSE) {
+                    $num = count($filedata);
+
+                    if ($i > 0 && $num == $numberOfFields) {
+                        $csvArr[$i]['name'] = $filedata[0];
+                        $csvArr[$i]['unit'] = $filedata[1];
+                        $csvArr[$i]['quantity'] = $filedata[2];
+                        $csvArr[$i]['purchase_price'] = $filedata[3];
+                        $csvArr[$i]['selling_price'] = $filedata[4];
+                        $csvArr[$i]['supplier_id'] = $filedata[5];
+                        $csvArr[$i]['prod_cat_id'] = $filedata[6];
+                        $csvArr[$i]['createdBy'] = $userId;
+                        $csvArr[$i]['store_id'] = $storeId;
+                        $csvArr[$i]['sch_id'] = $shopId;
+                        $csvArr[$i]['createdDtm'] = date('Y-m-d h:i:s');
+                    }
+
+                    $i++;
+                }
+                fclose($file2);
+                $count = 0;
+
+                foreach ($csvArr as $userdata) {
+                    $proTab = DB()->table('products');
+                    $findRecord = $proTab->where('name', $userdata['name'])->countAllResults();
+                    if ($findRecord == 0) {
+                        $productsTab = DB()->table('products');
+                        if ($productsTab->insert($userdata)) {
+                            $count++;
+                        }
+                    }
+                }
+
+                print '<div class="alert alert-success alert-dismissible" role="alert">('.$count.')Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            } else {
+                print '<div class="alert alert-danger alert-dismissible" role="alert">File coud not be imported.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }
+        } else {
+            print '<div class="alert alert-danger alert-dismissible" role="alert">File coud not be imported<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
     }
 
 

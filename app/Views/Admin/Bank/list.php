@@ -1,4 +1,4 @@
-<div class="content-wrapper">
+<div class="content-wrapper" id="viewpage">
     <!-- Content Header (Page header) -->
     <section class="content-header">
         <h1> Bank  <small>Bank List</small></h1>
@@ -23,7 +23,7 @@
                             </div>
                             <div class="col-lg-3">
                                 <a href="javascript:void(0)"
-                                   onclick="showData('<?php echo site_url('/Admin/Bank_ajax/create/'); ?>','<?php echo '/Admin/Bank/create/'; ?>')"
+                                   onclick="showData('<?php echo site_url('/Admin/Bank_ajax/create/'); ?>','<?php echo '/Admin/Bank/create/'; ?>'),activeTab(this)"
                                    class="btn btn-block btn-primary">Add</a>
                             </div>
                             <div class="col-lg-12" style="margin-top: 20px;">
@@ -53,7 +53,7 @@
                                     <td><?php echo $bank->account_no ?></td>
                                     <td><?php echo showWithCurrencySymbol($bank->balance) ?></td>
                                     <td width="180px">
-                                        <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Bank_ajax/update/'.$bank->bank_id); ?>','<?php echo '/Admin/bank/update/'.$bank->bank_id; ?>')"  class="btn btn-xs btn-info">Update</a>
+                                        <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Bank_ajax/update/'.$bank->bank_id); ?>','<?php echo '/Admin/bank/update/'.$bank->bank_id; ?>'),activeTab(this)"  class="btn btn-xs btn-info">Update</a>
                                     </td>
                                 </tr>
                                 <?php } ?>

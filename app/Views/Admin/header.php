@@ -58,6 +58,14 @@
 
             <div class="navbar-custom-menu">
                 <span  class="head-cash">Shop Cash : <?php echo admin_cash(); ?></span>
+
+                <ul class="nav navbar-nav" style="margin-right: 135px;" >
+                    <li style="padding: 5px;"><a href="#" onclick="showData('<?php echo site_url('/Admin/Purchase_ajax/create/'); ?>','<?php echo 'Admin/Purchase/create/';?>'),activeTab(this)"  class="btn btn-success " id="btnSize" ><i class="fa fa-fw fa-briefcase"></i>Purchase</a></li>
+
+                    <li style="padding: 5px;"><a href="#" onclick="showData('<?php echo site_url('Admin/Sales_ajax/create/'); ?>','<?php echo 'Admin/Sales/create/';?>'),activeTab(this)" class="btn btn-success " id="btnSize" ><i class="fa fa-fw fa-cart-plus"></i> Sale</a></li>
+                    <li style="padding: 5px;"><a href="#" onclick="showData('<?php echo site_url('Admin/Transaction_ajax/create/'); ?>','<?php echo 'Admin/Transaction/create/';?>'),activeTab(this)" class="btn btn-success " id="btnSize" ><i class="fa fa-fw fa-exchange"></i> Transaction</a></li>
+                </ul>
+
                 <ul class="nav navbar-nav">
                     <!-- Messages: style can be found in dropdown.less-->
                     <li class="dropdown messages-menu">

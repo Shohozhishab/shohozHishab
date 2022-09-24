@@ -1,5 +1,5 @@
 
-    <div class="content-wrapper" >
+    <div class="content-wrapper" id="viewpage">
         <!-- Content Header (Page header) -->
         <section class="content-header">
             <h1>
@@ -19,7 +19,7 @@
 
                 <div class="col-lg-3 col-xs-6" >
                     <!-- small box -->
-                    <a href="<?php echo site_url('purchase/create'); ?>" class="btn">
+                    <a href="<?php echo site_url('Admin/Purchase/create'); ?>" class="btn">
                         <div class="small-box bg-aqua" >
                             <div class="inner">
 
@@ -29,14 +29,14 @@
                             <div class="icon">
                                 <i class="fa fa-fw fa-briefcase"></i>
                             </div>
-                            <a href="<?php echo site_url('purchase/create'); ?>" class="small-box-footer">Purchase Create <i class="fa fa-arrow-circle-right"></i></a>
+                            <a href="<?php echo site_url('Admin/Purchase/create'); ?>" class="small-box-footer">Purchase Create <i class="fa fa-arrow-circle-right"></i></a>
                         </div></a>
                 </div>
                 <!-- ./col -->
 
                 <div class="col-lg-3 col-xs-6">
                     <!-- small box -->
-                    <a href="<?php echo site_url('sales/create'); ?>" class="btn ">
+                    <a href="<?php echo site_url('/Admin/Sales/create'); ?>" class="btn ">
                         <div class="small-box bg-aqua">
                             <div class="inner">
                                 <h2></h2>
@@ -45,14 +45,14 @@
                             <div class="icon">
                                 <i class="fa fa-fw fa-cart-plus"></i>
                             </div>
-                            <a href="<?php echo site_url('sales/create'); ?>" class="small-box-footer">Sale Create <i class="fa fa-arrow-circle-right"></i></a>
+                            <a href="<?php echo site_url('/Admin/Sales/create'); ?>" class="small-box-footer">Sale Create <i class="fa fa-arrow-circle-right"></i></a>
                         </div></a>
                 </div>
                 <!-- ./col -->
 
                 <div class="col-lg-3 col-xs-6">
                     <!-- small box -->
-                    <a href="<?php echo site_url('transaction/create'); ?>" class="btn">
+                    <a href="<?php echo site_url('Admin/Transaction/create'); ?>" class="btn">
                         <div class="small-box bg-yellow">
                             <div class="inner">
                                 <h2></h2>
@@ -61,13 +61,13 @@
                             <div class="icon">
                                 <i class="fa fa-fw fa-exchange"></i>
                             </div>
-                            <a href="<?php echo site_url('transaction/create'); ?>" class="small-box-footer">Transaction Create <i class="fa fa-arrow-circle-right"></i></a>
+                            <a href="<?php echo site_url('Admin/Transaction/create'); ?>" class="small-box-footer">Transaction Create <i class="fa fa-arrow-circle-right"></i></a>
                         </div></a>
                 </div>
                 <!-- ./col -->
                 <div class="col-lg-3 col-xs-6">
                     <!-- small box -->
-                    <a href="<?php echo site_url('ledger_nagodan'); ?>" class="btn">
+                    <a href="<?php echo site_url('Admin/Ledger_nagodan'); ?>" class="btn">
                         <div class="small-box bg-green">
                             <div class="inner">
                                 <h2></h2>
@@ -76,7 +76,7 @@
                             <div class="icon">
                                 <i class="fa fa-book"></i>
                             </div>
-                            <a href="<?php echo site_url('ledger_nagodan'); ?>" class="small-box-footer">View Ledger <i class="fa fa-arrow-circle-right"></i></a>
+                            <a href="<?php echo site_url('Admin/Ledger_nagodan'); ?>" class="small-box-footer">View Ledger <i class="fa fa-arrow-circle-right"></i></a>
                         </div></a>
                 </div>
                 <!-- ./col -->
@@ -85,7 +85,7 @@
             <div class="row">
                 <div class="col-lg-3 col-xs-6">
                     <!-- small box -->
-                    <a href="<?php echo site_url('ledger'); ?>" class="btn">
+                    <a href="<?php echo site_url('Admin/Ledger'); ?>" class="btn">
                         <div class="small-box bg-yellow">
                             <div class="inner">
                                 <h2></h2>
@@ -94,13 +94,13 @@
                             <div class="icon">
                                 <i class="fa fa-book"></i>
                             </div>
-                            <a href="<?php echo site_url('ledger'); ?>" class="small-box-footer">View Ledger <i class="fa fa-arrow-circle-right"></i></a>
+                            <a href="<?php echo site_url('Admin/Ledger'); ?>" class="small-box-footer">View Ledger <i class="fa fa-arrow-circle-right"></i></a>
                         </div></a>
                 </div>
                 <!-- ./col -->
                 <div class="col-lg-3 col-xs-6">
                     <!-- small box -->
-                    <a href="<?php echo site_url('ledger_suppliers'); ?>" class="btn">
+                    <a href="<?php echo site_url('Admin/Ledger_suppliers'); ?>" class="btn">
                         <div class="small-box bg-yellow">
                             <div class="inner">
                                 <h2></h2>
@@ -109,13 +109,13 @@
                             <div class="icon">
                                 <i class="fa fa-book"></i>
                             </div>
-                            <a href="<?php echo site_url('ledger_suppliers'); ?>" class="small-box-footer">View Ledger <i class="fa fa-arrow-circle-right"></i></a>
+                            <a href="<?php echo site_url('Admin/Ledger_suppliers'); ?>" class="small-box-footer">View Ledger <i class="fa fa-arrow-circle-right"></i></a>
                         </div></a>
                 </div>
                 <!-- ./col -->
                 <div class="col-lg-3 col-xs-6">
                     <!-- small box -->
-                    <a href="<?php echo site_url('ledger_bank'); ?>" class="btn">
+                    <a href="<?php echo site_url('Admin/Ledger_bank'); ?>" class="btn">
                         <div class="small-box bg-green">
                             <div class="inner">
                                 <h2></h2>
@@ -124,13 +124,13 @@
                             <div class="icon">
                                 <i class="fa fa-book"></i>
                             </div>
-                            <a href="<?php echo site_url('ledger_bank'); ?>" class="small-box-footer">View Ledger <i class="fa fa-arrow-circle-right"></i></a>
+                            <a href="<?php echo site_url('Admin/Ledger_bank'); ?>" class="small-box-footer">View Ledger <i class="fa fa-arrow-circle-right"></i></a>
                         </div></a>
                 </div>
                 <!-- ./col -->
                 <div class="col-lg-3 col-xs-6">
                     <!-- small box -->
-                    <a href="<?php echo site_url('ledger_loan'); ?>" class="btn">
+                    <a href="<?php echo site_url('Admin/Ledger_loan'); ?>" class="btn">
                         <div class="small-box bg-green">
                             <div class="inner">
                                 <h2></h2>
@@ -139,7 +139,7 @@
                             <div class="icon">
                                 <i class="fa fa-book"></i>
                             </div>
-                            <a href="<?php echo site_url('ledger_loan'); ?>" class="small-box-footer">View Ledger <i class="fa fa-arrow-circle-right"></i></a>
+                            <a href="<?php echo site_url('Admin/Ledger_loan'); ?>" class="small-box-footer">View Ledger <i class="fa fa-arrow-circle-right"></i></a>
                         </div></a>
                 </div>
                 <!-- ./col -->

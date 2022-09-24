@@ -1739,7 +1739,7 @@ function calculateDueAndShowBtn() {
       success: function(html){
       $("#loading-image").hide();
         $("#viewpage").html(html).show();
-        // $("#viewpage").css("margin-left","0px");
+        $("#viewpage").css("margin-left","0px");
         $('.select2').select2();
         var ladgerTable = $('#example1').DataTable({
             "pageLength": 10,
@@ -1757,7 +1757,7 @@ function calculateDueAndShowBtn() {
       $('.treeview-menu li').attr('class', '');
       $('ul .active').attr('class', '');
       $('.treeview .menu-open').attr('class', '');
-      $(val).parent().attr('class','treeview active');
+      $(val).parent().attr('class','active');
   }
 
   $(document).on('submit','#geniusform',function(e){

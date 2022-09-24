@@ -9,7 +9,7 @@
             </div>
             <div class="pull-left info">
                 <p><?php echo newSession()->name;?></p>
-                <a href="#"><i class="fa fa-circle text-success"></i> Online</a>
+                <a href="#" ><i class="fa fa-circle text-success"></i> Online</a>
             </div>
         </div>
 
@@ -17,17 +17,17 @@
         <ul class="sidebar-menu" data-widget="tree">
             <li class="header">MAIN NAVIGATION</li>
             <?php $role_id = newSession()->role;?>
-            <li class="active">
-<!--                <a href="--><?php //echo base_url('Admin/Dashboard')?><!--">-->
-<!--                    <i class="fa fa-dashboard"></i> <span>Dashboard</span>-->
-<!--                </a>-->
+
+
+            <li class="treeview Active">
+
                 <?php
                     echo add_main_ajax_based_menu_with_permission('Dashboard', '/Admin/Dashboard', $role_id, 'fa fa-dashboard', '/Admin/DashboardAjax');
                 ?>
             </li>
 
             <li class="treeview">
-                <a href="#">
+                <a href="#" >
                     <i class="fa fa-list-alt"></i>
                     <span>Sales</span>
                     <span class="pull-right-container">
@@ -42,7 +42,7 @@
             </li>
 
             <li class="treeview">
-                <a href="#">
+                <a href="#" >
                     <i class="fa fa-list-alt"></i>
                     <span>Purchase </span>
                     <span class="pull-right-container">
@@ -55,7 +55,7 @@
             </li>
 
             <li class="treeview">
-                <a href="#">
+                <a href="#" >
                     <i class="fa fa-list-alt"></i>
                     <span>Transaction</span>
                     <span class="pull-right-container">
@@ -69,7 +69,7 @@
             </li>
 
             <li class="treeview">
-                <a href="#">
+                <a href="#" >
                     <i class="fa fa-list-alt"></i>
                     <span>Stock</span>
                     <span class="pull-right-container">
@@ -85,7 +85,7 @@
             </li>
 
             <li class="treeview">
-                <a href="#">
+                <a href="#" >
                     <i class="fa fa-list-alt"></i>
                     <span>Ledger</span>
                     <span class="pull-right-container">
@@ -118,7 +118,7 @@
             <li><?php echo add_main_ajax_based_menu_with_permission('Trial Balance', '/Admin/Trial_balance', $role_id, 'fa fa-list-alt', '/Admin/Trial_balance_ajax'); ?> </li>
 
             <li class="treeview">
-                <a href="#">
+                <a href="#" >
                     <i class="fa fa-list-alt"></i>
                     <span>Report</span>
                     <span class="pull-right-container">
@@ -137,7 +137,7 @@
             </li>
 
             <li class="treeview">
-                <a href="#">
+                <a href="#" >
                     <i class="fa fa-list-alt"></i>
                     <span>Customer </span>
                     <span class="pull-right-container">
@@ -156,7 +156,7 @@
             <?php echo add_main_ajax_based_menu_with_permission('Account Head', '/Admin/Loan_provider', $role_id, 'fa fa-list-alt', '/Admin/Loan_provider_ajax'); ?>
 
             <li class="treeview">
-                <a href="#">
+                <a href="#" >
                     <i class="fa fa-list-alt"></i>
                     <span>Bank</span>
                     <span class="pull-right-container">
@@ -172,7 +172,7 @@
             </li>
 
             <li class="treeview">
-                <a href="#">
+                <a href="#" >
                     <i class="fa fa-list-alt"></i>
                     <span>Employee</span>
                     <span class="pull-right-container">
@@ -186,7 +186,7 @@
             </li>
 
             <li class="treeview">
-                <a href="#">
+                <a href="#" >
                     <i class="fa fa-list-alt"></i>
                     <span>Users </span>
                     <span class="pull-right-container">
@@ -213,4 +213,3 @@
     <!-- /.sidebar -->
 </aside>
 
-<span id="viewpage"  >
