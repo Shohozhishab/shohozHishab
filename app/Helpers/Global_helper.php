@@ -248,16 +248,14 @@ function subCatListInOption($categoryId)
     $query = $table->where('parent_pro_cat',$catId)->where('sch_id',$_SESSION['shopId'])->where('deleted IS NULL')->get();
 
     $options = '';
-    if (!empty($catId)) {
+
 
         foreach ($query->getResult() as $value) {
             $options .= '<option value="' . $value->prod_cat_id . '" ';
             $options .= ($value->prod_cat_id == $categoryId ) ? ' selected="selected"' : '';
             $options .= '>' .$value->product_category. '</option>';
         }
-    }else{
 
-    }
 
     return $options;
 

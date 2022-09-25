@@ -571,18 +571,13 @@ class Purchase extends BaseController
             $i = count($this->cart->contents());
             $data2 = array(
                 'id' => ++$i,
-                'name' => strval($data['name']),
+                'name' => $data['name'],
                 'unit' => $data['unit'],
                 'qty' => $data['qty'],
                 'price' => $data['price'],
-                'salePrice' => $data['salePrice']
+                'salePrice' => $data['salePrice'],
+                'cat_id' => $data['subCatId']
             );
-
-            if (!empty($subCatId)) {
-                $data2['cat_id'] = $data['subCatId'];
-            } else {
-                $data2['cat_id'] = $data['category'];
-            }
 //            $this->cart->product_name_rules = '[:print:]';
             $this->cart->insert($data2);
             $this->session->set('cartType', 'purchase');
@@ -888,7 +883,7 @@ class Purchase extends BaseController
                     'purchase_price' => $this->request->getPost('purchase_price[]')[$i],
                     'selling_price' => $this->request->getPost('selling_price[]')[$i],
                     'supplier_id' => $supplierId,
-                    'prod_cat_id' => $this->request->getPost('sub_category[]')[$i],
+                    'prod_cat_id' => $this->request->getPost('prod_cat_id[]')[$i],
                     'createdBy' => $userId,
                     'createdDtm' => date('Y-m-d h:i:s')
                 );
@@ -932,13 +927,12 @@ class Purchase extends BaseController
 
             DB()->transComplete();
 
-            $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-            return redirect()->to(site_url('Admin/Purchase'));
-
-
             $this->cart->destroy();
             unset($_SESSION['supplier_id']);
             unset($_SESSION['purchaseId']);
+
+            $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+            return redirect()->to(site_url('Admin/Purchase'));
         }else{
             $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">Your cart is empty! <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
             return redirect()->to(site_url('Admin/Purchase/new_product'));

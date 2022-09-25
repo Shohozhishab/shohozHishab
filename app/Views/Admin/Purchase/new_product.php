@@ -27,9 +27,9 @@
                                     </div>
                                     <div class="box-body ">
                                         <input type="hidden" class="form-control" name="purchase_id"
-                                               value="<?php echo $purchaseId; ?>" readonly>
+                                               value="<?php echo $purchaseId; ?>" >
                                         <input type="hidden" class="form-control" name="supplier_id"
-                                               value="<?php echo $supplierId; ?>" readonly>
+                                               value="<?php echo $supplierId; ?>" >
 
                                         <div class="form-group col-xs-3">
                                             <label for="int">Category </label>
