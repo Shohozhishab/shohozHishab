@@ -9,13 +9,14 @@
     </section>
 
     <!-- Main content -->
-    <section class="content">
+    <section class="content" id="reload">
         <!-- Small boxes (Stat box) -->
-        <div class="row">
+        <div class="row" >
+            <?php if (shop_opening_status() == 0) {?>
             <div class="col-lg-12">
                 <?php echo $menu;?>
             </div>
-
+            <?php } ?>
             <div class="col-lg-12" style="margin-top: 15px;">
 
                 <div class="box">
@@ -26,6 +27,7 @@
                             <div class="col-lg-3">
                             </div>
                             <div class="col-lg-12" style="margin-top: 20px;">
+                                <div id="message"></div>
                                 <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
                             </div>
                         </div>
@@ -41,7 +43,7 @@
                             </div>
                             <div class="col-xs-12">
                                 <label>Are you sure, you want to run it? You will not be able to put any starting data after running the business.</label><br>
-                                <a href="#" onclick="opening_status('<?php echo site_url('closing/closingajax/change_status') ?>')" class="btn btn-info btn-closing" ><i class="fa fa-clock-o"></i> <span>Yes</span></a>
+                                <a href="#" onclick="opening_status('<?php echo site_url('Admin/Closing/change_status') ?>')" class="btn btn-info btn-closing" ><i class="fa fa-clock-o"></i> <span>Yes</span></a>
                             </div>
                         <?php }else{ ?>
                             <div class="col-xs-12">

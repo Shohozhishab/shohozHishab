@@ -578,7 +578,7 @@ class Purchase extends BaseController
                 'salePrice' => $data['salePrice'],
                 'cat_id' => $data['subCatId']
             );
-//            $this->cart->product_name_rules = '[:print:]';
+
             $this->cart->insert($data2);
             $this->session->set('cartType', 'purchase');
 

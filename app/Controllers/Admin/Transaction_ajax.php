@@ -143,6 +143,34 @@ class Transaction_ajax extends BaseController
         }
     }
 
+    public function salaryreceipt($id)
+    {
+        $isLoggedIn = $this->session->isLoggedIn;
+        $role_id = $this->session->role;
+        if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
+            return redirect()->to(site_url('Admin/login'));
+        } else {
+            $shopId = $this->session->shopId;
+            $userId = $this->session->userId;
+            $shopTab = DB()->table('shops');
+            $data['shops'] = $shopTab->where('sch_id', $shopId)->get()->getResult();
+            $data['transactionId'] = $id;
+
+
+            // All Permissions
+            //$perm = array('create','read','update','delete','mod_access');
+            $perm = $this->permission->module_permission_list($role_id, $this->module_name);
+            foreach ($perm as $key => $val) {
+                $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
+            }
+            if ($data['mod_access'] == 1) {
+                echo view('Admin/Transaction/salaryreceipt', $data);
+            } else {
+                echo view('no_permission');
+            }
+        }
+    }
+
 
 
 

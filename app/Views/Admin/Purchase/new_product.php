@@ -46,7 +46,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-xs-3">
-                                            <label for="varchar">Product Name </label>
+                                            <label for="varchar">Product Name </label> <span id="nameValid" style="color: red;" ></span>
                                             <input type="text" class="form-control" name="name" id="name"
                                                    placeholder="Name"/>
                                         </div>

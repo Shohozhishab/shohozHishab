@@ -33,7 +33,7 @@ class Role_ajax extends BaseController
         }else {
             $shopId = $this->session->shopId;
             $rolesTable = DB()->table('roles');
-            $data['roles'] = $rolesTable->get()->getResult();
+            $data['roles'] = $rolesTable->where('sch_id',$shopId)->get()->getResult();
 
 
             // All Permissions

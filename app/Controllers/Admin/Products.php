@@ -124,6 +124,7 @@ class Products extends BaseController
 
         $this->validation->setRules([
             'selling_price' => ['label' => 'selling_price', 'rules' => 'required'],
+            'brand_id' => ['label' => 'brand_id', 'rules' => 'required'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
