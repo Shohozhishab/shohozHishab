@@ -1266,5 +1266,20 @@ class Closing extends BaseController
         }
     }
 
+    public function change_status()
+    {
+
+        $shopId = $this->session->shopId;
+        $userId = $this->session->userId;
+
+        $data = array(
+            'opening_status' =>  '1',
+        );
+
+        $shopsTab = DB()->table('shops');
+        $shopsTab->where('sch_id', $shopId)->update($data);
+
+        print '<div class="alert alert-success alert-dismissible" role="alert">Update Record Success.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+    }
 
 }

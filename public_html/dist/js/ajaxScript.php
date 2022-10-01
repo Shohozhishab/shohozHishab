@@ -67,16 +67,35 @@ function goBack() {
         var price = $('[name=price]').val();
         var salePrice = $('[name=selling_price]').val();
         var qty = $('[name=qty]').val();
-          $.ajax({
-            type: "POST",
-            url: "<?php echo site_url('Admin/Purchase/addCart') ?>",
-            dataType: "text",
-            data: {subCatId: subCatId,name:name,price:price,salePrice:salePrice,qty:qty,category:category,unit:unit},
-            success: function(msg){
-                $('#message').html(msg);
-              location.reload();
-            }
-          });
+
+        var specialChars = "<>@!#$%^&*()_+[]{}?:;|'\"\\,./~`="
+        var check = function(string){
+              for(i = 0; i < specialChars.length;i++){
+                  if(string.indexOf(specialChars[i]) > -1){
+                      return true
+                  }
+              }
+              return false;
+          }
+
+        if(check($('[name=name]').val()) == false){
+            $.ajax({
+                type: "POST",
+                url: "<?php echo site_url('Admin/Purchase/addCart') ?>",
+                dataType: "text",
+                data: {subCatId: subCatId,name:name,price:price,salePrice:salePrice,qty:qty,category:category,unit:unit},
+                success: function(msg){
+                    $('#message').html(msg);
+                    location.reload();
+                }
+            });
+        }else{
+            $('#nameValid').html('Illegal characters');
+        }
+
+          
+          
+          
       }
 
       function remove_cart(Id){
@@ -318,7 +337,7 @@ function goBack() {
           var view = '<div class="form-group"><label for="payment_type">Payment Type </label><select class="form-control" onchange="checkBank2(this.value)" name="payment_type" required><option value="" >Please Select</option><option value="1"  >Bank</option><option value="3"  >Chaque</option><option value="2" >Cash</option></select></div>'
           $("#paymentloPo").html(view).show();
         }else{
-          view ='<div class="form-group" id="paymentloPo"><label for="payment_type">Payment Type </label><select class="form-control" onchange="checkBank(this.value)" name="payment_type"><option value="" >Please Select</option><option value="1"  >Chaque/Bank</option><option value="2" >Cash</option></select></div>';
+          view ='<div class="form-group" id="paymentloPo"><label for="payment_type">Payment Type </label><select class="form-control" onchange="checkBank(this.value)" name="payment_type" required><option value="" >Please Select</option><option value="1"  >Chaque/Bank</option><option value="2" >Cash</option></select></div>';
 
           $("#paymentloPo").html(view).show();
           $("#paymentCus").html(view).show();
@@ -1957,8 +1976,7 @@ function opening_status(url){
             $("#loading-image").hide();
             $('#message').html(html);
             setTimeout(function(){
-              $('#reload').load(document.URL + '#reload .content-header');
-              $('#reload2').load(document.URL + '#reload2 .box-body');
+                location.reload();
             }, 1000);
           }
         });
