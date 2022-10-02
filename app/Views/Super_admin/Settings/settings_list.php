@@ -1,10 +1,10 @@
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
-        <h1> Settings <small>Settings List</small> </h1>
+        <h1> Profile <small>Profile List</small> </h1>
         <ol class="breadcrumb">
             <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-            <li class="active">Settings</li>
+            <li class="active">Profile</li>
         </ol>
     </section>
 
@@ -19,7 +19,7 @@
                     <div class="box-header">
                         <div class="row">
                             <div class="col-lg-9">
-                                <h3 class="box-title">Settings List</h3>
+                                <h3 class="box-title">Profile List</h3>
                             </div>
                             <div class="col-lg-3">
 <!--                                <a href="--><?php //echo base_url('Super_admin/Settings/create')?><!--" class="btn btn-block btn-primary">Add</a>-->
@@ -33,7 +33,7 @@
                     </div>
                     <!-- /.box-header -->
                     <div class="box-body">
-                        <table id="example1" class="table table-bordered table-striped text-capitalize">
+                        <table class="table table-bordered table-striped text-capitalize">
                             <thead>
                             <tr>
                                 <th>No</th>

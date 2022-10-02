@@ -35,7 +35,7 @@ class Ledger_capital_ajax extends BaseController
 
             $ledger_capitalTab = DB()->table('ledger_capital');
             $data['ledger_capital'] = $ledger_capitalTab->where('sch_id', $shopId)->get()->getResult();
-
+            $data['menu'] = view('Admin/menu_ledger');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);

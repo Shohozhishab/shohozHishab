@@ -12,7 +12,9 @@
     <section class="content">
         <!-- Small boxes (Stat box) -->
         <div class="row">
-
+            <div class="col-xs-12" style="margin-bottom: 15px;">
+                <?php echo $menu;?>
+            </div>
             <div class="col-xs-12">
 
                 <div class="box">
@@ -38,7 +40,7 @@
 
 
                                     <button type="submit" class="btn btn-primary geniusSubmit-btn">Update</button>
-                                    <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Bank_ajax/'); ?>','<?php echo '/Admin/bank/'; ?>'),activeTab(this)" class="btn btn-default">Cancel</a>
+                                    <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Bank_ajax/'); ?>','<?php echo '/Admin/Bank/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
                             </div>
 

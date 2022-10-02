@@ -572,12 +572,12 @@ function get_total_student_count_by_parentID($parentID)
 
 
 function profile_image(){
-    $CI =DB();
+    $table = DB()->table('shops');
 
     $shopId = isset($_SESSION['shopId']) ? $_SESSION['shopId'] : "0";
 
     if ($shopId != 0) {
-        $query = $CI->db->query("SELECT `image` FROM `shops` WHERE `sch_id` = ".$shopId)->row();
+        $query = $table->where('sch_id',$shopId)->get()->getRow();
         $result = $query->image;
     }else{
         $result = "#";
@@ -588,12 +588,12 @@ function profile_image(){
 
 
 function profile_name(){
-    $CI =DB();
+    $table = DB()->table('shops');
 
     $shopId = isset($_SESSION['shopId']) ? $_SESSION['shopId'] : "0";
 
     if ($shopId != 0) {
-        $query = $CI->db->query("SELECT `name` FROM `shops` WHERE `sch_id` = ".$shopId)->row();
+        $query = $table->where('sch_id',$shopId)->get()->getRow();
 
         $result = $query->name;
 
@@ -604,10 +604,10 @@ function profile_name(){
 }
 
 function super_profile_name(){
-    $CI =DB();
+    $table = DB()->table('admin');
 
-    $supeId = $_SESSION[userIdSuper];
-    $query = $CI->db->query("SELECT `name` FROM `admin` WHERE `user_id` = ".$supeId)->row();
+    $supeId = $_SESSION['userIdSuper'];
+    $query = $table->where('user_id',$supeId)->get()->getRow();
     $result = $query->name;
     return $result;
 }
@@ -952,12 +952,10 @@ function selectOptions($selected = '', $array = null) {
 
 
 function profile_image_super($Id){
-    $CI =DB();
-
-    //$userIdSuper = $this->session->userdata(userIdSuper);
+    $table = DB()->table('admin');
 
     if ($Id != 0) {
-        $query = $CI->db->query("SELECT `pic` FROM `admin` WHERE `user_id` = ".$Id)->row();
+        $query = $table->where('user_id',$Id)->get()->getRow();
 
         $result = $query->pic;
 
@@ -1104,5 +1102,22 @@ function add_main_ajax_based_menu_with_permission($title, $url, $roleId, $icon, 
 
 
 
+
+}
+
+
+function add_main_menu($title, $url, $access, $icon){
+    // $title, $url, $icon, $access.
+    $active_url  = current_url();
+
+
+    $menu       = '';
+    $class_active   = ($active_url == base_url('index.php'.$url) ) ? 'class="active"' : '';
+
+    $menu .= '<li '.$class_active.'><a href="'. base_url() .$url .'">';
+    $menu .= '<i class="fa '. $icon .'"></i>';
+    $menu .= '<span>'.$title .'</span>';
+    $menu .= '</a><li>';
+    return $menu;
 
 }

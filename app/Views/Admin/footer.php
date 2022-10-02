@@ -1,7 +1,7 @@
 
 <footer class="main-footer no-print">
     <div class="pull-right hidden-xs">
-        <b>Version</b> 2.4.0
+        <b>Version</b> <?php print accounting_version; ?>
     </div>
     <strong>Copyright &copy; 2022-2023 <a href="#">DNationsoft</a>.</strong> All rights
     reserved.

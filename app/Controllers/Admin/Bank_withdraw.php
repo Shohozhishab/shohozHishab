@@ -36,7 +36,7 @@ class Bank_withdraw extends BaseController
 
             $bank = DB()->table('bank');
             $data['bank'] = $bank->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
-
+            $data['menu'] = view('Admin/menu_bank');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -64,7 +64,7 @@ class Bank_withdraw extends BaseController
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Bank_withdraw/create_action');
 
-
+            $data['menu'] = view('Admin/menu_bank');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);

@@ -13,7 +13,10 @@
     <section class="content">
         <!-- Small boxes (Stat box) -->
         <div class="row">
-
+            <div class="col-xs-12" style="margin-bottom: 15px;">
+                <a href="#" onclick="showData('<?php echo site_url('/Admin/Role_ajax/create/') ?>','/Admin/Role/create/')" class="btn btn-default">Add</a>
+                <a href="#" onclick="showData('<?php echo site_url('/Admin/User_ajax/'); ?>','<?php echo '/Admin/User/';?>')"  class="btn btn-default">Users</a>
+            </div>
             <div class="col-xs-12">
 
                 <div class="box">

@@ -22,7 +22,9 @@
                     <!-- /.box-header -->
                     <div class="box-body">
                         <div class="row">
+                            <div class="col-lg-12">
                             <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
+                            </div>
                             <div class="col-lg-6">
                                 <form action="<?php echo $action; ?>" method="post">
 

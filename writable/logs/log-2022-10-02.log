@@ -1,0 +1,22 @@
+CRITICAL - 2022-10-02 10:38:00 --> Undefined variable: menu
+in APPPATH\Views\Admin\Sales\list.php on line 16.
+ 1 APPPATH\Views\Admin\Sales\list.php(16): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: menu', 'APPPATH\\Views\\Admin\\Sales\\list.php', 16, [...])
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\Sales\\list.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Sales/list', [], true)
+ 5 APPPATH\Controllers\Admin\Sales_ajax.php(45): view('Admin/Sales/list', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Sales_ajax->index()
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Sales_ajax))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2022-10-02 10:49:18 --> Undefined variable: menu
+in APPPATH\Views\Admin\Return_sale\search.php on line 17.
+ 1 APPPATH\Views\Admin\Return_sale\search.php(17): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: menu', 'APPPATH\\Views\\Admin\\Return_sale\\search.php', 17, [...])
+ 2 SYSTEMPATH\View\View.php(213): include('APPPATH\\Views\\Admin\\Return_sale\\search.php')
+ 3 SYSTEMPATH\View\View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1137): CodeIgniter\View\View->render('Admin/Return_sale/search', [], true)
+ 5 APPPATH\Controllers\Admin\Return_sale.php(69): view('Admin/Return_sale/search', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(904): App\Controllers\Admin\Return_sale->invoice_search()
+ 7 SYSTEMPATH\CodeIgniter.php(457): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Return_sale))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(148): CodeIgniter\CodeIgniter->run()

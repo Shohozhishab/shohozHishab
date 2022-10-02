@@ -26,6 +26,7 @@
                             </div>
                             <div class="col-lg-12" style="margin-top: 20px;">
                                 <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
+
                             </div>
                         </div>
 
@@ -48,7 +49,7 @@
                             <?php $i=1; foreach ($license as $val){ ?>
                                 <tr>
                                     <td><?php echo $i++?></td>
-                                    <td><?php echo $val->sch_id;?></td>
+                                    <td><?php echo get_data_by_id('name','shops','sch_id',$val->sch_id) ?></td>
                                     <td><?php echo $val->lic_key;?></td>
                                     <td><?php echo $val->start_date;?></td>
                                     <td><?php echo $val->end_date;?></td>

@@ -36,7 +36,7 @@ class Sales extends BaseController
             $salesTable = DB()->table('sales');
             $data['sales'] = $salesTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
 
-
+            $data['menu'] = view('Admin/menu_sales',$data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -66,7 +66,7 @@ class Sales extends BaseController
             $data['sales'] = $salesTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
 
             $data['action'] = base_url('Admin/Sales/create_action');
-
+            $data['menu'] = view('Admin/menu_sales',$data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -771,6 +771,47 @@ class Sales extends BaseController
 
         $this->cart->destroy();
         return redirect()->to(site_url('Admin/Invoice/view/'.$invoiceId));
+    }
+
+    public function scanAddToCart(){
+        $shopId = $this->session->shopId;
+
+        $proId = $this->request->getPost('prod_id');
+
+        $checkShop = get_data_by_id('sch_id', 'products', 'prod_id', $proId);
+
+        if ($checkShop == $shopId) {
+
+            $proName = get_data_by_id('name', 'products', 'prod_id', $proId);
+            $proPrice = get_data_by_id('selling_price', 'products', 'prod_id', $proId);
+            $quantity = 1;
+
+            $productQnt = get_data_by_id('quantity', 'products', 'prod_id', $proId);
+
+            $qty = 0;
+            foreach ($this->cart->contents() as $row) {
+                if ($proId == $row['id']) {
+                    $qty = $row['qty'];
+                }
+            }
+            $totalquantity = $quantity + $qty;
+
+            if ($productQnt >= $totalquantity) {
+                if ($quantity > 0) {
+                    $data = array(
+                        'id' => $proId,
+                        'name' => strval($proName),
+                        'qty' => $quantity,
+                        'price' => $proPrice
+                    );
+                    $this->cart->insert($data);
+                }
+            }
+            $this->session->set('cartType', 'sale');
+        }else{
+            print '<div class="alert alert-warning alert-dismissible" role="alert">Warning: You have no available product.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+
     }
 
 

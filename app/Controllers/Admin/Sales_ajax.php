@@ -34,7 +34,7 @@ class Sales_ajax extends BaseController
             $salesTable = DB()->table('sales');
             $data['sales'] = $salesTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
 
-
+            $data['menu'] = view('Admin/menu_sales',$data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -61,7 +61,7 @@ class Sales_ajax extends BaseController
             $data['sales'] = $salesTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
 
             $data['action'] = base_url('Admin/Sales/create_action');
-
+            $data['menu'] = view('Admin/menu_sales',$data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);

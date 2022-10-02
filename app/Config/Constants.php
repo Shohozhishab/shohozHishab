@@ -18,6 +18,8 @@ defined('APP_NAMESPACE') || define('APP_NAMESPACE', 'App');
 //server type change e.g : 'local', 'shared', 'dedicated'
 defined('serverType') || define('serverType', 'local');
 
+defined('accounting_version') || define('accounting_version', '3.0.0');
+
 /*
  | --------------------------------------------------------------------------
  | Composer Path

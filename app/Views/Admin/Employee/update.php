@@ -12,7 +12,11 @@
     <section class="content">
         <!-- Small boxes (Stat box) -->
         <div class="row">
+            <div class="col-xs-12" style="margin-bottom: 15px;">
+                <a href="#" onclick="showData('<?php echo site_url('/Admin/Employee_ajax/'); ?>','<?php echo '/Admin/Employee/';?>')"  class="btn btn-default"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to list</a>
 
+                <a href="#" onclick="showData('<?php echo site_url('/Admin/Ledger_employee_ajax') ?>','/Admin/Ledger_employee')" class="btn btn-default">Salary</a>
+            </div>
             <div class="col-xs-12">
 
                 <div class="box">

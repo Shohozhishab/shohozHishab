@@ -1756,7 +1756,7 @@ function calculateDueAndShowBtn() {
         $("#loading-image").show();
       },
       success: function(html){
-      $("#loading-image").hide();
+        $("#loading-image").hide();
         $("#viewpage").html(html).show();
         $("#viewpage").css("margin-left","0px");
         $('.select2').select2();
@@ -1764,7 +1764,7 @@ function calculateDueAndShowBtn() {
             "pageLength": 10,
             "order": [ 0, 'asc' ],
             'ordering'    : true,
-          })
+        });
         ladgerTable.page('last').draw('page');
         yearpicker();
         history.pushState({ foo: 'bar' }, '', '<?php echo base_url() ?>'+getUrl2);
@@ -2100,13 +2100,14 @@ function opening_status(url){
   function QrScan(id){
       $.ajax({
           type: "POST",
-          url: "<?php echo site_url('sales/scanAddToCart') ?>",
+          url: "<?php echo site_url('Admin/Sales/scanAddToCart') ?>",
           data: {prod_id:id},
           beforeSend: function() {
               $("#loading-image").show();
           },
           success: function(message){
               $("#loading-image").hide();
+              $("#message").html(message);
               $("#TFtable").load(location.href + " #TFtable");
               $('#qrKey').val('');
 

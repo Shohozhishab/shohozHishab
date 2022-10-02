@@ -34,7 +34,7 @@ class Product_category extends BaseController
             $product_categoryTable = DB()->table('product_category');
             $data['product_category_data'] = $product_categoryTable->where('sch_id',$shopId)->get()->getResult();
 
-
+            $data['menu'] = view('Admin/menu_stock');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -61,7 +61,7 @@ class Product_category extends BaseController
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Product_category/create_action');
 
-
+            $data['menu'] = view('Admin/menu_stock');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -119,7 +119,7 @@ class Product_category extends BaseController
             $data['product_category'] = $product_categoryTable->where('prod_cat_id',$id)->get()->getRow();
             $data['action'] = base_url('Admin/Product_category/update_action');
 
-
+            $data['menu'] = view('Admin/menu_stock');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
