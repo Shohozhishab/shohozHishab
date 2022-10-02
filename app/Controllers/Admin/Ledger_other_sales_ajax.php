@@ -35,7 +35,7 @@ class Ledger_other_sales_ajax extends BaseController
 
             $ledger_other_salesTab = DB()->table('ledger_other_sales');
             $data['ledger_data'] = $ledger_other_salesTab->where('sch_id', $shopId)->get()->getResult();
-
+            $data['menu'] = view('Admin/menu_ledger');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);

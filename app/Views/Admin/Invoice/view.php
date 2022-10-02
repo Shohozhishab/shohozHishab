@@ -7,11 +7,18 @@
             <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
             <li class="active">Invoice</li>
         </ol>
+
+        <div class="row">
+            <div class="col-xs-12" style="margin-top: 15px;">
+                <?php echo $menu;?>
+            </div>
+        </div>
     </section>
 
     <section class="invoice">
         <!-- title row -->
         <div class="row">
+
             <div class="col-xs-12">
                 <h2 class="page-header">
                     <small class="pull-right">Date: <?php echo invoiceDateFormat(get_data_by_id('createdDtm','invoice','invoice_id',$invoiceId));?></small>

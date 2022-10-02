@@ -1,10 +1,10 @@
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
-        <h1> Settings <small>Settings Update</small> </h1>
+        <h1> Profile <small>Profile Update</small> </h1>
         <ol class="breadcrumb">
             <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-            <li class="active">Settings</li>
+            <li class="active">Profile</li>
         </ol>
     </section>
 
@@ -17,7 +17,7 @@
 
                 <div class="box">
                     <div class="box-header">
-                        <h3 class="box-title">Settings Update</h3>
+                        <h3 class="box-title">Profile Update</h3>
                     </div>
                     <!-- /.box-header -->
                     <div class="box-body">

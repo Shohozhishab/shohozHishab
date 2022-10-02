@@ -36,7 +36,7 @@ class Ledger_nagodan_ajax extends BaseController
             $table = DB()->table('ledger_nagodan');
             $data['ledger_nagodan_data'] = $table->where('sch_id',$shopId)->where('deleted IS NULL')->orderBy('ledg_nagodan_id','DESC')->get()->getResult();
 
-
+            $data['menu'] = view('Admin/menu_ledger');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);

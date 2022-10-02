@@ -59,7 +59,7 @@ class Purchase_report extends BaseController
 
 
 
-
+            $data['menu'] = view('Admin/menu_report');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -95,7 +95,7 @@ class Purchase_report extends BaseController
         }
         $data['purchase'] = $purchaseItem;
 
-
+        $data['menu'] = view('Admin/menu_report');
         echo view('Admin/header');
         echo view('Admin/sidebar');
         echo view('Admin/Purchase_report/search', $data);

@@ -36,6 +36,7 @@ class Bank_ajax extends BaseController
             $data['bank'] = $bankTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
 
 
+            $data['menu'] = view('Admin/menu_bank',$data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -62,6 +63,7 @@ class Bank_ajax extends BaseController
             $data['action2'] = base_url('Admin/Bank/existing_create_action');
 
 
+            $data['menu'] = view('Admin/menu_bank',$data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -89,6 +91,7 @@ class Bank_ajax extends BaseController
             $data['bank'] = $bankTable->where('bank_id',$id)->get()->getRow();
 
 
+            $data['menu'] = view('Admin/menu_bank',$data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);

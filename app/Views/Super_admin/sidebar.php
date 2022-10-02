@@ -5,7 +5,9 @@
         <!-- Sidebar user panel -->
         <div class="user-panel">
             <div class="pull-left image">
-                <img src="<?php echo base_url()?>/dist/img/user2-160x160.jpg" class="img-circle" alt="User Image">
+                <?php $userIdSuper = newSession()->userIdSuper;
+                $prosidenimg = no_image_view('/uploads/admin_image/' . profile_image_super($userIdSuper), 'uploads/admin_image/no_image.jpg', profile_image_super($userIdSuper)); ?>
+                <img src="<?php print $prosidenimg; ?>" class="img-circle" alt="User Image" width="25" height="25">
             </div>
             <div class="pull-left info">
                 <p><?php echo newSession()->sup_name;?></p>
@@ -21,31 +23,15 @@
 <!--                    <i class="fa fa-dashboard"></i> <span>Dashboard</span>-->
 <!--                </a>-->
 <!--            </li>-->
+             <?php
+                echo add_main_menu('Shops', '/Super_admin/Shops', 'shops', 'fa fa-list-alt');
+                echo add_main_menu('License', '/Super_admin/License', 'shops', 'fa fa-list-alt');
+                echo add_main_menu('Profile', '/Super_admin/Settings', 'shops', 'fa fa-gears');
+                echo add_main_menu('General Settings', '/Super_admin/General_settings', 'shops', 'fa fa-gears');
+
+            ?>
 
 
-            <li >
-                <a href="<?php echo base_url('Super_admin/Shops')?>">
-                    <i class="fa  fa-list-alt"></i> <span>Shops</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="<?php echo base_url('Super_admin/License')?>">
-                    <i class="fa  fa-list-alt"></i> <span>License</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="<?php echo base_url('Super_admin/Settings')?>">
-                    <i class="fa fa fa-gears"></i> <span>Settings</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="<?php echo base_url('Super_admin/General_settings')?>">
-                    <i class="fa fa fa-gears"></i> <span>General Settings</span>
-                </a>
-            </li>
 
 
         </ul>

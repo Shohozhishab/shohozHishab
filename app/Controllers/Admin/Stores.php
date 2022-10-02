@@ -36,7 +36,7 @@ class Stores extends BaseController
             $shopId = $this->session->shopId;
             $data['stores'] = $this->storesModel->where('sch_id',$shopId)->findAll();
 
-
+            $data['menu'] = view('Admin/menu_stock');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -63,7 +63,7 @@ class Stores extends BaseController
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Stores/create_action');
 
-
+            $data['menu'] = view('Admin/menu_stock');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -116,7 +116,7 @@ class Stores extends BaseController
             $data['stores'] = $this->storesModel->where('store_id',$id)->first();
             $data['action'] = base_url('Admin/Stores/update_action');
 
-
+            $data['menu'] = view('Admin/menu_stock');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);

@@ -35,7 +35,7 @@ class Ledger_purchase extends BaseController
 
             $ledger_purchaseTab = DB()->table('ledger_purchase');
             $data['ledger_purchase'] = $ledger_purchaseTab->where('sch_id', $shopId)->get()->getResult();
-
+            $data['menu'] = view('Admin/menu_ledger');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);

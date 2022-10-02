@@ -34,7 +34,7 @@ class Brand extends BaseController
             $brandTable = DB()->table('brand');
             $data['brand'] = $brandTable->where('sch_id',$shopId)->get()->getResult();
 
-
+            $data['menu'] = view('Admin/menu_stock');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -61,7 +61,7 @@ class Brand extends BaseController
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Brand/create_action');
 
-
+            $data['menu'] = view('Admin/menu_stock');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -137,7 +137,7 @@ class Brand extends BaseController
             $data['brand'] = $brandTable->where('brand_id',$id)->get()->getRow();
             $data['action'] = base_url('Admin/Brand/update_action');
 
-
+            $data['menu'] = view('Admin/menu_stock');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);

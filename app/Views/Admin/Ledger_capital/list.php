@@ -12,7 +12,9 @@
     <section class="content">
         <!-- Small boxes (Stat box) -->
         <div class="row">
-
+            <div class="col-xs-12" style="margin-bottom: 15px;">
+                <?php echo $menu;?>
+            </div>
             <div class="col-xs-12">
 
                 <div class="box">
@@ -90,9 +92,9 @@
                 <div class="col-xs-12" style="margin-bottom: 20px;   ">
                     <div class="col-xs-6">
                         <?php if(logo_image() == NULL){ ?>
-                            <img src="<?php echo base_url() ?>uploads/schools/no_image.jpg" alt="User Image" >
+                            <img src="<?php echo base_url() ?>/uploads/schools/no_image.jpg" alt="User Image" >
                         <?php }else{ ?>
-                            <img src="<?php echo base_url(); ?>uploads/schools/<?php echo logo_image(); ?>" class="" alt="User Image">
+                            <img src="<?php echo base_url(); ?>/uploads/schools/<?php echo logo_image(); ?>" class="" alt="User Image">
                         <?php } ?>
                     </div>
                     <div class="col-xs-6">

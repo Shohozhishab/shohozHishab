@@ -35,7 +35,7 @@ class Return_sale extends BaseController
             $return_saleTable = DB()->table('return_sale');
             $data['return_sale_data'] = $return_saleTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
 
-
+            $data['menu'] = view('Admin/menu_sales',$data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -63,7 +63,7 @@ class Return_sale extends BaseController
 
 //            print $invoiceId;
 //            die();
-
+            $data['menu'] = view('Admin/menu_sales',$data);
             echo view('Admin/header');
             echo view('Admin/sidebar');
             echo view('Admin/Return_sale/search',$data);
@@ -89,7 +89,7 @@ class Return_sale extends BaseController
             $data['invoiceId'] = $id;
 
 
-
+            $data['menu'] = view('Admin/menu_sales',$data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);

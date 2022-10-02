@@ -12,7 +12,11 @@
     <section class="content">
         <!-- Small boxes (Stat box) -->
         <div class="row">
+            <div class="col-xs-12" style="margin-bottom: 15px;">
+                <a href="#" onclick="showData('<?php echo site_url('/Admin/Customers_ajax/create/'); ?>','<?php echo '/Admin/Customers/create/';?>')"  class="btn btn-default">Register</a>
 
+                <a href="#" onclick="showData('<?php echo site_url('/Admin/Customer_type_ajax') ?>','/Admin/Customer_type')" class="btn btn-default">Customer type</a>
+            </div>
             <div class="col-xs-12">
 
                 <div class="box">
@@ -24,7 +28,7 @@
                             <div class="col-lg-3">
                                 <a href="javascript:void(0)"
                                    onclick="showData('<?php echo site_url('/Admin/Customers_ajax/create/'); ?>','<?php echo '/Admin/Customers/create/'; ?>')"
-                                   class="btn btn-block btn-primary">Add</a>
+                                   class="btn btn-block btn-primary">Register</a>
                             </div>
                             <div class="col-lg-12" style="margin-top: 20px;">
                                 <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>

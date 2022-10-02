@@ -12,7 +12,13 @@
     <section class="content">
         <!-- Small boxes (Stat box) -->
         <div class="row">
+            <div class="col-xs-12" style="margin-bottom: 15px;">
+                <?php echo $menu;?>
+            </div>
 
+            <div class="col-lg-12" style="margin-top: 20px;" id="message">
+                <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
+            </div>
             <div class="col-lg-8">
                 <div class="col-lg-12">
                     <div class="box">
@@ -60,7 +66,7 @@
                         <!-- /.box-header -->
                         <div class="box-body">
                             <div class="col-xs-12" id="box_form">
-                                <table class="table table-bordered table-striped">
+                                <table class="table table-bordered table-striped" id="TFtable">
                                     <thead>
                                     <tr>
                                         <th>No</th>

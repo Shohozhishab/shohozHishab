@@ -35,7 +35,7 @@ class Ledger_vat extends BaseController
 
             $ledger_vatTab = DB()->table('ledger_vat');
             $data['ledger_vat_data'] = $ledger_vatTab->where('sch_id', $shopId)->get()->getResult();
-
+            $data['menu'] = view('Admin/menu_ledger');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);

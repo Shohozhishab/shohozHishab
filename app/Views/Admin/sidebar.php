@@ -3,9 +3,11 @@
     <!-- sidebar: style can be found in sidebar.less -->
     <section class="sidebar">
         <!-- Sidebar user panel -->
-        <div class="user-panel">
+        <div class="user-panel" style="min-height: 65px;">
             <div class="pull-left image">
-                <img src="<?php echo base_url()?>/dist/img/user2-160x160.jpg" class="img-circle" alt="User Image">
+<!--                <img src="--><?php //echo base_url()?><!--/dist/img/user2-160x160.jpg" class="img-circle" alt="User Image">-->
+                <?php $imglogo =  no_image_view('/uploads/schools/'.logo_image(),'/uploads/schools/no_image_logo.jpg',logo_image()); ?>
+                <img src="<?php echo $imglogo; ?>" class="" alt="User Image">
             </div>
             <div class="pull-left info">
                 <p><?php echo newSession()->name;?></p>

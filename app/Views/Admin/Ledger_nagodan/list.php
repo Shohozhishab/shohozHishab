@@ -12,7 +12,9 @@
     <section class="content">
         <!-- Small boxes (Stat box) -->
         <div class="row">
-
+            <div class="col-xs-12" style="margin-bottom: 15px;">
+                <?php echo $menu;?>
+            </div>
             <div class="col-xs-12">
 
                 <div class="box">
