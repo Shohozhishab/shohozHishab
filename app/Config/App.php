@@ -24,7 +24,7 @@ class App extends BaseConfig
      *
      * @var string
      */
-    public $baseURL = 'http://shohozhishab.ci41/';
+    public $baseURL = 'http://shohozhishab.ci4/';
 
     /**
      * --------------------------------------------------------------------------
