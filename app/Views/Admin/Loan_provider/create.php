@@ -37,7 +37,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="address">Adress </label>
-                                        <textarea class="form-control" rows="3" name="address" id="address" placeholder="address"></textarea>
+                                        <textarea class="form-control" rows="3" name="address" id="address" placeholder="Address"></textarea>
                                     </div>
 
 

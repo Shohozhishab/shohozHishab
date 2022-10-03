@@ -12,15 +12,16 @@
     <section class="content">
         <!-- Small boxes (Stat box) -->
         <div class="row">
-            <div class="col-xs-12" style="margin-bottom: 15px;">
+            <div class="col-lg-12" style="margin-bottom: 15px;">
                 <?php echo $menu;?>
             </div>
 
-            <div class="col-lg-12" style="margin-top: 20px;" id="message">
+            <div class="col-lg-12" style="margin-top: 20px;" >
+                <div id="message"></div>
                 <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
             </div>
             <div class="col-lg-8">
-                <div class="col-lg-12">
+
                     <div class="box">
                         <div class="box-header">
                             <h3 class="box-title">Sales Create</h3>
@@ -150,7 +151,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+
             </div>
 
             <div class="col-lg-4" style="background-color: #e8b96f;padding: 10px;">

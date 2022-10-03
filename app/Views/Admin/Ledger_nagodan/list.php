@@ -75,7 +75,7 @@
                                             <td><?php echo $ledger_nagodan_data[$i]->ledg_nagodan_id ?></td>
                                             <td><?php echo $ledger_nagodan_data[$i]->createdDtm ?></td>
                                             <td><?php echo $particulars ?></td>
-                                            <td><?php echo $ledger_nagodan_data[$i]->trans_id ?></td>
+                                            <td><a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/read/' . $ledger_nagodan_data[$i]->trans_id); ?>','<?php echo '/Admin/Transaction/read/' . $ledger_nagodan_data[$i]->trans_id; ?>')" ><?php echo $ledger_nagodan_data[$i]->trans_id ?> </a></td>
                                             <td><?php echo $amountDr ?></td>
                                             <td><?php echo $amountCr ?></td>
                                             <td><?php echo showWithCurrencySymbol($ledger_nagodan_data[$i]->rest_balance) ?></td>

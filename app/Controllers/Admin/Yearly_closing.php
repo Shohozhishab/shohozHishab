@@ -526,7 +526,7 @@ class Yearly_closing extends BaseController
         DB()->query('use '.$newDb);
         $table = 'invoice';
         foreach ($data as $row){
-            $tableIn = DB()->table($database.'.invoice');
+            $tableIn = DB()->table('invoice');
             $check = $this->check_data_exists_in_table($table,'invoice_id',$row->invoice_id);
             if ($check == true) {
                 foreach($row as $key => $val){
