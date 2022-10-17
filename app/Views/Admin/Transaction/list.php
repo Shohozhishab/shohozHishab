@@ -134,7 +134,7 @@
 
                                     <div class="tab-pane fade in" id="loanProvider">
                                         <div class="box-header">
-                                            <h3 class="box-title">Account Holder Transaction</h3>
+                                            <h3 class="box-title">Account Head Transaction</h3>
                                         </div>
                                         <div class="box-body">
                                             <table class="table table-bordered table-striped loanProvider"

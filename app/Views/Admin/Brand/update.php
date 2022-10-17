@@ -27,7 +27,7 @@
                             <div id="message"></div>
                             <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
                             <div class="col-lg-6" >
-                                <form id="geniusform" action="<?php echo $action; ?>" method="post">
+                                <form id="geniusform" action="<?php echo $action; ?>" method="post" enctype="multipart/form-data" >
                                     <div class="form-group">
                                         <label for="varchar">Brand Name</label>
                                         <input type="text" class="form-control" name="name" id="name" placeholder="Brand" value="<?php echo $brand->name;?>" required>

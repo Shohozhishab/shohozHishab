@@ -102,7 +102,7 @@ function htmlRadio($name = 'input_radio', $selected = '', $array = ['Male' => 'M
 function getListInOption($selected, $tblId, $needCol, $table)
 {
     $table = DB()->table($table);
-    $query = $table->get();
+    $query = $table->where('sch_id',$_SESSION['shopId'])->get();
     $options = '';
     foreach ($query->getResult() as $value) {
         $options .= '<option value="' . $value->$tblId . '" ';
@@ -397,8 +397,8 @@ function getCurrency($selected = '&pound') {
 
 function showWithCurrencySymbol($money) {
     $table = DB()->table('gen_settings');
-    $currency_before_symbol = $table->where('label','currency_before_symbol')->get()->getRow();
-    $currency_after_symbol = $table->where('label','currency_after_symbol')->get()->getRow();
+    $currency_before_symbol = $table->where('sch_id',$_SESSION['shopId'])->where('label','currency_before_symbol')->get()->getRow();
+    $currency_after_symbol = $table->where('sch_id',$_SESSION['shopId'])->where('label','currency_after_symbol')->get()->getRow();
     $result = $currency_before_symbol->value." ".number_format($money, 2, '.', ',')." ".$currency_after_symbol->value;
     return $result;
     //number_format($money, 2, '.', ',')

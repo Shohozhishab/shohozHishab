@@ -1877,6 +1877,54 @@ function calculateDueAndShowBtn() {
 
   });
 
+  $(document).on('submit','#geniusformUpdate',function(e){
+      e.preventDefault();
+
+      $('#message').html("<div class='alert alert-secondary'>Loading..... please wait</div>");
+      var fd = new FormData(this);
+
+      var geniusform = $(this);
+      $('button.geniusSubmit-btn').prop('disabled',true);
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $('#message').hide();
+              $('#message').show();
+              $('#message').html(data);
+              $.ajax({
+                  method:"get",
+                  url:"<?php echo site_url('Admin/Transaction/updated_case') ?>",
+                  success:function(cash){
+                      $('#reloaddiv').html(cash);
+                  }
+              });
+              $(".input").val("");
+              $("#custData").html("");
+              $("#suppData").html("");
+              $("#lonProvData").html("");
+              $("#bankData").html("");
+              $("#ledger_employee").html("");
+              $("#vatledger").html("");
+              $(".viewpage").html(data);
+              $('#reload').load(document.URL + ' #reload');
+              $('#reloadimg').load(document.URL + ' #reloadimg');
+              $('button.geniusSubmit-btn').prop('disabled',false);
+              $(window).scrollTop(0);
+          }
+
+      });
+
+  });
+
 
   function _delete(url,getUrl){
       var confirmed = confirm('Are You Sure ?');

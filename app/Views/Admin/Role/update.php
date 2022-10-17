@@ -16,7 +16,7 @@
                 <a href="#" onclick="showData('<?php echo site_url('/Admin/Role_ajax/') ?>','/Admin/Role/')" class="btn btn-default"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to list</a>
                 <a href="#" onclick="showData('<?php echo site_url('/Admin/User_ajax/'); ?>','<?php echo '/Admin/User/';?>')"  class="btn btn-default">Users</a>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" >
 
                 <div class="box">
                     <div class="box-header">
@@ -27,15 +27,15 @@
                         <div class="row">
                             <div id="message"></div>
                             <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
-                            <div class="col-lg-6">
-                                <form id="geniusform" action="<?php echo $action; ?>" method="post">
+                            <div class="col-lg-6" >
+                                <form id="geniusformUpdate" action="<?php echo $action; ?>" method="post">
 
                                     <div class="form-group">
                                         <label for="varchar">Role Name</label>
                                         <input type="text" class="form-control" name="role" id="role" placeholder="Role" value="<?php echo $roles->role?>" >
                                         <input type="hidden" name="role_id" value="<?php echo $roles->role_id; ?>" />
                                     </div>
-                                    <div class="form-group">
+                                    <div class="form-group" >
                                         <label for="varchar">Permission</label>
                                         <ol>
                                             <?php foreach ($permission as $key => $value) { ?>

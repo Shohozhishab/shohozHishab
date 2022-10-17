@@ -101,11 +101,6 @@ class Brand extends BaseController
                     mkdir($target_dir,0777);
                 }
 
-                //old image unlink
-//                $old_img = get_data_by_id('image','users','user_id',$data['user_id']);
-//                if (!empty($old_img)){
-//                    unlink($target_dir.''.$old_img);
-//                }
 
                 //new image uplode
                 $pic = $this->request->getFile('image');
@@ -177,7 +172,7 @@ class Brand extends BaseController
                 }
 
                 //old image unlink
-                $old_img = get_data_by_id('image','users','user_id',$data['user_id']);
+                $old_img = get_data_by_id('image','brand','brand_id',$data['brand_id']);
                 if (!empty($old_img)){
                     unlink($target_dir.''.$old_img);
                 }
