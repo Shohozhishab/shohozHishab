@@ -281,7 +281,7 @@ function goBack() {
       //transaction bank check (start)
       function checkBank(id){
         if (id == 1) {
-          var view ='<div class="form-group "><label for="varchar">Bank</label><select class="form-control input" name="bank_id" required><option value="">Please select</option><?php echo getTwoValueInOption('bank_id','bank_id','name','account_no','bank'); ?></select></div><div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" class="form-control" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount" required /> </div>';
+          var view ='<div class="form-group "><label for="varchar">Bank</label><select class="form-control input" name="bank_id" required><option value="">Please select</option><?php echo getTwoValueInOption('bank_id','bank_id','name','account_no','bank'); ?></select></div><div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" step=any class="form-control" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount" required /> </div>';
 
           $(".databank").html(view).show();
           $("#databankSup").html(view).show();
@@ -294,13 +294,13 @@ function goBack() {
         }
 
         if (id == 3) {
-          var view2 ='<div class="form-group" ><label>Cheque</label><input type="text" class="form-control input" name="chequeNo" id="chequeNo" placeholder="Input Cheque No "></div><div class="form-group" ><label>Cheque Amount</label><input type="number" onchange="cheque()" class="form-control chequeAmount input" oninput="minusValueCheck(this.value,this)" name="chequeAmount" id="chequeAmount" placeholder="Input Cheque Amount " required ><b id="cheque_valid"></b></div>';
+          var view2 ='<div class="form-group" ><label>Cheque</label><input type="text" class="form-control input" name="chequeNo" id="chequeNo" placeholder="Input Cheque No "></div><div class="form-group" ><label>Cheque Amount</label><input type="number" step=any onchange="cheque()" class="form-control chequeAmount input" oninput="minusValueCheck(this.value,this)" name="chequeAmount" id="chequeAmount" placeholder="Input Cheque Amount " required ><b id="cheque_valid"></b></div>';
           $("#chaque").html(view2).show();
           $("#databankSup").html(view2).show();
         }
 
         if (id == 2) {
-          var view3 ='<div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" class="form-control input" oninput="minusValueCheck(this.value,this)" name="amount" id="amount" placeholder="Amount" required /> </div>';
+          var view3 ='<div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" step=any class="form-control input" oninput="minusValueCheck(this.value,this)" name="amount" id="amount" placeholder="Amount" required /> </div>';
           $(".databank").html(view3).show();
           $("#databankSup").html(view3).show();
           $("#databankloPo").html(view3).show();
@@ -314,17 +314,17 @@ function goBack() {
 
       function checkBank2(id){
         if (id == 1) {
-           var view ='<div class="form-group"><label for="varchar">Bank </label><select class="form-control" name="bank_id" required><option value="">Please select</option><?php echo getTwoValueInOption('bank_id','bank_id','name','account_no','bank'); ?></select></div><div class="form-group" id="chaque"><label for="int">Amount</label><input type="number" class="form-control" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount" required /> </div>';
+           var view ='<div class="form-group"><label for="varchar">Bank </label><select class="form-control" name="bank_id" required><option value="">Please select</option><?php echo getTwoValueInOption('bank_id','bank_id','name','account_no','bank'); ?></select></div><div class="form-group" id="chaque"><label for="int">Amount</label><input type="number" step=any class="form-control" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount" required /> </div>';
           $("#databankloPo").html(view).show();
         }
 
         if (id == 3) {
-          var view2 ='<div class="form-group" ><label>Cheque</label><input type="text" class="form-control" name="chequeNo" id="chequeNo" placeholder="Input Cheque No "></div><div class="form-group" ><label>Cheque Amount</label><input type="number" onchange="cheque()" class="form-control chequeAmount" name="chequeAmount" oninput="minusValueCheck(this.value,this)" id="chequeAmount" placeholder="Input Cheque Amount " required ><b id="cheque_valid"></b></div>';
+          var view2 ='<div class="form-group" ><label>Cheque</label><input type="text" class="form-control" name="chequeNo" id="chequeNo" placeholder="Input Cheque No "></div><div class="form-group" ><label>Cheque Amount</label><input type="number" step=any onchange="cheque()" class="form-control chequeAmount" name="chequeAmount" oninput="minusValueCheck(this.value,this)" id="chequeAmount" placeholder="Input Cheque Amount " required ><b id="cheque_valid"></b></div>';
           $("#databankloPo").html(view2).show();
         }
 
         if (id == 2) {
-          var view3 ='<div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" class="form-control" oninput="minusValueCheck(this.value,this)" name="amount" id="amount" placeholder="Amount" required /> </div>';
+          var view3 ='<div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" step=any class="form-control" oninput="minusValueCheck(this.value,this)" name="amount" id="amount" placeholder="Amount" required /> </div>';
           $("#databankloPo").html(view3).show();
         }
       }

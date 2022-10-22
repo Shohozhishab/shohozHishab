@@ -106,7 +106,7 @@
                                                        value="<?php echo $row['price']; ?>">
                                             </td>
                                             <?php if ($discount == 1) { ?>
-                                                <td><input type="number" class="form-control disc"
+                                                <td><input type="number" step=any class="form-control disc"
                                                            oninput="minusValueCheck(this.value,this)" name="disc[]"
                                                            id="disc"></td>
                                             <?php } ?>
@@ -201,7 +201,7 @@
 
                         <label>Entire Sale Discount: %</label>
 
-                        <input type="number" class="form-control saleDisc" oninput="minusValueCheck(this.value,this)" name="saleDisc" id="saleDisc"
+                        <input type="number" step=any class="form-control saleDisc" oninput="minusValueCheck(this.value,this)" name="saleDisc" id="saleDisc"
                                placeholder="Input Discount %">
                         <input type="hidden" class="form-control totalamount" name="total" id="totalamount"
                                readonly value="<?php echo Cart()->total() ?>">
@@ -220,7 +220,7 @@
                      style="border:1px dashed #D0D3D8 ; padding:5px; ">
                     <div class="col-xs-6" style="border:1px dashed #D0D3D8 ; padding:5px;">
                         <label>Vat: %</label>
-                        <input type="number" class="form-control vat" oninput="minusValueCheck(this.value,this)" name="vat" id="vat" placeholder="vat %">
+                        <input type="number" step=any class="form-control vat" oninput="minusValueCheck(this.value,this)" name="vat" id="vat" placeholder="vat %">
 
                         <input type="hidden" class="form-control vatTotallast" name="vatTotallast"
                                id="vatTotallast" readonly value="<?php echo Cart()->total() ?>">
@@ -251,7 +251,7 @@
                         <label>Payment</label>
                         <div class="col-xs-12" style="border:1px dashed #D0D3D8 ; padding:5px;">
                             <label>Cash</label>
-                            <input type="text" class="form-control nagod" oninput="minusValueCheck(this.value,this)" name="nagod" id="nagod"
+                            <input type="number" step=any class="form-control nagod" oninput="minusValueCheck(this.value,this)" name="nagod" id="nagod"
                                    placeholder="Input Cash Amount">
                         </div>
                         <div class="col-xs-12" style="border:1px dashed #D0D3D8 ; padding:5px;">
@@ -264,7 +264,7 @@
                             </div>
                             <div class="col-xs-6" style="border:1px dashed #D0D3D8 ; padding:5px;">
                                 <label>Bank Amount</label>
-                                <input type="text" onchange="checkBankId()" class="form-control bankAmount"
+                                <input type="number" step=any onchange="checkBankId()" class="form-control bankAmount"
                                        name="bankAmount" id="bankAmount" oninput="minusValueCheck(this.value,this)" placeholder="input Bank Amount">
                                 <b id="Bank_valid"></b>
                             </div>
@@ -277,7 +277,7 @@
                             </div>
                             <div class="col-xs-6" style="border:1px dashed #D0D3D8 ; padding:5px;">
                                 <label>Cheque Amount</label>
-                                <input type="text" onchange="cheque()" class="form-control chequeAmount"
+                                <input type="number" step=any onchange="cheque()" class="form-control chequeAmount"
                                        name="chequeAmount" oninput="minusValueCheck(this.value,this)" id="chequeAmount" placeholder="Input Cheque Amount ">
                                 <b id="cheque_valid"></b>
                             </div>
@@ -285,13 +285,13 @@
                     </div>
                     <div class="col-xs-6" style="border:1px dashed #D0D3D8 ;padding:5px;">
                         <label>Total Amount </label>
-                        <input type="text" class="form-control " name="grandtotallast" readonly
+                        <input type="text"  class="form-control " name="grandtotallast" readonly
                                id="grandtotallast" value="<?php echo number_format(Cart()->total()) ?>">
 
                     </div>
                     <div class="col-xs-6" style="border:1px dashed #D0D3D8; padding:5px;">
                         <label>Total Due</label>
-                        <input type="text" class="form-control" name="grandtotaldue" readonly id="grandtotaldue"
+                        <input type="number" step=any class="form-control" name="grandtotaldue" readonly id="grandtotaldue"
                                value="<?php echo Cart()->total() ?>">
                     </div>
                 </div>

@@ -103,7 +103,7 @@
                                                         <!-- <span id="databank"></span> -->
                                                         <div class="form-group databank" id="chaque">
                                                             <label for="int">Amount </label>
-                                                            <input type="number" class="form-control input"
+                                                            <input type="number" step=any class="form-control input"
                                                                    name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount"
                                                                    required/>
                                                         </div>
@@ -175,7 +175,7 @@
 
                                                         <div class="form-group" id="databankSup">
                                                             <label for="int">Amount </label>
-                                                            <input type="number" class="form-control input"
+                                                            <input type="number" step=any class="form-control input"
                                                                    name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount"
                                                                    required/>
                                                         </div>
@@ -245,7 +245,7 @@
 
                                                         <div class="form-group " id="databankloPo">
                                                             <label for="int">Amount </label>
-                                                            <input type="number" class="form-control input"
+                                                            <input type="number" step=any class="form-control input"
                                                                    name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount"
                                                                    required/>
                                                         </div>
@@ -294,7 +294,7 @@
                                                     </div>
                                                     <div class="form-group">
                                                         <label for="int">Amount </label>
-                                                        <input type="number" class="form-control input"
+                                                        <input type="number" step=any class="form-control input"
                                                                onchange="checkAvailableBankAmount(this.value)"
                                                                name="amount" oninput="minusValueCheck(this.value,this)" id="amount9090" placeholder="Amount"
                                                                required/>
@@ -350,7 +350,7 @@
 
                                                         <div class="form-group" id="dataexpense">
                                                             <label for="int">Amount </label>
-                                                            <input type="number" class="form-control input"
+                                                            <input type="number" step=any class="form-control input"
                                                                    name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount"
                                                                    required/>
                                                         </div>
@@ -385,7 +385,7 @@
 
                                                         <div class="form-group">
                                                             <label for="int">Amount </label>
-                                                            <input type="number" class="form-control" name="amount"
+                                                            <input type="number" step=any class="form-control" name="amount"
                                                                    id="amount" oninput="minusValueCheck(this.value,this)" placeholder="Amount" required/>
                                                         </div>
                                                         <button type="submit"
@@ -449,7 +449,7 @@
 
                                                         <div class="form-group" id="employee">
                                                             <label for="int">Amount</label>
-                                                            <input type="number" class="form-control input"
+                                                            <input type="number" step=any class="form-control input"
                                                                    name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount"
                                                                    required/>
                                                         </div>
@@ -512,7 +512,7 @@
 
                                                         <div class="form-group" id="vatpayId">
                                                             <label for="int">Amount </label>
-                                                            <input type="number" class="form-control input"
+                                                            <input type="number" step=any class="form-control input"
                                                                    name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount"
                                                                    required/>
                                                         </div>
