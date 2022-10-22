@@ -86,7 +86,7 @@ class Ledger_suppliers extends BaseController
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
             $amountDr =($data[$i]->trangaction_type != "Dr.")?"---":showWithCurrencySymbol($data[$i]->amount);
             $transId =($data[$i]->trans_id == NULL)?"---":$data[$i]->trans_id;
-            $purchaseId =($data[$i]->purchase_id == NULL)? '<a href="'.site_url('transaction/read/'.$data[$i]->trans_id).'">TRNS_'.$data[$i]->trans_id.'</a>' : '<a href="'.site_url('purchase/read/'.$data[$i]->purchase_id).'">PURS_'.$data[$i]->purchase_id.'</a>';
+            $purchaseId =($data[$i]->purchase_id == NULL)? '<a href="'.site_url('Admin/Transaction/read/'.$data[$i]->trans_id).'">TRNS_'.$data[$i]->trans_id.'</a>' : '<a href="'.site_url('Admin/Purchase/view/'.$data[$i]->purchase_id).'">PURS_'.$data[$i]->purchase_id.'</a>';
             $view.='<tr>
                                     <td>'.$data[$i]->ledg_sup_id.'</td>
                                     <td>'.$data[$i]->createdDtm.'</td>

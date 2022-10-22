@@ -281,7 +281,7 @@ function goBack() {
       //transaction bank check (start)
       function checkBank(id){
         if (id == 1) {
-          var view ='<div class="form-group "><label for="varchar">Bank</label><select class="form-control input" name="bank_id"><option  required>Please select</option value=""><?php echo getTwoValueInOption('bank_id','bank_id','name','account_no','bank'); ?></select></div><div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" class="form-control" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount" required /> </div>';
+          var view ='<div class="form-group "><label for="varchar">Bank</label><select class="form-control input" name="bank_id" required><option value="">Please select</option><?php echo getTwoValueInOption('bank_id','bank_id','name','account_no','bank'); ?></select></div><div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" class="form-control" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount" required /> </div>';
 
           $(".databank").html(view).show();
           $("#databankSup").html(view).show();
@@ -314,7 +314,7 @@ function goBack() {
 
       function checkBank2(id){
         if (id == 1) {
-           var view ='<div class="form-group"><label for="varchar">Bank </label><select class="form-control" name="bank_id"><option  required>Please select</option value=""><?php echo getTwoValueInOption('bank_id','bank_id','name','account_no','bank'); ?></select></div><div class="form-group" id="chaque"><label for="int">Amount</label><input type="number" class="form-control" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount" required /> </div>';
+           var view ='<div class="form-group"><label for="varchar">Bank </label><select class="form-control" name="bank_id" required><option value="">Please select</option><?php echo getTwoValueInOption('bank_id','bank_id','name','account_no','bank'); ?></select></div><div class="form-group" id="chaque"><label for="int">Amount</label><input type="number" class="form-control" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount" required /> </div>';
           $("#databankloPo").html(view).show();
         }
 

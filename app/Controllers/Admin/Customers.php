@@ -100,7 +100,7 @@ class Customers extends BaseController
             $data['createdDtm'] = date('Y-m-d h:i:s');
 
             $this->validation->setRules([
-                'mobile' => ['label' => 'Mobile', 'rules' => 'required'],
+                'mobile' => ['label' => 'Mobile', 'rules' => 'required|min_length[10]|max_length[11]'],
                 'customer_name' => ['label' => 'Name', 'rules' => 'required'],
                 'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
             ]);
@@ -141,7 +141,7 @@ class Customers extends BaseController
             $data['amount'] = $this->request->getPost('amount');
 
             $this->validation->setRules([
-                'mobile' => ['label' => 'Mobile', 'rules' => 'required'],
+                'mobile' => ['label' => 'Mobile', 'rules' => 'required|min_length[10]|max_length[11]'],
                 'customer_name' => ['label' => 'Name', 'rules' => 'required'],
                 'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
                 'transaction_type' => ['label' => 'transaction_type', 'rules' => 'required'],
@@ -323,7 +323,7 @@ class Customers extends BaseController
         $this->validation->setRules([
             'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
             'customer_name' => ['label' => 'customer_name', 'rules' => 'required'],
-            'mobile' => ['label' => 'mobile', 'rules' => 'required'],
+            'mobile' => ['label' => 'mobile', 'rules' => 'required|min_length[10]|max_length[11]'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {

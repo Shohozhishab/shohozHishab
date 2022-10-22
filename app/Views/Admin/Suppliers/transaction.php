@@ -45,7 +45,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <?php $i=''; foreach ($transaction as $row) { $purchaseId =($row->purchase_id == NULL)? '<a href="'.site_url('transaction/read/'.$row->trans_id).'">TRNS_'.$row->trans_id.'</a>' : '<a href="'.site_url('purchase/read/'.$row->purchase_id).'" >PURS_'.$row->purchase_id.'</a>'; ?>
+                            <?php $i=''; foreach ($transaction as $row) { $purchaseId =($row->purchase_id == NULL)? '<a href="'.site_url('Admin/Transaction/read/'.$row->trans_id).'">TRNS_'.$row->trans_id.'</a>' : '<a href="'.site_url('Admin/Purchase/view/'.$row->purchase_id).'" >PURS_'.$row->purchase_id.'</a>'; ?>
                                 <tr>
                                     <td><?php echo $row->ledg_sup_id ;?></td>
                                     <td><?php echo $row->createdDtm ;?></td>

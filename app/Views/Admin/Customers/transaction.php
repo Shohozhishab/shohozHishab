@@ -57,7 +57,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <?php $i=''; foreach ($transaction as $row) { $invoice_id = ($row->invoice_id == NULL )?'<a href="'.site_url('transaction/moneyReceipt/'.$row->trans_id).'">TRNS_'.$row->trans_id.'</a>': '<a href="'.site_url('invoice/read/'.$row->invoice_id).'">INV_'.$row->invoice_id.'</a>'; ?>
+                            <?php $i=''; foreach ($transaction as $row) { $invoice_id = ($row->invoice_id == NULL )?'<a href="'.site_url('Admin/Transaction/moneyReceipt/'.$row->trans_id).'">TRNS_'.$row->trans_id.'</a>': '<a href="'.site_url('Admin/Invoice/view/'.$row->invoice_id).'">INV_'.$row->invoice_id.'</a>'; ?>
                                 <tr>
                                     <td><?php echo $row->ledg_id?></td>
                                     <td><?php echo $row->createdDtm?></td>

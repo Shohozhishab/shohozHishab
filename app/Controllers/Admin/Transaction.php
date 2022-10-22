@@ -154,6 +154,11 @@ class Transaction extends BaseController
                 $bankUpData = $bankCash - $amount;
             }
             $availableBalance = checkBankBalance($bankId, $amount);
+
+            if (empty($bankId)){
+                print '<div class="alert alert-danger alert-dismissible" role="alert">Please select a bank <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                die();
+            }
         }
         if ($paymentType == 2) {
             $availableBalance = checkNagadBalance($amount);
@@ -494,11 +499,17 @@ class Transaction extends BaseController
 
         if ($paymentType == 1) {
             $bankId = $this->request->getPost('bank_id');
+
             if ($bankId) {
                 $bankCash = get_data_by_id('balance', 'bank', 'bank_id', $bankId);
                 $bankUpData = $bankCash - $amount;
             }
             $availableBalance = checkBankBalance($bankId, $amount);
+
+            if (empty($bankId)){
+                print '<div class="alert alert-danger alert-dismissible" role="alert">Please select a bank <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                die();
+            }
         }
         if ($paymentType == 2) {
             $availableBalance = checkNagadBalance($amount);
@@ -836,6 +847,10 @@ class Transaction extends BaseController
                 $bankUpDataCr = $bankCash + $amount;
             }
             $availableBalance = checkBankBalance($bankId, $amount);
+            if (empty($bankId)){
+                print '<div class="alert alert-danger alert-dismissible" role="alert">Please select a bank <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                die();
+            }
         }
         if ($paymentType == 2) {
             $availableBalance = checkNagadBalance($amount);
@@ -1341,6 +1356,10 @@ class Transaction extends BaseController
                 $bankUpData = $bankCash - $amount;
             }
             $availableBalance = checkBankBalance($bankId, $amount);
+            if (empty($bankId)){
+                print '<div class="alert alert-danger alert-dismissible" role="alert">Please select a bank <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                die();
+            }
         }
         if ($paymentType == 2) {
             $availableBalance = checkNagadBalance($amount);
@@ -1557,6 +1576,11 @@ class Transaction extends BaseController
                 $bankUpData = $bankCash - $amount;
             }
             $availableBalance = checkBankBalance($bankId, $amount);
+
+            if (empty($bankId)){
+                print '<div class="alert alert-danger alert-dismissible" role="alert">Please select a bank <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                die();
+            }
         }
         if ($paymentType == 2) {
             $availableBalance = checkNagadBalance($amount);
@@ -1709,6 +1733,10 @@ class Transaction extends BaseController
                 $bankUpData = $bankCash - $amount;
             }
             $availableBalance = checkBankBalance($bankId, $amount);
+            if (empty($bankId)){
+                print '<div class="alert alert-danger alert-dismissible" role="alert">Please select a bank <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                die();
+            }
         }
 
         if ($paymentType == 2) {

@@ -29,16 +29,18 @@
                             <div id="message"></div>
                             <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
                             <div class="col-lg-6" >
-                                <form id="geniusform" action="<?php echo $action; ?>" method="post">
+                                <form id="geniusformUpdate" action="<?php echo $action; ?>" method="post">
                                     <div class="form-group">
                                         <label for="varchar">Name</label>
                                         <input type="text" class="form-control" name="name" id="name" placeholder="Name" value="<?php echo $employee_data->name;?>" >
                                         <input type="hidden"  name="employee_id" id="employee_id" value="<?php echo $employee_data->employee_id;?>" >
                                     </div>
+
                                     <div class="form-group">
                                         <label for="varchar">Salary</label>
                                         <input type="number" class="form-control" name="salary" id="salary" placeholder="Salary " value="<?php echo $employee_data->salary;?>" >
                                     </div>
+
                                     <div class="form-group">
                                         <label for="varchar">Age </label>
                                         <input type="text" class="form-control" name="age" id="age" placeholder="Age " value="<?php echo $employee_data->age;?>" >
@@ -51,8 +53,7 @@
                             </div>
 
 
-                            <div class="col-lg-6" style="border-left: 1px solid #cecdcd;">
-                            </div>
+                            <div class="col-lg-6" style="border-left: 1px solid #cecdcd;"></div>
                         </div>
 
                     </div>

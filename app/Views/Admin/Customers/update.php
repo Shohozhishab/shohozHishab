@@ -44,7 +44,7 @@
                             <div class="tab-content " style="margin-top: 60px;">
                                 <div role="tabpanel" class="tab-pane active" id="home">
                                     <div class="col-lg-6 ">
-                                        <form id="geniusform" action="<?php echo base_url('Admin/Customers/general_update'); ?>" method="post">
+                                        <form id="geniusformUpdate" action="<?php echo base_url('Admin/Customers/general_update'); ?>" method="post">
                                             <div class="form-group">
                                                 <label for="varchar">Customer Name </label>
                                                 <input type="text" class="form-control" name="customer_name" id="CustomerName" placeholder="CustomerName" value="<?php echo $customer->customer_name; ?>" />
@@ -71,7 +71,7 @@
 
                                 <div role="tabpanel" class="tab-pane " id="profile">
                                     <div class="col-lg-6">
-                                        <form id="geniusform" action="<?php echo base_url('Admin/Customers/personal_update'); ?>" method="post">
+                                        <form id="geniusformUpdate" action="<?php echo base_url('Admin/Customers/personal_update'); ?>" method="post">
                                             <div class="form-group">
                                                 <label for="varchar">FatherName </label>
                                                 <input type="text" class="form-control" name="father_name" id="FatherName" placeholder="FatherName" value="<?php echo $customer->father_name; ?>" />
@@ -107,9 +107,9 @@
 
                                 <div role="tabpanel" class="tab-pane " id="messages">
                                     <div class="col-lg-6">
-                                        <form id="geniusform" action="<?php echo base_url('Admin/Customers/photo_update'); ?>" method="post" enctype="multipart/form-data" >
+                                        <form id="geniusformUpdate" action="<?php echo base_url('Admin/Customers/photo_update'); ?>" method="post" enctype="multipart/form-data" >
 
-                                            <div class="form-group" id="reload">
+                                            <div class="form-group" >
                                                 <?php $proimg =  no_image_view('/uploads/customer_image/'.$customer->pic,'/uploads/customer_image/no_image.jpg',$customer->pic); ?>
                                                 <img src="<?php print $proimg ?>"  width="300">
 

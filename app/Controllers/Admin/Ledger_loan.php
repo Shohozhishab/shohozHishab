@@ -90,7 +90,7 @@ class Ledger_loan extends BaseController
                                     <td>'.$data[$i]->ledg_loan_id.'</td>
                                     <td>'.$data[$i]->createdDtm.'</td>
                                     <td>'.$particulars.'</td>
-                                    <td><a href="'.site_url('transaction/read/'.$data[$i]->trans_id).'">TRNS_'.$data[$i]->trans_id.'</a></td>
+                                    <td><a href="'.site_url('Admin/Transaction/read/'.$data[$i]->trans_id).'">TRNS_'.$data[$i]->trans_id.'</a></td>
                                     <td>'.$amountDr.'</td>
                                     <td>'.$amountCr.'</td>
                                     <td>'.showWithCurrencySymbol($data[$i]->rest_balance).'</td>

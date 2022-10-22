@@ -99,7 +99,7 @@ class Suppliers extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'phone' => ['label' => 'phone', 'rules' => 'required'],
+            'phone' => ['label' => 'phone', 'rules' => 'required|min_length[10]|max_length[11]'],
             'name' => ['label' => 'name', 'rules' => 'required'],
             'address' => ['label' => 'address', 'rules' => 'required'],
         ]);
@@ -137,7 +137,7 @@ class Suppliers extends BaseController
             $data['amount'] = $this->request->getPost('amount');
 
             $this->validation->setRules([
-                'phone' => ['label' => 'phone', 'rules' => 'required'],
+                'phone' => ['label' => 'phone', 'rules' => 'required|min_length[10]|max_length[11]'],
                 'name' => ['label' => 'name', 'rules' => 'required'],
                 'address' => ['label' => 'address', 'rules' => 'required'],
                 'transaction_type' => ['label' => 'transaction_type', 'rules' => 'required'],
@@ -325,7 +325,7 @@ class Suppliers extends BaseController
 
         $this->validation->setRules([
             'name' => ['label' => 'name', 'rules' => 'required'],
-            'phone' => ['label' => 'phone', 'rules' => 'required'],
+            'phone' => ['label' => 'phone', 'rules' => 'required|min_length[10]|max_length[11]'],
             'address' => ['label' => 'Address', 'rules' => 'required'],
         ]);
 
