@@ -35,7 +35,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="varchar">Account No </label>
-                                        <input type="text" class="form-control" name="account_no" id="account_no" placeholder="Account No"  >
+                                        <input type="number" class="form-control" name="account_no" id="account_no" placeholder="Account No"  >
                                     </div>
 
 
@@ -55,7 +55,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="varchar">Account No </label>
-                                        <input type="text" class="form-control" name="account_no" id="account_no" placeholder="Account No" required />
+                                        <input type="number" class="form-control" name="account_no" id="account_no" placeholder="Account No" required />
                                     </div>
 
                                     <div class="form-group databank" id="chaque">

@@ -35,7 +35,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="varchar">Account No </label>
-                                        <input type="text" class="form-control" name="account_no" id="account_no" placeholder="Account No" value="<?php echo $bank->account_no?>" >
+                                        <input type="number" class="form-control" name="account_no" id="account_no" placeholder="Account No" value="<?php echo $bank->account_no?>" >
                                     </div>
 
 

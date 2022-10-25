@@ -183,7 +183,23 @@ class Products extends BaseController
 
     }
 
+    public function barcode(){
+        $data['barcodeqty'] = $this->request->getPost('barcodeqty');
 
+        $data['generator'] = new \Picqer\Barcode\BarcodeGeneratorPNG();
+        $tabGenSet = DB()->table('gen_settings');
+
+        $sizeBarcode = $tabGenSet->where('label','barcode_img_size')->get()->getRow()->value;
+        $data['barcodeSize'] = empty($sizeBarcode) ? '100' : $sizeBarcode;
+
+        $typeBarcode = $tabGenSet->where('label','barcode_type')->get()->getRow()->value;
+        $data['barcodeType'] = empty($typeBarcode) ? 'C128' : $typeBarcode;
+
+        echo view('Admin/header');
+        echo view('Admin/sidebar');
+        echo view('Admin/Products/barcode',$data);
+        echo view('Admin/footer');
+    }
 
 
 

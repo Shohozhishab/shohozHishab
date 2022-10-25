@@ -90,7 +90,12 @@ class Ledger extends BaseController
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
             $amountDr =($data[$i]->trangaction_type != "Dr.")?"---":showWithCurrencySymbol($data[$i]->amount);
             $trans_id = ($data[$i]->trans_id == NULL)?"---":$data[$i]->trans_id;
-            $invoice_id = ($data[$i]->invoice_id == NULL )?'<a href="'.site_url('Admin/Transaction/moneyReceipt/'.$data[$i]->trans_id).'">TRNS_'.$data[$i]->trans_id.'</a>': '<a href="'.site_url('Admin/Invoice/view/'.$data[$i]->invoice_id).'">INV_'.$data[$i]->invoice_id.'</a>';
+            if (($data[$i]->invoice_id == NULL ) && ($data[$i]->trans_id == NULL )){
+                $invoice_id = '---';
+            }else {
+                $invoice_id = ($data[$i]->invoice_id == NULL) ? '<a href="' . site_url('Admin/Transaction/moneyReceipt/' . $data[$i]->trans_id) . '">TRNS_' . $data[$i]->trans_id . '</a>' : '<a href="' . site_url('Admin/Invoice/view/' . $data[$i]->invoice_id) . '">INV_' . $data[$i]->invoice_id . '</a>';
+            }
+
             $view.='<tr>
                                     <td>'.$data[$i]->ledg_id.'</td>
                                     <td>'.$data[$i]->createdDtm.'</td>

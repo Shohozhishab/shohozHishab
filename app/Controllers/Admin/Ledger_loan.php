@@ -86,11 +86,13 @@ class Ledger_loan extends BaseController
             $particulars = ($data[$i]->particulars == NULL) ? "Pay due" : $data[$i]->particulars;
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" :  showWithCurrencySymbol($data[$i]->amount);
             $amountDr =($data[$i]->trangaction_type != "Dr.")?"---": showWithCurrencySymbol($data[$i]->amount);
+            $trnUrl = (!empty($data[$i]->trans_id))?'<a href="'.site_url('Admin/Transaction/read/'.$data[$i]->trans_id).'">TRNS_'.$data[$i]->trans_id.'</a>':'--';
+
             $view.='<tr>
                                     <td>'.$data[$i]->ledg_loan_id.'</td>
                                     <td>'.$data[$i]->createdDtm.'</td>
                                     <td>'.$particulars.'</td>
-                                    <td><a href="'.site_url('Admin/Transaction/read/'.$data[$i]->trans_id).'">TRNS_'.$data[$i]->trans_id.'</a></td>
+                                    <td>'.$trnUrl.'</td>
                                     <td>'.$amountDr.'</td>
                                     <td>'.$amountCr.'</td>
                                     <td>'.showWithCurrencySymbol($data[$i]->rest_balance).'</td>
