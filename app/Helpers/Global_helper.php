@@ -404,6 +404,15 @@ function showWithCurrencySymbol($money) {
     //number_format($money, 2, '.', ',')
 }
 
+function showWithCurrencySymbolSuper($shopId,$money) {
+    $table = DB()->table('gen_settings');
+    $currency_before_symbol = $table->where('sch_id',$shopId)->where('label','currency_before_symbol')->get()->getRow();
+    $currency_after_symbol = $table->where('sch_id',$shopId)->where('label','currency_after_symbol')->get()->getRow();
+    $result = $currency_before_symbol->value." ".number_format($money, 2, '.', ',')." ".$currency_after_symbol->value;
+    return $result;
+    //number_format($money, 2, '.', ',')
+}
+
 function showWithPhoneNummberCountryCode($number) {
     $table = DB()->table('gen_settings');
     $phoneCode = $table->where('label' , "phone_code")->get()->getRow();

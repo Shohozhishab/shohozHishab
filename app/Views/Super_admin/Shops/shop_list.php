@@ -52,7 +52,7 @@
                             <tr>
                                 <td><?php echo $i++?></td>
                                 <td><?php echo $val->name;?></td>
-                                <td><?php echo showWithCurrencySymbol($val->cash);?></td>
+                                <td><?php echo showWithCurrencySymbolSuper($val->sch_id,$val->cash);?></td>
                                 <td><img src="<?php echo $logoimg;?>" width="100"></td>
                                 <td><img src="<?php echo $profiimg; ?>" width="100"></td>
                                 <td>
