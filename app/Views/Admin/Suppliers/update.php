@@ -25,7 +25,7 @@
                             <div id="message"></div>
                             <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
                             <div class="col-lg-6" >
-                                <form id="geniusform" action="<?php echo $action; ?>" method="post">
+                                <form id="geniusformUpdate" action="<?php echo $action; ?>" method="post">
                                     <div class="form-group">
                                         <label for="varchar">Name </label>
                                         <input type="text" class="form-control" name="name" id="name" placeholder="Name" value="<?php echo $supplier->name?>"  />

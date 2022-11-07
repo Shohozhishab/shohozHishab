@@ -64,7 +64,7 @@
 
                                 <div class="form-group">
                                     <label for="varchar">Amount</label>
-                                    <input type="number" class="form-control" name="amount"
+                                    <input type="number" step=any class="form-control" name="amount"
                                            oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount"
                                            value="" required/>
                                 </div>

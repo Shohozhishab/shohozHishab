@@ -87,19 +87,19 @@
 
                                                 <div class="form-group col-xs-3">
                                                     <label for="int">Purchase Price </label>
-                                                    <input type="number" class="form-control purchase_price"
+                                                    <input type="number" step=any class="form-control purchase_price"
                                                            oninput="minusValueCheck(this.value,this)" name="price" id="price"
                                                            placeholder="Purchase Price"/>
                                                 </div>
                                                 <div class="form-group col-xs-3">
                                                     <label for="int">Selling Price </label>
-                                                    <input type="number" class="form-control selling_price"
+                                                    <input type="number" step=any class="form-control selling_price"
                                                            oninput="minusValueCheck(this.value,this)" name="selling_price"
                                                            id="selling_price" placeholder="Selling Price"/>
                                                 </div>
                                                 <div class="form-group col-xs-3">
                                                     <label for="int">Quantity </label>
-                                                    <input type="number" class="form-control quantity"
+                                                    <input type="number"  class="form-control quantity"
                                                            oninput="minusValueCheck(this.value,this)" name="qty"
                                                            placeholder="Quantity" value="1"/>
                                                 </div>

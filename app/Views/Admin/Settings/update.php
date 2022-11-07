@@ -42,7 +42,7 @@
                             <div class="tab-content " style="margin-top: 60px;">
                                 <div role="tabpanel" class="tab-pane active" id="home">
                                     <div class="col-lg-6 ">
-                                        <form id="geniusform" action="<?php echo base_url('Admin/Settings/general_update'); ?>" method="post">
+                                        <form id="geniusformUpdate" action="<?php echo base_url('Admin/Settings/general_update'); ?>" method="post">
 
                                             <div class="form-group">
                                                 <label for="varchar">Name</label>
@@ -84,7 +84,7 @@
 
                                 <div role="tabpanel" class="tab-pane " id="profile">
                                     <div class="col-lg-6">
-                                        <form id="geniusform" action="<?php echo base_url('Admin/Settings/photo_update'); ?>" method="post">
+                                        <form id="geniusformUpdate" action="<?php echo base_url('Admin/Settings/photo_update'); ?>" method="post">
 
                                             <div class="form-group">
                                                 <label for="longtext">Logo</label>
@@ -108,7 +108,7 @@
 
                                 <div role="tabpanel" class="tab-pane " id="messages">
                                     <div class="col-lg-6">
-                                        <form id="geniusform" action="<?php echo base_url('Admin/Settings/general_settings_update'); ?>" method="post" enctype="multipart/form-data" >
+                                        <form id="geniusformUpdate" action="<?php echo base_url('Admin/Settings/general_settings_update'); ?>" method="post" enctype="multipart/form-data" >
                                             <?php foreach ($gen_setting as $geninfo) { ?>
                                                 <div class="form-group">
                                                     <label for="longtext"><?php print $geninfo->label; ?></label>
@@ -127,7 +127,7 @@
 
                                 <div role="tabpanel" class="tab-pane " id="register">
                                     <div class="col-lg-6">
-                                        <form id="geniusform" action="<?php echo base_url('Admin/Settings/vat_update'); ?>" method="post" enctype="multipart/form-data" >
+                                        <form id="geniusformUpdate" action="<?php echo base_url('Admin/Settings/vat_update'); ?>" method="post" enctype="multipart/form-data" >
 
                                             <div class="form-group">
                                                 <label for="varchar">Name </label>

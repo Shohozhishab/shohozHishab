@@ -60,7 +60,7 @@
 
                                 <div class="form-group">
                                     <label for="varchar">Amount</label>
-                                    <input type="number" class="form-control" name="amount" id="amount" oninput="minusValueCheck(this.value,this)" placeholder="Amount" value="" required />
+                                    <input type="number" step=any class="form-control" name="amount" id="amount" oninput="minusValueCheck(this.value,this)" placeholder="Amount" value="" required />
                                 </div>
 
                                 <button type="submit" class="btn btn-primary geniusSubmit-btn2">Update</button>

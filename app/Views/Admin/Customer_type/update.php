@@ -31,7 +31,7 @@
                             <div id="message"></div>
                             <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
                             <div class="col-lg-6">
-                                <form id="geniusform" action="<?php echo $action; ?>" method="post">
+                                <form id="geniusformUpdate" action="<?php echo $action; ?>" method="post">
                                     <div class="form-group">
                                         <label for="varchar">Type Name</label>
                                         <input type="text" class="form-control" name="type_name" id="type_name" placeholder="Type Name" value="<?php echo $cusType->type_name;?>" required />
