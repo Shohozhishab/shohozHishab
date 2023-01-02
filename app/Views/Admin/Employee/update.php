@@ -46,6 +46,13 @@
                                         <input type="text" class="form-control" name="age" id="age" placeholder="Age " value="<?php echo $employee_data->age;?>" >
                                     </div>
 
+                                    <div class="form-group">
+                                        <label for="varchar">Status </label>
+                                        <select class="form-control" name="status" >
+                                            <?php echo globalStatus($employee_data->status)?>
+                                        </select>
+                                    </div>
+
 
                                     <button type="submit" class="btn btn-primary geniusSubmit-btn">Update</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Employee_ajax/'); ?>','<?php echo '/Admin/Employee/'; ?>')" class="btn btn-default">Cancel</a>

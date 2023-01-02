@@ -36,7 +36,7 @@ class Employee_ajax extends BaseController
         } else {
             $shopId = $this->session->shopId;
 
-            $data['employee_data'] = $this->employeeModel->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['employee_data'] = $this->employeeModel->where('sch_id',$shopId)->where('deleted IS NULL')->orderBy('name','ASC')->get()->getResult();
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');

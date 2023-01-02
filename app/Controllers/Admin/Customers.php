@@ -35,34 +35,35 @@ class Customers extends BaseController
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
-            $data['customer'] = $this->customersModel->where('sch_id',$shopId)->findAll();
+            $data['customer'] = $this->customersModel->where('sch_id', $shopId)->orderBy('customer_name', 'ASC')->findAll();
 
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
             if ($data['mod_access'] == 1) {
-            echo view('Admin/Customers/list',$data);
-            }else {
+                echo view('Admin/Customers/list', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
 
-    public function create(){
+    public function create()
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Customers/create_action');
             $data['action2'] = base_url('Admin/Customers/existing_create_action');
@@ -71,21 +72,22 @@ class Customers extends BaseController
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
             if ($data['create'] == 1) {
-                echo view('Admin/Customers/create',$data);
-            }else {
+                echo view('Admin/Customers/create', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
 
-    public function create_action(){
+    public function create_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -100,14 +102,13 @@ class Customers extends BaseController
             $data['createdDtm'] = date('Y-m-d h:i:s');
 
             $this->validation->setRules([
-                'mobile' => ['label' => 'Mobile', 'rules' => 'required|min_length[10]|max_length[11]'],
-                'customer_name' => ['label' => 'Name', 'rules' => 'required'],
+                'mobile' => ['label' => 'Mobile', 'rules' => 'required|alpha_numeric|min_length[5]|max_length[12]'],
+                'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
                 'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
             ]);
             if ($this->validation->run($data) == FALSE) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             } else {
-
                 if ($this->customersModel->insert($data)) {
                     print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 } else {
@@ -115,14 +116,15 @@ class Customers extends BaseController
                 }
             }
 
-        }else{
+        } else {
             print '<div class="alert alert-danger alert-dismissible" role="alert">This phone number is already in use<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         }
 
 
     }
 
-    public function existing_create_action(){
+    public function existing_create_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -141,16 +143,15 @@ class Customers extends BaseController
             $data['amount'] = $this->request->getPost('amount');
 
             $this->validation->setRules([
-                'mobile' => ['label' => 'Mobile', 'rules' => 'required|min_length[10]|max_length[11]'],
-                'customer_name' => ['label' => 'Name', 'rules' => 'required'],
+                'mobile' => ['label' => 'Mobile', 'rules' => 'required|alpha_numeric|min_length[5]|max_length[12]'],
+                'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
                 'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
                 'transaction_type' => ['label' => 'transaction_type', 'rules' => 'required'],
-                'amount' => ['label' => 'Amount', 'rules' => 'required'],
+                'amount' => ['label' => 'Amount', 'rules' => 'required|is_natural_no_zero|alpha_numeric'],
             ]);
             if ($this->validation->run($data) == FALSE) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             } else {
-
                 DB()->transStart();
 
                 if ($transaction_type == '2') {
@@ -207,7 +208,7 @@ class Customers extends BaseController
                     //update capital (end)
 
                     print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-                    
+
                 } else {
                     //capital
                     $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
@@ -274,43 +275,45 @@ class Customers extends BaseController
 
                 DB()->transComplete();
 
+
             }
-        }else{
+        } else {
             print '<div class="alert alert-danger alert-dismissible" role="alert">This phone number is already in use<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         }
 
     }
 
 
-
-    public function update($id){
+    public function update($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
-            $data['customer'] = $this->customersModel->where('customer_id',$id)->where('sch_id',$shopId)->first();
+            $data['customer'] = $this->customersModel->where('customer_id', $id)->where('sch_id', $shopId)->first();
 
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
             if ($data['update'] == 1) {
-                echo view('Admin/Customers/update',$data);
-            }else {
+                echo view('Admin/Customers/update', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
 
-    public function general_update(){
+    public function general_update()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -318,26 +321,29 @@ class Customers extends BaseController
         $data['cus_type_id'] = $this->request->getPost('cus_type_id');
         $data['customer_name'] = $this->request->getPost('customer_name');
         $data['mobile'] = $this->request->getPost('mobile');
+        $data['status'] = $this->request->getPost('status');
         $data['updatedBy'] = $userId;
 
         $this->validation->setRules([
+            'mobile' => ['label' => 'Mobile', 'rules' => 'required|alpha_numeric|min_length[5]|max_length[12]'],
+            'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
             'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
-            'customer_name' => ['label' => 'customer_name', 'rules' => 'required'],
-            'mobile' => ['label' => 'mobile', 'rules' => 'required|min_length[10]|max_length[11]'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
-            if ($this->customersModel->update($data['customer_id'],$data)){
+        } else {
+            if ($this->customersModel->update($data['customer_id'], $data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
+
         }
     }
 
-    public function personal_update(){
+    public function personal_update()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -352,68 +358,72 @@ class Customers extends BaseController
 
         $this->validation->setRules([
             'father_name' => ['label' => 'father_name', 'rules' => 'required'],
+            'nid' => ['label' => 'Nid', 'rules' => 'alpha_numeric_space|max_length[32]'],
+            'mother_name' => ['label' => 'Mother Name', 'rules' => 'only_numeric_not_allow|validusername|max_length[32]'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
-            if ($this->customersModel->update($data['customer_id'],$data)){
+        } else {
+
+            if ($this->customersModel->update($data['customer_id'], $data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
+
         }
     }
 
-    public function photo_update(){
+    public function photo_update()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $data['customer_id'] = $this->request->getPost('customer_id');
 
-        if (!empty($_FILES['pic']['name'])){
+        if (!empty($_FILES['pic']['name'])) {
             $target_dir = FCPATH . '/uploads/customer_image/';
-            if(!file_exists($target_dir)){
-                mkdir($target_dir,0777);
+            if (!file_exists($target_dir)) {
+                mkdir($target_dir, 0777);
             }
 
             //old image unlink
-            $old_img = get_data_by_id('pic','customers','customer_id',$data['customer_id']);
-            if (!empty($old_img)){
-                unlink($target_dir.''.$old_img);
+            $old_img = get_data_by_id('pic', 'customers', 'customer_id', $data['customer_id']);
+            if (!empty($old_img)) {
+                unlink($target_dir . '' . $old_img);
             }
 
             //new image uplode
             $pic = $this->request->getFile('pic');
             $namePic = $pic->getRandomName();
-            $pic->move($target_dir,$namePic);
-            $pro_nameimg = 'customer_'.$pic->getName();
-            $this->crop->withFile($target_dir.''.$namePic)->fit(300, 300, 'center')->save($target_dir.''.$pro_nameimg);
-            unlink($target_dir.''.$namePic);
+            $pic->move($target_dir, $namePic);
+            $pro_nameimg = 'customer_' . $pic->getName();
+            $this->crop->withFile($target_dir . '' . $namePic)->fit(300, 300, 'center')->save($target_dir . '' . $pro_nameimg);
+            unlink($target_dir . '' . $namePic);
             $data['pic'] = $pro_nameimg;
 
 
-            if ($this->customersModel->update($data['customer_id'],$data)){
+            if ($this->customersModel->update($data['customer_id'], $data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
 
-        }else{
+        } else {
             print '<div class="alert alert-danger alert-dismissible" role="alert"> please select a image  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         }
 
 
-
-
     }
 
-    public function transaction($id){
+    public function transaction($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
 
             $data['id'] = $id;
@@ -425,25 +435,19 @@ class Customers extends BaseController
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
             if ($data['mod_access'] == 1) {
-                echo view('Admin/Customers/transaction',$data);
-            }else {
+                echo view('Admin/Customers/transaction', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
-
-
-
-
-
-
 
 
 }

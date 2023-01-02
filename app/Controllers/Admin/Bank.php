@@ -32,10 +32,10 @@ class Bank extends BaseController
         } else {
             $shopId = $this->session->shopId;
             $bankTable = DB()->table('bank');
-            $data['bank'] = $bankTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['bank'] = $bankTable->where('sch_id', $shopId)->where('deleted IS NULL')->orderBy('name', 'ASC')->get()->getResult();
 
-            
-            $data['menu'] = view('Admin/menu_bank',$data);
+
+            $data['menu'] = view('Admin/menu_bank', $data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -65,7 +65,7 @@ class Bank extends BaseController
             $data['action2'] = base_url('Admin/Bank/existing_create_action');
 
 
-            $data['menu'] = view('Admin/menu_bank',$data);
+            $data['menu'] = view('Admin/menu_bank', $data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -83,7 +83,8 @@ class Bank extends BaseController
         }
     }
 
-    public function create_action(){
+    public function create_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -94,23 +95,28 @@ class Bank extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required'],
-            'account_no' => ['label' => 'account_no', 'rules' => 'required'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'account_no' => ['label' => 'account_no', 'rules' => 'required|is_natural_no_zero|max_length[32]|alpha_numeric_space'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
+        } else {
+
+
             $bankTable = DB()->table('bank');
-            if ($bankTable->insert($data)){
+            if ($bankTable->insert($data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
+
+
         }
     }
 
-    public function update($id){
+    public function update($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
@@ -119,11 +125,10 @@ class Bank extends BaseController
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Bank/update_action');
             $bankTable = DB()->table('bank');
-            $data['bank'] = $bankTable->where('bank_id',$id)->get()->getRow();
+            $data['bank'] = $bankTable->where('bank_id', $id)->get()->getRow();
 
 
-
-            $data['menu'] = view('Admin/menu_bank',$data);
+            $data['menu'] = view('Admin/menu_bank', $data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
@@ -141,33 +146,39 @@ class Bank extends BaseController
         }
     }
 
-    public function update_action(){
+    public function update_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $bank_id = $this->request->getPost('bank_id');
         $data['name'] = $this->request->getPost('name');
         $data['account_no'] = $this->request->getPost('account_no');
+        $data['status'] = $this->request->getPost('status');
         $data['updatedBy'] = $userId;
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required'],
-            'account_no' => ['label' => 'account_no', 'rules' => 'required'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'account_no' => ['label' => 'account_no', 'rules' => 'required|is_natural_no_zero|max_length[32]|alpha_numeric_space'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
+        } else {
+
             $bankTable = DB()->table('bank');
-            if ($bankTable->where('bank_id',$bank_id)->update($data)){
+            if ($bankTable->where('bank_id', $bank_id)->update($data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> Something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
+
+
         }
     }
 
-    public function existing_create_action(){
+    public function existing_create_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -182,78 +193,79 @@ class Bank extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required'],
-            'account_no' => ['label' => 'account_no', 'rules' => 'required'],
-            'amount' => ['label' => 'amount', 'rules' => 'required'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'account_no' => ['label' => 'account_no', 'rules' => 'required|is_natural_no_zero|max_length[32]|alpha_numeric_space'],
+            'amount' => ['label' => 'amount', 'rules' => 'required|is_natural_no_zero|max_length[32]'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
-            DB()->transStart();
+        } else {
+            if (is_numeric($data['name']) != 1) {
 
-            $data = array(
-                'sch_id' => $shopId,
-                'name' => $this->request->getPost('name'),
-                'account_no' => $this->request->getPost('account_no'),
-                'balance' => $amount,
-                'createdBy' => $userId,
-                'createdDtm' => date('Y-m-d h:i:s')
-            );
-            $bankTable = DB()->table('bank');
-            $bankTable->insert($data);
-            $bankId = DB()->insertID();
+                DB()->transStart();
 
-
-
-            //insert Bank ledger table (start)
-            $bankLedgdata = array(
-                'sch_id' => $shopId,
-                'bank_id' => $bankId,
-                'particulars' => 'Bank last balance ',
-                'trangaction_type' => 'Dr.',
-                'amount' => $amount,
-                'rest_balance' => $amount,
-                'createdBy' => $userId,
-                'createdDtm' => date('Y-m-d h:i:s')
-            );
-            $ledger_bankTable = DB()->table('ledger_bank');
-            $ledger_bankTable->insert($bankLedgdata);
-            //insert Bank ledger table (end)
+                $data = array(
+                    'sch_id' => $shopId,
+                    'name' => $this->request->getPost('name'),
+                    'account_no' => $this->request->getPost('account_no'),
+                    'balance' => $amount,
+                    'createdBy' => $userId,
+                    'createdDtm' => date('Y-m-d h:i:s')
+                );
+                $bankTable = DB()->table('bank');
+                $bankTable->insert($data);
+                $bankId = DB()->insertID();
 
 
-            //update capital (start)
-            $oldCap = get_data_by_id('capital','shops','sch_id',$shopId);
-            $newcap = $oldCap - $amount;
+                //insert Bank ledger table (start)
+                $bankLedgdata = array(
+                    'sch_id' => $shopId,
+                    'bank_id' => $bankId,
+                    'particulars' => 'Bank last balance ',
+                    'trangaction_type' => 'Dr.',
+                    'amount' => $amount,
+                    'rest_balance' => $amount,
+                    'createdBy' => $userId,
+                    'createdDtm' => date('Y-m-d h:i:s')
+                );
+                $ledger_bankTable = DB()->table('ledger_bank');
+                $ledger_bankTable->insert($bankLedgdata);
+                //insert Bank ledger table (end)
 
-            $capData = array(
-                'capital' => $newcap
-            );
-            $shopsTable = DB()->table('shops');
-            $shopsTable->where('sch_id',$shopId)->update($capData);
 
-            $capLedgdata = array(
-                'sch_id' => $shopId,
-                'particulars' => 'Existing Bank ('.$name.') is added with existing balance',
-                'trangaction_type' => 'Cr.',
-                'amount' => $amount,
-                'rest_balance' => $newcap,
-                'createdBy' => $userId,
-                'createdDtm' => date('Y-m-d h:i:s')
-            );
-            $ledger_capitalTable = DB()->table('ledger_capital');
-            $ledger_capitalTable->insert($capLedgdata);
-            //update capital (end)
+                //update capital (start)
+                $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                $newcap = $oldCap - $amount;
 
-            print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                $capData = array(
+                    'capital' => $newcap
+                );
+                $shopsTable = DB()->table('shops');
+                $shopsTable->where('sch_id', $shopId)->update($capData);
 
-            DB()->transComplete();
+                $capLedgdata = array(
+                    'sch_id' => $shopId,
+                    'particulars' => 'Existing Bank (' . $name . ') is added with existing balance',
+                    'trangaction_type' => 'Cr.',
+                    'amount' => $amount,
+                    'rest_balance' => $newcap,
+                    'createdBy' => $userId,
+                    'createdDtm' => date('Y-m-d h:i:s')
+                );
+                $ledger_capitalTable = DB()->table('ledger_capital');
+                $ledger_capitalTable->insert($capLedgdata);
+                //update capital (end)
+
+                print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+                DB()->transComplete();
+            } else {
+                print '<div class="alert alert-danger alert-dismissible" role="alert">Name field value not only number!  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }
 
         }
     }
-
-
-
 
 
 }

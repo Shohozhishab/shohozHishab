@@ -39,6 +39,12 @@
                                         <label for="address">Address </label>
                                         <textarea class="form-control" rows="3" name="address" id="address" placeholder="Address"><?php echo $supplier->address?></textarea>
                                     </div>
+                                    <div class="form-group">
+                                        <label for="varchar">Status </label>
+                                        <select class="form-control" name="status" >
+                                            <?php echo globalStatus($supplier->status)?>
+                                        </select>
+                                    </div>
 
 
                                     <button type="submit" class="btn btn-primary geniusSubmit-btn">Update</button>

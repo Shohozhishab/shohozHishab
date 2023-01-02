@@ -29,19 +29,20 @@
                                     <h4>New Account Head</h4>
                                     <div class="form-group">
                                         <label for="varchar">Name</label>
-                                        <input type="text" class="form-control" name="name" id="name" placeholder="Name" />
+                                        <input type="text" class="form-control" name="name" id="name" placeholder="Name" required/>
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="int">Phone</label>
-                                        <input type="number" class="form-control" name="phone" id="phone" placeholder="Phone"  />
+                                        <input type="number" class="form-control" name="phone" id="phone" placeholder="Phone" required />
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="address">Adress </label>
                                         <textarea class="form-control" rows="3" name="address" id="address" placeholder="Address"></textarea>
                                     </div>
 
-
-                                    <button type="submit" class="btn btn-primary geniusSubmit-btn">Register</button>
+                                    <button type="button" class="btn btn-primary" onclick="accountValidat()"  >Register</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Loan_provider_ajax/'); ?>','<?php echo '/Admin/Loan_provider/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
                             </div>
@@ -52,11 +53,13 @@
                                     <h4>Existing Account Head</h4>
                                     <div class="form-group">
                                         <label for="varchar">Name </label>
-                                        <input type="text" class="form-control" name="name" id="name" placeholder="Name" required/>
+                                        <input type="text" class="form-control" name="name" id="name_ex" placeholder="Name" required/>
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="int">Phone </label>
-                                        <input type="number" class="form-control" name="phone" id="phone" placeholder="Phone" required />
+                                        <input type="number" class="form-control" name="phone" id="phone_ex" placeholder="Phone" required />
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="enum">Transaction Type </label>
@@ -65,21 +68,21 @@
                                             <option value="1">খরচ (Cr.)</option>
                                             <option value="2">জমা (Dr.)</option>
                                         </select>
+                                        <div class="error"></div>
                                     </div>
 
                                     <div class="form-group databank" id="chaque">
                                         <label for="int">Amount </label>
-                                        <input type="number" class="form-control input"
-                                               name="amount" id="amount" oninput="minusValueCheck(this.value,this)" placeholder="Amount"
-                                               required/>
+                                        <input type="number" class="form-control input" name="amount" id="amount" oninput="minusValueCheck(this.value,this)" placeholder="Amount"
+                                               required />
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="address">Adress </label>
                                         <textarea class="form-control" rows="3" name="address" id="address" placeholder="address"></textarea>
                                     </div>
 
-
-                                    <button type="submit" class="btn btn-primary geniusSubmit-btn3">Register</button>
+                                    <button type="button" class="btn btn-primary" onclick="accountExValidat()"  >Register</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Loan_provider_ajax/'); ?>','<?php echo '/Admin/Loan_provider/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
 

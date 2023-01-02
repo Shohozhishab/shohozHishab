@@ -10,7 +10,7 @@ class EmployeeModel extends Model {
     protected $primaryKey = 'employee_id';
     protected $returnType = 'object';
     protected $useSoftDeletes = false;
-    protected $allowedFields = ['employee_id','sch_id', 'name','balance','salary','age','createdDtm', 'createdBy', 'updateDtm', 'updatedBy', 'deleted', 'deletedRole'];
+    protected $allowedFields = ['employee_id','sch_id','status', 'name','balance','salary','age','createdDtm', 'createdBy', 'updateDtm', 'updatedBy', 'deleted', 'deletedRole'];
     protected $useTimestamps = false;
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';

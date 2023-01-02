@@ -34,18 +34,22 @@
                                     <div class="form-group">
                                         <label for="varchar">Name</label>
                                         <input type="text" class="form-control" name="name" id="name" placeholder="Name" required>
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="varchar">Email</label>
                                         <input type="text" class="form-control" name="email" id="email" placeholder="Email" required>
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="varchar">Password </label>
                                         <input type="password" class="form-control" name="password" id="password" placeholder="Password" required>
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="longtext">Confirm Password </label>
                                         <input type="password" class="form-control" name="con_password" id="con_password" placeholder="Confirm Password" required>
+                                        <div class="error"></div>
                                     </div>
 
                                     <div class="form-group">
@@ -54,6 +58,7 @@
                                             <option value="">Please Select</option>
                                             <?php echo getRoleIdListInOption('','role_id','role','roles'); ?>
                                         </select>
+                                        <div class="error"></div>
                                     </div>
 
                                     <div class="form-group">
@@ -61,10 +66,11 @@
                                         <select class="form-control" name="status" id="status" required>
                                             <?php print globalStatus(''); ?>
                                         </select>
+                                        <div class="error"></div>
                                     </div>
 
 
-                                    <button type="submit" class="btn btn-primary geniusSubmit-btn">Register</button>
+                                    <button type="button" class="btn btn-primary" onclick="userValidat()" >Register</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/User_ajax/'); ?>','<?php echo '/Admin/User/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
                             </div>

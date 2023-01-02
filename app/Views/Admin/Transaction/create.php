@@ -53,6 +53,7 @@
                                 <div class="tab-content">
                                     <div class="tab-pane fade active in" id="customer">
                                         <div class="box-header">
+                                            <p style="float: right;">Do you want to create a customer? <a href="#" onclick="showData('<?php echo site_url('/Admin/Customers_ajax/create/'); ?>','<?php echo '/Admin/Customers/create/';?>')"> Click here</a> </p>
                                             <h3 class="box-title">Customer Transaction</h3>
                                         </div>
                                         <div class="box-body">
@@ -68,7 +69,7 @@
                                                                     aria-hidden="true" name="customer_id" required>
                                                                 <option selected="selected" value="">Please Select
                                                                 </option>
-                                                                <?php echo getAllListInOption('', 'customer_id', 'customer_name', 'customers'); ?>
+                                                                <?php echo getAllListInOptionWithStatus('', 'customer_id', 'customer_name', 'customers','customer_name'); ?>
                                                             </select>
                                                         </div>
                                                         <div class="form-group">
@@ -122,6 +123,7 @@
 
                                     <div class="tab-pane " id="supplier">
                                         <div class="box-header">
+                                            <p style="float: right;">Do you want to create a supplier? <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Suppliers_ajax/create/'); ?>','<?php echo '/Admin/Suppliers/create/'; ?>')"> Click here</a> </p>
                                             <h3 class="box-title">Supplier Transaction</h3>
                                         </div>
                                         <div class="box-body">
@@ -138,7 +140,7 @@
                                                                     id="supplier_id" required>
                                                                 <option selected="selected" value="">Please Select
                                                                 </option>
-                                                                <?php echo getAllListInOption('', 'supplier_id', 'name', 'suppliers'); ?>
+                                                                <?php echo getAllListInOptionWithStatus('', 'supplier_id', 'name', 'suppliers','name'); ?>
                                                             </select>
 
                                                         </div>
@@ -195,6 +197,7 @@
 
                                     <div class="tab-pane " id="loanProvider">
                                         <div class="box-header">
+                                            <p style="float: right;">Do you want to create a account head? <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Loan_provider_ajax/create/'); ?>','<?php echo '/Admin/Loan_provider/create/'; ?>')"> Click here</a> </p>
                                             <h3 class="box-title">Account Head Transaction</h3>
                                         </div>
                                         <div class="box-body">
@@ -211,7 +214,7 @@
                                                                     aria-hidden="true" name="loan_pro_id" required>
                                                                 <option selected="selected" value="">Please Select
                                                                 </option>
-                                                                <?php echo getAllListInOption('', 'loan_pro_id', 'name', 'loan_provider'); ?>
+                                                                <?php echo getAllListInOptionWithStatus('', 'loan_pro_id', 'name', 'loan_provider','name'); ?>
                                                             </select>
                                                         </div>
                                                         <div class="form-group">
@@ -265,6 +268,10 @@
 
                                     <div class="tab-pane fade  in" id="bank">
                                         <div id="er_msg"></div>
+                                        <div class="box-header">
+                                            <p style="float: right;">Do you want to create a bank? <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Bank_ajax/create/'); ?>','<?php echo '/Admin/Bank/create/'; ?>')"> Click here</a> </p>
+                                            <h3 class="box-title">Bank Transaction</h3>
+                                        </div>
                                         <div class="row">
                                             <div class="col-md-4">
                                                 <form id="geniusform" action="<?php echo $actionBank; ?>" method="post">
@@ -274,7 +281,7 @@
                                                                 onchange="bankTransView(this.value)" name="bank_id"
                                                                 id="bank_id" required>
                                                             <option value="">Please select</option>
-                                                            <?php echo getTwoValueInOption('bank_id', 'bank_id', 'name', 'account_no', 'bank'); ?>
+                                                            <?php echo getTwoValueInOptionWithStatus('bank_id', 'bank_id', 'name', 'account_no', 'bank'); ?>
                                                         </select>
                                                     </div>
 
@@ -283,7 +290,7 @@
                                                             Bank</label>
                                                         <select class="form-control input" name="bank_id2" required>
                                                             <option value="">Please select</option>
-                                                            <?php echo getTwoValueInOption('', 'bank_id', 'name', 'account_no', 'bank'); ?>
+                                                            <?php echo getTwoValueInOptionWithStatus('', 'bank_id', 'name', 'account_no', 'bank'); ?>
                                                         </select>
                                                     </div>
                                                     <div class="form-group">
@@ -400,6 +407,7 @@
 
                                     <div class="tab-pane " id="employeeSalary">
                                         <div class="box-header">
+                                            <p style="float: right;">Do you want to create a employee? <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Employee_ajax/create/'); ?>','<?php echo '/Admin/Employee/create/';?>')"> Click here</a> </p>
                                             <h3 class="box-title">Employee Salary</h3>
                                         </div>
                                         <div class="box-body">
@@ -416,7 +424,7 @@
                                                                     aria-hidden="true" name="employee_id" required>
                                                                 <option selected="selected" value="">Please Select
                                                                 </option>
-                                                                <?php echo getAllListInOption('', 'employee_id', 'name', 'employee'); ?>
+                                                                <?php echo getAllListInOptionWithStatus('', 'employee_id', 'name', 'employee','name'); ?>
                                                             </select>
                                                         </div>
 

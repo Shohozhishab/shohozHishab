@@ -6,6 +6,31 @@
 
 	$redirectUrl = dirname(dirname($url));
 
+    $database = __DIR__.'../../app/Config/Database.php';
+    $app = __DIR__.'../../app/Config/App.php';
+    $installation = __DIR__;
+//    echo substr(sprintf('%o', fileperms(__DIR__.'../../app/Config/Database.php')), -4);
+//    print __DIR__.'../../app/Config/Database.php';
+
+//    $dir_writable = substr(sprintf('%o', fileperms(__DIR__.'../../app/Config/Database.php')), -4) == "0774" ? "true" : "false";
+//    print is_writable($database);
+//    print is_writable($app);
+//    print is_writable($installation);
+
+//    if (is_writable($app)) {
+//        echo $app.' is writable.<br>';
+//    } else {
+//        echo $app.' is not writable. Permissions may have to be adjusted.<br>';
+//    }
+
+//    if (is_writable($app) && is_writable($database) && is_writable($installation)){
+//        echo 'is writable.<br>';
+//    } else {
+//        echo 'is not writable. Permissions may have to be adjusted.<br>';
+//    }
+
+//    print is_writable($app);
+//die();
 ?>
 
 <!DOCTYPE html>
@@ -51,7 +76,40 @@
 				    <label for="pwd">Password:</label>
 				    <input type="password" class="form-control" name="dbPassword" id="dbPassword" >
 				</div>
-				<button type="submit" class="btn btn-primary geniusSubmit-btn">Continue</button>
+                <div class="form-group ">
+                    <?php if (is_writable($database)){ ?>
+                        <p style="float: right; color: green;">Yes</p>
+                    <?php }else{ ?>
+                        <p style="float: right; color: red;">No</p>
+                    <?php } ?>
+                    <p> 1) Database file read/write permissions</p>
+                </div>
+                <div class="form-group ">
+                    <?php if (is_writable($app)){ ?>
+                        <p style="float: right; color: green;">Yes</p>
+                    <?php }else{ ?>
+                        <p style="float: right; color: red;">No</p>
+                    <?php } ?>
+
+                    <p> 2) Config file read/write permissions</p>
+                </div>
+
+                <div class="form-group ">
+                    <?php if (is_writable($installation)){ ?>
+                        <p style="float: right; color: green;">Yes</p>
+                    <?php }else{ ?>
+                        <p style="float: right; color: red;">No</p>
+                    <?php } ?>
+                    <p> 3) Installation folder file read/write permissions</p>
+                </div>
+                <?php
+                    if (is_writable($app) && is_writable($database) && is_writable($installation)){
+                        echo '<button type="submit" class="btn btn-primary geniusSubmit-btn">Continue</button>';
+                    } else {
+                        echo 'Is not writable. Permissions may have to be adjusted.<br>';
+                    }
+                ?>
+
 	  		</div>
 	  		</form>
 	  		<div class="col-md-3"></div>

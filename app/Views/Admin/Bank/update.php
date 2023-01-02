@@ -35,7 +35,14 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="varchar">Account No </label>
-                                        <input type="number" class="form-control" name="account_no" id="account_no" placeholder="Account No" value="<?php echo $bank->account_no?>" >
+                                        <input type="number" class="form-control" name="account_no" oninput="minusValueCheck(this.value,this)" id="account_no" placeholder="Account No" value="<?php echo $bank->account_no?>" >
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="varchar">Status </label>
+                                        <select class="form-control" name="status" >
+                                            <?php echo globalStatus($bank->status)?>
+                                        </select>
                                     </div>
 
 

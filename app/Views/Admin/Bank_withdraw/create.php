@@ -30,22 +30,23 @@
                                 <form id="geniusform" action="<?php echo $action; ?>" method="post">
                                     <div class="form-group">
                                         <label for="int">Bank</label>
-                                        <select class="form-control" name="bank_id">
+                                        <select class="form-control" name="bank_id" id="bank_id">
                                             <option value="">Please select</option>
-                                            <?php echo getTwoValueInOption('','bank_id','name','account_no','bank'); ?>
+                                            <?php echo getTwoValueInOptionWithStatus('','bank_id','name','account_no','bank'); ?>
                                         </select>
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="int">Amount</label>
                                         <input type="text" class="form-control" name="amount" id="amount" placeholder="Amount" >
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="int">Commont</label>
                                         <input type="text" class="form-control" name="commont" id="commont" placeholder="Commont" >
                                     </div>
 
-
-                                    <button type="submit" class="btn btn-primary geniusSubmit-btn">Withdraw</button>
+                                    <button type="button" class="btn btn-primary" onclick="bankDepositValidat()"  >Withdraw</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Bank_withdraw_ajax/'); ?>','<?php echo '/Admin/Bank_withdraw/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
                             </div>

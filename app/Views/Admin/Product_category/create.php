@@ -31,6 +31,7 @@
                                     <div class="form-group">
                                         <label for="varchar">Category </label>
                                         <input type="text" class="form-control" name="product_category" id="product_category" placeholder="Product Category" required>
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group" id="reloadimg">
                                         <label for="varchar">Parent Category </label>
@@ -47,7 +48,7 @@
                                     </div>
 
 
-                                    <button type="submit" class="btn btn-primary geniusSubmit-btn">Create</button>
+                                    <button type="button" class="btn btn-primary" onclick="proCatValidat()"  >Create</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Product_category_ajax/'); ?>','<?php echo '/Admin/Product_category/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
                             </div>

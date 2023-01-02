@@ -111,9 +111,9 @@ class Transaction extends BaseController
 
             $TransactionTable = DB()->table('Transaction');
             if ($TransactionTable->insert($data)) {
-                print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-success alert-dismissible" role="alert"> Your transaction is successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             } else {
-                print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-danger alert-dismissible" role="alert"> Something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
     }
@@ -282,7 +282,7 @@ class Transaction extends BaseController
 
                     DB()->transComplete();
 
-                    print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                    print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 } else {
                     print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }
@@ -304,7 +304,7 @@ class Transaction extends BaseController
                     $chaqueTab = DB()->table('chaque');
                     $chaqueTab->insert($chequeData);
 
-                    print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                    print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                     //cheque pay amount calculate and insert cheque tabile(end)
 
                 } else {
@@ -416,7 +416,7 @@ class Transaction extends BaseController
 
                         DB()->transComplete();
 
-                        print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                        print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                     } else {
                         print '<div class="alert alert-danger alert-dismissible" role="alert">This customer could pay maximum<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                     }
@@ -633,7 +633,7 @@ class Transaction extends BaseController
                         $chaqueTab = DB()->table('chaque');
                         $chaqueTab->insert($chequeData);
 
-                        print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                        print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                         //cheque pay amount calculate and insert cheque tabile(end)
 
                     } else {
@@ -740,7 +740,7 @@ class Transaction extends BaseController
 
                 DB()->transComplete();
 
-                print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
 
             } else {
 
@@ -885,7 +885,7 @@ class Transaction extends BaseController
                 $chaquetab = DB()->table('chaque');
                 $chaquetab->insert($chequeData);
 
-                print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 //cheque pay amount calculate and insert cheque tabile(end)
 
             } else {
@@ -983,7 +983,7 @@ class Transaction extends BaseController
                     }
                     DB()->transComplete();
 
-                    print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                    print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }
             }
             //Dr.
@@ -1080,7 +1080,7 @@ class Transaction extends BaseController
                     }
                     DB()->transComplete();
 
-                    print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                    print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
 
                 } else {
                     print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
@@ -1253,7 +1253,7 @@ class Transaction extends BaseController
 
                 DB()->transComplete();
 
-                print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
 
             } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
@@ -1465,7 +1465,7 @@ class Transaction extends BaseController
 
             DB()->transComplete();
 
-            print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
 
             print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
@@ -1548,7 +1548,7 @@ class Transaction extends BaseController
 
         DB()->transComplete();
 
-        print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
 
     }
 
@@ -1685,7 +1685,7 @@ class Transaction extends BaseController
 
                 DB()->transComplete();
 
-                print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
 
             } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
@@ -1851,7 +1851,7 @@ class Transaction extends BaseController
 
                     DB()->transComplete();
 
-                    print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                    print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 } else {
                     print '<div class="alert alert-danger alert-dismissible" role="alert">Vat amount to large<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }

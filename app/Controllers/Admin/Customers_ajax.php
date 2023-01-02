@@ -35,7 +35,7 @@ class Customers_ajax extends BaseController
             return redirect()->to(site_url('Admin/login'));
         }else {
             $shopId = $this->session->shopId;
-            $data['customer'] = $this->customersModel->where('sch_id',$shopId)->findAll();
+            $data['customer'] = $this->customersModel->where('sch_id',$shopId)->orderBy('customer_name','ASC')->findAll();
 
 
             // All Permissions

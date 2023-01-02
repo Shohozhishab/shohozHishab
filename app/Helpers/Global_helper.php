@@ -172,6 +172,35 @@ function getAllListInOption($selected, $tblId, $needCol, $table)
     return $options;
 }
 
+function getAllListInOptionWithStatus($selected, $tblId, $needCol, $table,$orderBy)
+{
+    $table = DB()->table($table);
+//    $orderWhere = "orderBy('customer_name','ASC')";
+
+    $query = $table->where('sch_id',$_SESSION['shopId'])->where('status','1')->where('deleted IS NULL')->orderBy($orderBy,'ASC')->get();
+    $options = '';
+    foreach ($query->getResult() as $value) {
+        $options .= '<option value="' . $value->$tblId . '" ';
+        $options .= ($value->$tblId == $selected ) ? ' selected="selected"' : '';
+        $options .= '>' . $value->$needCol. '</option>';
+    }
+    return $options;
+}
+
+function getTwoValueInOptionWithStatus($selected, $tblId,$needCol,$needCol2, $table)
+{
+    $table = DB()->table($table);
+    $query = $table->where('sch_id',$_SESSION['shopId'])->where('status','1')->where('deleted IS NULL')->get();
+    $options = '';
+    foreach ($query->getResult() as $value) {
+        $options .= '<option value="' . $value->$tblId . '" ';
+        $options .= ($value->$tblId == $selected ) ? ' selected="selected"' : '';
+        $options .= '>' .$value->$needCol.'--'.$value->$needCol2. '</option>';
+    }
+    return $options;
+}
+
+
 function getTwoValueInOption($selected, $tblId,$needCol,$needCol2, $table)
 {
     $table = DB()->table($table);

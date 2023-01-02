@@ -40,7 +40,7 @@
                                         <label for="int">Supplier</label>
                                         <select class="form-control" name="supplier_id" required>
                                             <option value="">Please select</option>
-                                            <?php echo getAllListInOption('','supplier_id','name','suppliers'); ?>
+                                            <?php echo getAllListInOptionWithStatus('','supplier_id','name','suppliers','name'); ?>
                                         </select>
                                     </div>
 

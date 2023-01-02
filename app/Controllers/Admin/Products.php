@@ -89,12 +89,12 @@ class Products extends BaseController
         $data['store_id'] = $this->request->getPost('store_id');
         $data['name'] = $this->request->getPost('name');
         $data['supplier_id'] = $this->request->getPost('supplier_id');
-        $data['serial_number'] = $this->request->getPost('serial_number');
+        $data['serial_number'] = empty($this->request->getPost('serial_number'))?null:$this->request->getPost('serial_number');
         $data['updatedBy'] = $userId;
 
         $this->validation->setRules([
             'store_id' => ['label' => 'store_id', 'rules' => 'required'],
-            'name' => ['label' => 'name', 'rules' => 'required'],
+            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow'],
             'supplier_id' => ['label' => 'supplier_id', 'rules' => 'required'],
         ]);
 

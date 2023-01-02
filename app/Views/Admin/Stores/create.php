@@ -31,6 +31,7 @@
                                     <div class="form-group">
                                         <label for="varchar">Name</label>
                                         <input type="text" class="form-control" name="name" id="name" placeholder="Name" required>
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="varchar">Description</label>
@@ -38,7 +39,7 @@
                                     </div>
 
 
-                                    <button type="submit" class="btn btn-primary geniusSubmit-btn">Create</button>
+                                    <button type="button" class="btn btn-primary" onclick="storeValidat()"  >Create</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Stores_ajax/'); ?>','<?php echo '/Admin/Stores/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
                             </div>

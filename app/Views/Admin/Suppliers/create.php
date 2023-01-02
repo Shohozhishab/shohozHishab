@@ -29,11 +29,13 @@
                                     <h4>New Suppliers</h4>
                                     <div class="form-group">
                                         <label for="varchar">Name </label>
-                                        <input type="text" class="form-control" name="name" id="name" placeholder="Name"  />
+                                        <input type="text" class="form-control" name="name" id="name" placeholder="Name" required />
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="int">Phone </label>
-                                        <input type="number" class="form-control" name="phone" id="phone" placeholder="Phone" />
+                                        <input type="number" class="form-control" name="phone" id="phone" placeholder="Phone" required/>
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="address">Address </label>
@@ -41,7 +43,7 @@
                                     </div>
 
 
-                                    <button type="submit" class="btn btn-primary geniusSubmit-btn">Register</button>
+                                    <button type="button" class="btn btn-primary" onclick="suppliersValidat()"  >Register</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Suppliers_ajax/'); ?>','<?php echo '/Admin/Suppliers/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
                             </div>
@@ -52,11 +54,13 @@
                                     <h4>Existing Suppliers</h4>
                                     <div class="form-group">
                                         <label for="varchar">Name </label>
-                                        <input type="text" class="form-control" name="name" id="name" placeholder="Name" />
+                                        <input type="text" class="form-control" name="name" id="name_ex" placeholder="Name" required />
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="int">Phone </label>
-                                        <input type="number" class="form-control" name="phone" id="phone" placeholder="Phone" />
+                                        <input type="number" class="form-control" name="phone" id="phone_ex" placeholder="Phone" required />
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="address">Address </label>
@@ -70,6 +74,7 @@
                                             <option value="1">খরচ (Cr.)</option>
                                             <option value="2">জমা (Dr.)</option>
                                         </select>
+                                        <div class="error"></div>
                                     </div>
 
                                     <div class="form-group databank" id="chaque">
@@ -77,10 +82,11 @@
                                         <input type="number" class="form-control input"
                                                name="amount" id="amount" placeholder="Amount" oninput="minusValueCheck(this.value,this)"
                                                required/>
+                                        <div class="error"></div>
                                     </div>
 
 
-                                    <button type="submit" class="btn btn-primary geniusSubmit-btn3">Register</button>
+                                    <button type="button" class="btn btn-primary" onclick="suppliersExValidat()"  >Register</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Suppliers_ajax/'); ?>','<?php echo '/Admin/Suppliers/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
 

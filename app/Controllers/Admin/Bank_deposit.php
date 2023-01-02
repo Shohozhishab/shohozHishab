@@ -96,7 +96,7 @@ class Bank_deposit extends BaseController
 
         $this->validation->setRules([
             'bank_id' => ['label' => 'bank', 'rules' => 'required'],
-            'amount' => ['label' => 'amount', 'rules' => 'required'],
+            'amount' => ['label' => 'amount', 'rules' => 'required|is_natural_no_zero|max_length[32]'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
@@ -107,71 +107,76 @@ class Bank_deposit extends BaseController
 
             if ($shopCheck == 1) {
                 if ($shopsBalance >= $data['amount']) {
+                    if ($data['amount'] > 0) {
+                        DB()->transStart();
 
-                    DB()->transStart();
-
-                    //insert deposit amount in deposit table (start)
-                    $data = array(
-                        'sch_id' => $shopId,
-                        'bank_id' => $data['bank_id'],
-                        'amount' => $data['amount'],
-                        'commont' => $this->request->getPost('commont'),
-                        'createdBy' => $userId,
-                        'createdDtm' => date('Y-m-d h:i:s')
-                    );
-                    $bank_depositTable = DB()->table('bank_deposit');
-                    $bank_depositTable->insert($data);
-                    //insert deposit amount in deposit table (end)
+                        //insert deposit amount in deposit table (start)
+                        $data = array(
+                            'sch_id' => $shopId,
+                            'bank_id' => $data['bank_id'],
+                            'amount' => $data['amount'],
+                            'commont' => $this->request->getPost('commont'),
+                            'createdBy' => $userId,
+                            'createdDtm' => date('Y-m-d h:i:s')
+                        );
+                        $bank_depositTable = DB()->table('bank_deposit');
+                        $bank_depositTable->insert($data);
+                        //insert deposit amount in deposit table (end)
 
 
-                    //shops deduct balance
-                    $shopUpBalance = $shopsBalance - $data['amount'];
-                    $shopData = array(
-                        'cash' => $shopUpBalance,
-                        'updatedDtm' => date('Y-m-d h:i:s')
-                    );
-                    $shopsTable = DB()->table('shops');
-                    $shopsTable->where('sch_id', $shopId)->update($shopData);
+                        //shops deduct balance
+                        $shopUpBalance = $shopsBalance - $data['amount'];
+                        $shopData = array(
+                            'cash' => $shopUpBalance,
+                            'updatedDtm' => date('Y-m-d h:i:s')
+                        );
+                        $shopsTable = DB()->table('shops');
+                        $shopsTable->where('sch_id', $shopId)->update($shopData);
 
-                    //insert ledger_nagodan
-                    $lgNagData = array(
-                        'sch_id' => $shopId,
-                        'bank_id' => $data['bank_id'],
-                        'trangaction_type' => 'Cr.',
-                        'particulars' => 'Bank Cash Deposit',
-                        'amount' => $data['amount'],
-                        'rest_balance' => $shopUpBalance,
-                        'createdDtm' => date('Y-m-d h:i:s'),
-                    );
-                    $ledger_nagodanTable = DB()->table('ledger_nagodan');
-                    $ledger_nagodanTable->insert($lgNagData);
+                        //insert ledger_nagodan
+                        $lgNagData = array(
+                            'sch_id' => $shopId,
+                            'bank_id' => $data['bank_id'],
+                            'trangaction_type' => 'Cr.',
+                            'particulars' => 'Bank Cash Deposit',
+                            'amount' => $data['amount'],
+                            'rest_balance' => $shopUpBalance,
+                            'createdDtm' => date('Y-m-d h:i:s'),
+                        );
+                        $ledger_nagodanTable = DB()->table('ledger_nagodan');
+                        $ledger_nagodanTable->insert($lgNagData);
 
-                    //bank In balance
-                    $bankBalance = get_data_by_id('balance', 'bank', 'bank_id', $data['bank_id']);
-                    $bankUpBalance = $bankBalance + $data['amount'];
-                    $bankdata = array(
-                        'balance' => $bankUpBalance,
-                        'updatedDtm' => date('Y-m-d h:i:s')
-                    );
-                    $bankTable = DB()->table('bank');
-                    $bankTable->where('bank_id', $data['bank_id'])->update($bankdata);
+                        //bank In balance
+                        $bankBalance = get_data_by_id('balance', 'bank', 'bank_id', $data['bank_id']);
+                        $bankUpBalance = $bankBalance + $data['amount'];
+                        $bankdata = array(
+                            'balance' => $bankUpBalance,
+                            'updatedDtm' => date('Y-m-d h:i:s')
+                        );
+                        $bankTable = DB()->table('bank');
+                        $bankTable->where('bank_id', $data['bank_id'])->update($bankdata);
 
-                    //insert ledger_bank
-                    $ledBankData = array(
-                        'sch_id' => $shopId,
-                        'bank_id' => $data['bank_id'],
-                        'amount' => $data['amount'],
-                        'particulars' => 'Bank Cash Deposit',
-                        'trangaction_type' => 'Dr.',
-                        'rest_balance' => $bankUpBalance,
-                        'createdDtm' => date('Y-m-d h:i:s'),
-                    );
-                    $ledger_bankTable = DB()->table('ledger_bank');
-                    $ledger_bankTable->insert($ledBankData);
+                        //insert ledger_bank
+                        $ledBankData = array(
+                            'sch_id' => $shopId,
+                            'bank_id' => $data['bank_id'],
+                            'amount' => $data['amount'],
+                            'particulars' => 'Bank Cash Deposit',
+                            'trangaction_type' => 'Dr.',
+                            'rest_balance' => $bankUpBalance,
+                            'createdDtm' => date('Y-m-d h:i:s'),
+                        );
+                        $ledger_bankTable = DB()->table('ledger_bank');
+                        $ledger_bankTable->insert($ledBankData);
 
-                    print '<div class="alert alert-success alert-dismissible" role="alert"> Deposit data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                        print '<div class="alert alert-success alert-dismissible" role="alert"> Deposit data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
 
-                    DB()->transComplete();
+                        DB()->transComplete();
+                    }else{
+                        print '<div class="alert alert-danger alert-dismissible" role="alert"> Enter a valid amount  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                    }
+
+
                 }else{
                     print '<div class="alert alert-danger alert-dismissible" role="alert"> Shop balance is too low for this Deposit  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }

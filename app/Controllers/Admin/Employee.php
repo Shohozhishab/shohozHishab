@@ -35,7 +35,7 @@ class Employee extends BaseController
             return redirect()->to(site_url('Admin/login'));
         } else {
             $shopId = $this->session->shopId;
-            $data['employee_data'] = $this->employeeModel->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['employee_data'] = $this->employeeModel->where('sch_id',$shopId)->where('deleted IS NULL')->orderBy('name','ASC')->get()->getResult();
 
 
             // All Permissions
@@ -96,9 +96,9 @@ class Employee extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required'],
-            'salary' => ['label' => 'Salary', 'rules' => 'required'],
-            'age' => ['label' => 'age', 'rules' => 'required'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'salary' => ['label' => 'Salary', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
+            'age' => ['label' => 'age', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
@@ -149,14 +149,15 @@ class Employee extends BaseController
         $data['name'] = $this->request->getPost('name');
         $data['salary'] = $this->request->getPost('salary');
         $data['age'] = $this->request->getPost('age');
+        $data['status'] = $this->request->getPost('status');
         $data['sch_id'] = $shopId;
         $data['createdBy'] = $userId;
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required'],
-            'salary' => ['label' => 'Salary', 'rules' => 'required'],
-            'age' => ['label' => 'age', 'rules' => 'required'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'salary' => ['label' => 'Salary', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
+            'age' => ['label' => 'age', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
@@ -187,10 +188,10 @@ class Employee extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required'],
-            'salary' => ['label' => 'Salary', 'rules' => 'required'],
-            'age' => ['label' => 'age', 'rules' => 'required'],
-            'amount' => ['label' => 'amount', 'rules' => 'required'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'salary' => ['label' => 'Salary', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
+            'age' => ['label' => 'age', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
+            'amount' => ['label' => 'amount', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {

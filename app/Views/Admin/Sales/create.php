@@ -175,7 +175,7 @@
                                                     id="cus">
 
                                                 <option selected="selected" value="">Please Select</option>
-                                                <?php echo getAllListInOption('customer_id', 'customer_id', 'customer_name', 'customers'); ?>
+                                                <?php echo getAllListInOptionWithStatus('customer_id', 'customer_id', 'customer_name', 'customers','customer_name'); ?>
                                             </select>
 
                                         </div>

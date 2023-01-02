@@ -92,7 +92,7 @@ class Bank_withdraw extends BaseController
 
         $this->validation->setRules([
             'bank_id' => ['label' => 'bank', 'rules' => 'required'],
-            'amount' => ['label' => 'amount', 'rules' => 'required'],
+            'amount' => ['label' => 'amount', 'rules' => 'required|is_natural_no_zero|max_length[32]'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {

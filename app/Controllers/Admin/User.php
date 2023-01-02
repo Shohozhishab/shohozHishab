@@ -35,7 +35,7 @@ class User extends BaseController
         }else {
             $shopId = $this->session->shopId;
             $usersTable = DB()->table('users');
-            $data['users_data'] = $usersTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['users_data'] = $usersTable->where('sch_id',$shopId)->where('deleted IS NULL')->orderBy('name','ASC')->get()->getResult();
 
 
             // All Permissions
@@ -98,8 +98,8 @@ class User extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'email' => ['label' => 'email', 'rules' => 'required'],
-            'name' => ['label' => 'name', 'rules' => 'required'],
+            'email' => ['label' => 'email', 'rules' => 'required|valid_emails|max_length[32]'],
+            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
             'password' => ['label' => 'password', 'rules' => 'required'],
             'con_password' => ['label' => 'con_password', 'rules' => 'required|matches[password]'],
             'role_id' => ['label' => 'role_id', 'rules' => 'required'],
@@ -157,8 +157,8 @@ class User extends BaseController
         $data['updatedBy'] = $userId;
 
         $this->validation->setRules([
-            'name' => ['label' => 'name', 'rules' => 'required'],
-            'email' => ['label' => 'email', 'rules' => 'required'],
+            'email' => ['label' => 'email', 'rules' => 'required|valid_emails|max_length[32]'],
+            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
             'password' => ['label' => 'password', 'rules' => 'required'],
             'con_password' => ['label' => 'con_password', 'rules' => 'required|matches[password]'],
             'status' => ['label' => 'status', 'rules' => 'required'],
@@ -188,6 +188,7 @@ class User extends BaseController
 
         $this->validation->setRules([
             'role_id' => ['label' => 'role_id', 'rules' => 'required'],
+            'mobile' => ['label' => 'Mobile', 'rules' => 'required|alpha_numeric|min_length[5]|max_length[12]'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {

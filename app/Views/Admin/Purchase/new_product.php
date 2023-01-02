@@ -16,8 +16,10 @@
             <!-- /.box-header -->
             <div class="box-body">
                 <div class="row">
-                    <div id="message"></div>
-                    <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
+                    <div class="col-lg-12">
+                        <div id="message"></div>
+                        <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
+                    </div>
                     <div class="col-lg-12">
                         <form action="<?php echo $action; ?>" method="post">
                             <div class="col-lg-12">
@@ -27,9 +29,9 @@
                                     </div>
                                     <div class="box-body ">
                                         <input type="hidden" class="form-control" name="purchase_id"
-                                               value="<?php echo $purchaseId; ?>" >
+                                               value="<?php echo $purchaseId; ?>">
                                         <input type="hidden" class="form-control" name="supplier_id"
-                                               value="<?php echo $supplierId; ?>" >
+                                               value="<?php echo $supplierId; ?>">
 
                                         <div class="form-group col-xs-3">
                                             <label for="int">Category </label>
@@ -46,7 +48,8 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-xs-3">
-                                            <label for="varchar">Product Name </label> <span id="nameValid" style="color: red;" ></span>
+                                            <label for="varchar">Product Name </label> <span id="nameValid"
+                                                                                             style="color: red;"></span>
                                             <input type="text" class="form-control" name="name" id="name"
                                                    placeholder="Name"/>
                                         </div>
@@ -205,7 +208,7 @@
                                                         <label for="int">Cash</label>
                                                     </div>
                                                     <div class="form-group col-xs-6">
-                                                        <input type="text" onchange="checkShopsBalance(this.value)"
+                                                        <input type="number" onchange="checkShopsBalance(this.value)"
                                                                class="cash form-control"
                                                                oninput="minusValueCheck(this.value,this)" name="cash"
                                                                id="cash"><b
@@ -219,7 +222,7 @@
                                                             <option value="">Select Bank</option>
                                                             <?php echo getTwoValueInOption('bank_id', 'bank_id', 'name', 'account_no', 'bank'); ?>
                                                         </select><br>
-                                                        <input type="text" onchange="checkBankBalance(this.value)"
+                                                        <input type="number" onchange="checkBankBalance(this.value)"
                                                                class="bank form-control"
                                                                oninput="minusValueCheck(this.value,this)" name="bank"
                                                                id="bank">
@@ -229,7 +232,8 @@
                                                         <label for="int">Due</label>
                                                     </div>
                                                     <div class="form-group col-xs-6">
-                                                        <input type="text" class="form-control" name="due" id="totaldue"
+                                                        <input type="number" class="form-control" name="due"
+                                                               id="totaldue"
                                                                readonly value="<?php echo Cart()->total() ?>">
                                                     </div>
                                                 </div>
@@ -237,7 +241,7 @@
 
                                             </div>
 
-                                            <div class="col-xs-12" >
+                                            <div class="col-xs-12">
                                                 <button type="submit" class="btn btn-primary" id="createBtn">Create
                                                 </button>
                                             </div>

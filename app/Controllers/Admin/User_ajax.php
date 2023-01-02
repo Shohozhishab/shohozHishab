@@ -33,7 +33,7 @@ class User_ajax extends BaseController
         }else {
             $shopId = $this->session->shopId;
             $usersTable = DB()->table('users');
-            $data['users_data'] = $usersTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['users_data'] = $usersTable->where('sch_id',$shopId)->where('deleted IS NULL')->orderBy('name','ASC')->get()->getResult();
 
 
             // All Permissions

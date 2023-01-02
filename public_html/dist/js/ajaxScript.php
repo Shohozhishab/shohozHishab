@@ -1782,6 +1782,8 @@ function calculateDueAndShowBtn() {
   $(document).on('submit','#geniusform',function(e){
     e.preventDefault();
 
+
+
     $('#message').html("<div class='alert alert-secondary'>Loading..... please wait</div>");
     var fd = new FormData(this);
 
@@ -1827,6 +1829,618 @@ function calculateDueAndShowBtn() {
     });
 
   });
+
+  function customerTypeValidat(){
+      var typeName = $('#type_name').val();
+
+      if (required(typeName) == false){
+          $('#type_name').parent().find('.error').html('<div style="color:red;" id="mesWrong">Type name field cannot be empty</div>');
+      }else if(numericOrStringCheck(typeName) == false){
+          $('#type_name').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(typeName) == false){
+          $('#type_name').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#type_name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var type_name_validation = true;
+      }
+
+      if (type_name_validation == true){
+          $('#geniusform').submit();
+      }
+
+  }
+
+  function customerValidat(){
+      var name = $('#customer_name').val();
+      var mobile = $('#mobile').val();
+      var cus_type = $('#cus_type_id').val();
+
+      if (required(name) == false){
+          $('#customer_name').parent().find('.error').html('<div style="color:red;" id="mesWrong">Customer name field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#customer_name').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#customer_name').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#customer_name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var customer_name_validation = true;
+      }
+
+      if (required(mobile) == false){
+          $('#mobile').parent().find('.error').html('<div style="color:red;" id="mesWrong">Mobile field cannot be empty</div>');
+      }else if(notNumericCheck(mobile) == false){
+          $('#mobile').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#mobile').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var phone_validation = true;
+      }
+
+      if (required(cus_type) == false){
+          $('#cus_type_id').parent().find('.error').html('<div style="color:red;" id="mesWrong">Customer Type field cannot be empty</div>');
+      }else{
+          $('#cus_type_id').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var cus_type_validation = true;
+      }
+
+      if ((customer_name_validation == true) && (phone_validation == true) &&(cus_type_validation == true) ){
+          $('#geniusform').submit();
+      }
+  }
+
+  function customerExisValidat(){
+      var name = $('#customer_name_ex').val();
+      var mobile = $('#mobile_ex').val();
+      var cus_type = $('#cus_type_id_ex').val();
+      var transaction_type = $('#transaction_type').val();
+      var amount = $('#amount').val();
+
+      if (required(name) == false){
+          $('#customer_name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Customer name field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#customer_name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#customer_name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#customer_name_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var customer_name_validation = true;
+      }
+
+      if (required(mobile) == false){
+          $('#mobile_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Mobile field cannot be empty</div>');
+      }else if(notNumericCheck(mobile) == false){
+          $('#mobile_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#mobile_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var phone_validation = true;
+      }
+
+      if (required(cus_type) == false){
+          $('#cus_type_id_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Customer Type field cannot be empty</div>');
+      }else{
+          $('#cus_type_id_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var cus_type_validation = true;
+      }
+
+      if (required(transaction_type) == false){
+          $('#transaction_type').parent().find('.error').html('<div style="color:red;" id="mesWrong">Transaction Type field cannot be empty</div>');
+      }else{
+          $('#transaction_type').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var transaction_type_validation = true;
+      }
+
+      if (required(amount) == false){
+          $('#amount').parent().find('.error').html('<div style="color:red;" id="mesWrong">Amount Type field cannot be empty</div>');
+      }else{
+          $('#amount').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var amount_validation = true;
+      }
+
+      if ((customer_name_validation == true) && (phone_validation == true) && (cus_type_validation == true) && (transaction_type_validation == true) && (amount_validation == true) ){
+          $('#geniusform3').submit();
+      }
+  }
+
+  function bankValidat(){
+      var name = $('#name').val();
+      var account_no = $('#account_no').val();
+
+      if (required(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+      if (required(account_no) == false){
+          $('#account_no').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(account_no) == false){
+          $('#account_no').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else if (lengthValidation(account_no) == false){
+          $('#account_no').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#account_no').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var account_no_validation = true;
+      }
+
+      if ((name_validation == true) && (account_no_validation == true)){
+          $('#geniusform').submit();
+      }
+  }
+
+  function bankExValidat(){
+      var name = $('#name_ex').val();
+      var account_no = $('#account_no_ex').val();
+      var amount_ex = $('#amount_ex').val();
+
+      if (required(name) == false){
+          $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#name_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+      if (required(account_no) == false){
+          $('#account_no_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(account_no) == false){
+          $('#account_no_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else if (lengthValidation(account_no) == false){
+          $('#account_no_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#account_no_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var account_no_validation = true;
+      }
+
+      if (required(amount_ex) == false){
+          $('#amount_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(amount_ex) == false){
+          $('#amount_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#amount_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var amount_ex_validation = true;
+      }
+
+
+      if ((name_validation == true) && (account_no_validation == true) && (amount_ex_validation == true)){
+          $('#geniusform3').submit();
+      }
+  }
+
+  function bankDepositValidat() {
+      var bank = $('#bank_id').val();
+      var amount = $('#amount').val();
+
+      if (required(bank) == false){
+          $('#bank_id').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else{
+          $('#bank_id').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var bank_validation = true;
+      }
+
+      if (required(amount) == false){
+          $('#amount').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(amount) == false){
+          $('#amount').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#amount').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var amount_validation = true;
+      }
+
+
+      if ((bank_validation == true) && (amount_validation == true)){
+          $('#geniusform').submit();
+      }
+  }
+
+  function brandValidat() {
+      var name = $('#name').val();
+
+      if (required(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+
+      if (name_validation == true){
+          $('#geniusform').submit();
+      }
+  }
+
+  function proCatValidat() {
+      var name = $('#product_category').val();
+
+      if (required(name) == false){
+          $('#product_category').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#product_category').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#product_category').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#product_category').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+
+      if (name_validation == true){
+          $('#geniusform').submit();
+      }
+  }
+
+  function storeValidat() {
+      var name = $('#name').val();
+
+      if (required(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+
+      if (name_validation == true){
+          $('#geniusform').submit();
+      }
+  }
+
+  function suppliersValidat(){
+      var name = $('#name').val();
+      var mobile = $('#phone').val();
+
+      if (required(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+      if (required(mobile) == false){
+          $('#phone').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(mobile) == false){
+          $('#phone').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#phone').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var phone_validation = true;
+      }
+
+      if ((name_validation == true) && (phone_validation == true)){
+          $('#geniusform').submit();
+      }
+  }
+
+  function suppliersExValidat(){
+      var name = $('#name_ex').val();
+      var mobile = $('#phone_ex').val();
+      var transaction_type = $('#transaction_type').val();
+      var amount = $('#amount').val();
+
+      if (required(name) == false){
+          $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#name_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+      if (required(mobile) == false){
+          $('#phone_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(mobile) == false){
+          $('#phone_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#phone_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var phone_validation = true;
+      }
+
+      if (required(transaction_type) == false){
+          $('#transaction_type').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else{
+          $('#transaction_type').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var transaction_type_validation = true;
+      }
+
+      if (required(amount) == false){
+          $('#amount').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(amount) == false){
+          $('#amount').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#amount').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var amount_validation = true;
+      }
+
+      if ((name_validation == true) && (phone_validation == true) && (transaction_type_validation == true) && (amount_validation == true)){
+          $('#geniusform3').submit();
+      }
+  }
+
+  function accountValidat() {
+      var name = $('#name').val();
+      var mobile = $('#phone').val();
+
+      if (required(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+      if (required(mobile) == false){
+          $('#phone').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(mobile) == false){
+          $('#phone').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#phone').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var phone_validation = true;
+      }
+
+      if ((name_validation == true) && (phone_validation == true)){
+          $('#geniusform').submit();
+      }
+  }
+
+  function accountExValidat(){
+      var name = $('#name_ex').val();
+      var mobile = $('#phone_ex').val();
+      var transaction_type = $('#transaction_type').val();
+      var amount = $('#amount').val();
+
+      if (required(name) == false){
+          $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#name_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+      if (required(mobile) == false){
+          $('#phone_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(mobile) == false){
+          $('#phone_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#phone_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var phone_validation = true;
+      }
+
+      if (required(transaction_type) == false){
+          $('#transaction_type').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else{
+          $('#transaction_type').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var transaction_type_validation = true;
+      }
+
+      if (required(amount) == false){
+          $('#amount').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(amount) == false){
+          $('#amount').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#amount').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var amount_validation = true;
+      }
+
+      if ((name_validation == true) && (phone_validation == true) && (transaction_type_validation == true) && (amount_validation == true)){
+          $('#geniusform3').submit();
+      }
+  }
+
+  function employeeValidat() {
+      var name = $('#name').val();
+      var salary = $('#salary').val();
+
+      if (required(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+      if (required(salary) == false){
+          $('#salary').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(salary) == false){
+          $('#salary').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#salary').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var salary_validation = true;
+      }
+
+      if ((name_validation == true) && (salary_validation == true)){
+          $('#geniusform').submit();
+      }
+  }
+
+  function employeeExValidat() {
+      var name = $('#name_ex').val();
+      var salary = $('#salary_ex').val();
+      var amount = $('#amount').val();
+
+      if (required(name) == false){
+          $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#name_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+      if (required(salary) == false){
+          $('#salary_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(salary) == false){
+          $('#salary_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#salary_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var salary_validation = true;
+      }
+
+      if (required(amount) == false){
+          $('#amount').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(amount) == false){
+          $('#amount').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#amount').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var amount_validation = true;
+      }
+
+      if ((name_validation == true) && (salary_validation == true) && (amount_validation == true)){
+          $('#geniusform3').submit();
+      }
+  }
+
+  function userValidat(){
+      var name = $('#name').val();
+      var email = $('#email').val();
+      var password = $('#password').val();
+      var con_password = $('#con_password').val();
+      var role_id = $('#role_id').val();
+      var status = $('#status').val();
+
+      if (required(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+      if (required(password) == false){
+          $('#password').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else{
+          $('#password').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var password_validation = true;
+      }
+
+      if (required(con_password) == false){
+          $('#con_password').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else{
+          $('#con_password').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var con_password_validation = true;
+      }
+
+      if (required(role_id) == false){
+          $('#role_id').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else{
+          $('#role_id').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var role_id_validation = true;
+      }
+
+      if (required(status) == false){
+          $('#status').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else{
+          $('#status').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var status_validation = true;
+      }
+
+      if (required(email) == false){
+          $('#email').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(emailValidation(email) == false){
+          $('#email').parent().find('.error').html('<div style="color:red;" id="mesWrong">Enter a valid email address</div>');
+      }else{
+          $('#email').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var email_validation = true;
+      }
+
+      if ((name_validation == true) && (password_validation == true) && (con_password_validation == true) && (role_id_validation == true) && (status_validation == true) && (email_validation == true) ){
+          $('#geniusform').submit();
+      }
+
+
+  }
+
+
+
+
+  function numericOrStringCheck(val){
+      if ($.isNumeric(val) == false) {
+          return true;
+      }else {
+          return false;
+      };
+  }
+  function required(val){
+      if (val == ""){
+          return false;
+      }else{
+          return true;
+      }
+  }
+  function lengthValidation(val){
+      var length = val.length;
+      if (length <= 32){
+          return true;
+      }else{
+          return false;
+      }
+  }
+  function notNumericCheck(val){
+      if ($.isNumeric(val) == true) {
+          return true;
+      }else {
+          return false;
+      };
+  }
+
+  function emailValidation(val){
+      var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
+      // return emailReg.test(val);
+      if (!emailReg.test(val)) {
+          return false;
+      }else {
+          return true;
+      };
+  }
+
+  function not0(val){
+      if (val == 0){
+          return false;
+      }else{
+          return true;
+      }
+  }
+  function emojiCheck(val){
+      // if (val == 0){
+      //     return false;
+      // }else{
+      //     return true;
+      // }
+  }
+
+
 
   $(document).on('submit','#geniusform3',function(e){
       e.preventDefault();
@@ -2174,6 +2788,8 @@ function opening_status(url){
           $('#mesWrong').html('Success');
       }
   }
+
+
 
 </script>
 

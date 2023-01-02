@@ -91,7 +91,7 @@ class Product_category extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'product_category' => ['label' => 'product_category', 'rules' => 'required'],
+            'product_category' => ['label' => 'product_category', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
             'status' => ['label' => 'status', 'rules' => 'required'],
         ]);
 
@@ -148,7 +148,7 @@ class Product_category extends BaseController
         $data['updatedBy'] = $userId;
 
         $this->validation->setRules([
-            'product_category' => ['label' => 'product_category', 'rules' => 'required'],
+            'product_category' => ['label' => 'product_category', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
             'status' => ['label' => 'status', 'rules' => 'required'],
         ]);
 

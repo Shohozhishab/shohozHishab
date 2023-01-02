@@ -33,7 +33,7 @@ class Bank_ajax extends BaseController
         } else {
             $shopId = $this->session->shopId;
             $bankTable = DB()->table('bank');
-            $data['bank'] = $bankTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['bank'] = $bankTable->where('sch_id',$shopId)->orderBy('name','ASC')->where('deleted IS NULL')->get()->getResult();
 
 
             $data['menu'] = view('Admin/menu_bank',$data);

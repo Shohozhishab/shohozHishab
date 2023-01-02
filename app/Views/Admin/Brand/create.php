@@ -31,6 +31,7 @@
                                     <div class="form-group">
                                         <label for="varchar">Brand Name</label>
                                         <input type="text" class="form-control" name="name" id="name" placeholder="Brand" required>
+                                        <div class="error"></div>
                                     </div>
                                     <div class="form-group">
                                         <label for="varchar">Image</label>
@@ -39,7 +40,7 @@
                                     </div>
 
 
-                                    <button type="submit" class="btn btn-primary geniusSubmit-btn">Create</button>
+                                    <button type="button" class="btn btn-primary" onclick="brandValidat()"  >Create</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Brand_ajax/'); ?>','<?php echo '/Admin/Brand/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
                             </div>

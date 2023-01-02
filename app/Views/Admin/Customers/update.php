@@ -60,6 +60,13 @@
                                                 </select>
                                             </div>
 
+                                            <div class="form-group">
+                                                <label for="varchar">Status </label>
+                                                <select class="form-control" name="status" >
+                                                    <?php echo globalStatus($customer->status)?>
+                                                </select>
+                                            </div>
+
                                             <input type="hidden" name="customer_id" value="<?php echo $customer->customer_id; ?>" />
                                             <button type="submit" class="btn btn-primary geniusSubmit-btn"> Update </button>
                                             <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Customers_ajax/'); ?>','<?php echo '/Admin/Customers/'; ?>')" class="btn btn-default">Cancel</a>

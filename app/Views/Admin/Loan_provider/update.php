@@ -41,6 +41,13 @@
                                         <textarea class="form-control" rows="3" name="address" id="address" placeholder="address"><?php echo $loan_provider->address ?></textarea>
                                     </div>
 
+                                    <div class="form-group">
+                                        <label for="varchar">Status </label>
+                                        <select class="form-control" name="status" >
+                                            <?php echo globalStatus($loan_provider->status)?>
+                                        </select>
+                                    </div>
+
 
                                     <button type="submit" class="btn btn-primary geniusSubmit-btn">Update</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Loan_provider_ajax/'); ?>','<?php echo '/Admin/Loan_provider/'; ?>')" class="btn btn-default">Cancel</a>

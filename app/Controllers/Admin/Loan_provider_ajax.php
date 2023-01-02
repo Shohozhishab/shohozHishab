@@ -35,7 +35,7 @@ class Loan_provider_ajax extends BaseController
             return redirect()->to(site_url('Admin/login'));
         }else {
             $shopId = $this->session->shopId;
-            $data['loan_provider'] = $this->loan_providerModel->where('sch_id',$shopId)->findAll();
+            $data['loan_provider'] = $this->loan_providerModel->where('sch_id',$shopId)->orderBy('name','ASC')->findAll();
 
 
             // All Permissions

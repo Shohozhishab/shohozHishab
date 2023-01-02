@@ -556,31 +556,35 @@ class Purchase extends BaseController
         $this->validation->setRules([
             'subCatId' => ['label' => 'subCatId', 'rules' => 'required'],
             'category' => ['label' => 'category', 'rules' => 'required'],
-            'name' => ['label' => 'name', 'rules' => 'required'],
+            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow'],
             'unit' => ['label' => 'unit', 'rules' => 'required'],
-            'price' => ['label' => 'price', 'rules' => 'required'],
-            'salePrice' => ['label' => 'salePrice', 'rules' => 'required'],
-            'qty' => ['label' => 'qty', 'rules' => 'required'],
+            'price' => ['label' => 'price', 'rules' => 'required|is_natural_no_zero'],
+            'salePrice' => ['label' => 'salePrice', 'rules' => 'required|is_natural_no_zero'],
+            'qty' => ['label' => 'qty', 'rules' => 'required|only_numeric_not_allow'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
-            $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-            return redirect()->to(site_url('Admin/Purchase/create'));
+//            $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+//            return redirect()->to(site_url('Admin/Purchase/create'));
+            print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         }else{
+            if($data['qty'] > 0) {
+                $i = count($this->cart->contents());
+                $data2 = array(
+                    'id' => ++$i,
+                    'name' => $data['name'],
+                    'unit' => $data['unit'],
+                    'qty' => $data['qty'],
+                    'price' => $data['price'],
+                    'salePrice' => $data['salePrice'],
+                    'cat_id' => $data['subCatId']
+                );
 
-            $i = count($this->cart->contents());
-            $data2 = array(
-                'id' => ++$i,
-                'name' => $data['name'],
-                'unit' => $data['unit'],
-                'qty' => $data['qty'],
-                'price' => $data['price'],
-                'salePrice' => $data['salePrice'],
-                'cat_id' => $data['subCatId']
-            );
-
-            $this->cart->insert($data2);
-            $this->session->set('cartType', 'purchase');
+                $this->cart->insert($data2);
+                $this->session->set('cartType', 'purchase');
+            }else{
+                 print '<div class="alert alert-danger alert-dismissible" role="alert">Enter a valid quantity! <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }
 
         }
 

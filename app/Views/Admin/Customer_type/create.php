@@ -35,8 +35,10 @@
                                     <div class="form-group">
                                         <label for="varchar">Type Name</label>
                                         <input type="text" class="form-control" name="type_name" id="type_name" placeholder="Type Name" required />
+                                        <div class="error"></div>
                                     </div>
-                                    <button type="submit" class="btn btn-primary geniusSubmit-btn">Create</button>
+<!--                                    <button type="submit" class="btn btn-primary geniusSubmit-btn"  >Create</button>-->
+                                    <button type="button" class="btn btn-primary" onclick="customerTypeValidat()"  >Create</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Customer_type_ajax/'); ?>','<?php echo '/Admin/Customer_type/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
                             </div>

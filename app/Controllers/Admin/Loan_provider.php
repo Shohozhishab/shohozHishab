@@ -35,7 +35,7 @@ class Loan_provider extends BaseController
             return redirect()->to(site_url('Admin/login'));
         } else {
             $shopId = $this->session->shopId;
-            $data['loan_provider'] = $this->loan_providerModel->where('sch_id', $shopId)->findAll();
+            $data['loan_provider'] = $this->loan_providerModel->where('sch_id', $shopId)->orderBy('name','ASC')->findAll();
 
 
             // All Permissions
@@ -99,8 +99,8 @@ class Loan_provider extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'phone' => ['label' => 'phone', 'rules' => 'required|min_length[10]|max_length[11]'],
-            'name' => ['label' => 'name', 'rules' => 'required'],
+            'phone' => ['label' => 'phone', 'rules' => 'required|only_numeric_not_allow|alpha_numeric_space|min_length[5]|max_length[12]'],
+            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername'],
             'address' => ['label' => 'address', 'rules' => 'required'],
         ]);
         if ($this->validation->run($data) == FALSE) {
@@ -137,11 +137,11 @@ class Loan_provider extends BaseController
             $data['amount'] = $this->request->getPost('amount');
 
             $this->validation->setRules([
-                'phone' => ['label' => 'phone', 'rules' => 'required|min_length[10]|max_length[11]'],
-                'name' => ['label' => 'name', 'rules' => 'required'],
+                'phone' => ['label' => 'phone', 'rules' => 'required|only_numeric_not_allow|alpha_numeric_space|min_length[5]|max_length[12]'],
+                'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername'],
                 'address' => ['label' => 'address', 'rules' => 'required'],
                 'transaction_type' => ['label' => 'transaction_type', 'rules' => 'required'],
-                'amount' => ['label' => 'Amount', 'rules' => 'required'],
+                'amount' => ['label' => 'Amount', 'rules' => 'required|only_numeric_not_allow'],
             ]);
             if ($this->validation->run($data) == FALSE) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
@@ -321,11 +321,12 @@ class Loan_provider extends BaseController
         $data['name'] = $this->request->getPost('name');
         $data['phone'] = $this->request->getPost('phone');
         $data['address'] = $this->request->getPost('address');
+        $data['status'] = $this->request->getPost('status');
         $data['updatedBy'] = $userId;
 
         $this->validation->setRules([
-            'name' => ['label' => 'name', 'rules' => 'required'],
-            'phone' => ['label' => 'phone', 'rules' => 'required|min_length[10]|max_length[11]'],
+            'phone' => ['label' => 'phone', 'rules' => 'required|only_numeric_not_allow|alpha_numeric_space|min_length[5]|max_length[12]'],
+            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername'],
             'address' => ['label' => 'Address', 'rules' => 'required'],
         ]);
 
