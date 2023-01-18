@@ -58,7 +58,7 @@
                                             <h3 class="box-title">Customer Transaction List</h3>
                                         </div>
                                         <div class="box-body">
-                                            <table class="table table-bordered table-striped transaction" id="example1">
+                                            <table class="table table-bordered table-striped transaction" id="customer2">
                                                 <thead>
                                                 <tr>
                                                     <th>No</th>
@@ -98,7 +98,7 @@
                                             <h3 class="box-title">Supplier Transaction</h3>
                                         </div>
                                         <div class="box-body">
-                                            <table class="table table-bordered table-striped supplier" id="example1">
+                                            <table class="table table-bordered table-striped supplier" id="supplier2">
                                                 <thead>
                                                 <tr>
                                                     <th>No</th>
@@ -137,8 +137,7 @@
                                             <h3 class="box-title">Account Head Transaction</h3>
                                         </div>
                                         <div class="box-body">
-                                            <table class="table table-bordered table-striped loanProvider"
-                                                   id="example1">
+                                            <table class="table table-bordered table-striped loanProvider" id="account2">
                                                 <thead>
                                                 <tr>
                                                     <th>No</th>
@@ -177,7 +176,7 @@
                                             <h3 class="box-title">Fund Transfer</h3>
                                         </div>
                                         <div class="box-body">
-                                            <table class="table table-bordered table-striped banktrans" id="example1">
+                                            <table class="table table-bordered table-striped banktrans" id="fund2">
                                                 <thead>
                                                 <tr>
                                                     <th>No</th>
@@ -216,7 +215,7 @@
                                             <h3 class="box-title">Expense Transaction</h3>
                                         </div>
                                         <div class="box-body">
-                                            <table class="table table-bordered table-striped expense" id="example1">
+                                            <table class="table table-bordered table-striped expense" id="expense2">
                                                 <thead>
                                                 <tr>
                                                     <th>No</th>
@@ -254,7 +253,7 @@
                                             <h3 class="box-title">Other Sales Transaction</h3>
                                         </div>
                                         <div class="box-body">
-                                            <table class="table table-bordered table-striped othersales" id="example1">
+                                            <table class="table table-bordered table-striped othersales" id="other2">
                                                 <thead>
                                                 <tr>
                                                     <th>No</th>
@@ -293,8 +292,7 @@
                                             <h3 class="box-title">Employee Salary Transaction</h3>
                                         </div>
                                         <div class="box-body">
-                                            <table class="table table-bordered table-striped employeeSalary"
-                                                   id="example1">
+                                            <table class="table table-bordered table-striped employeeSalary" id="employee2">
                                                 <thead>
                                                 <tr>
                                                     <th>No</th>
@@ -337,7 +335,7 @@
                                             <h3 class="box-title">Vat Pay</h3>
                                         </div>
                                         <div class="box-body">
-                                            <table class="table table-bordered table-striped vatpay" id="example1">
+                                            <table class="table table-bordered table-striped vatpay" id="vat2">
                                                 <thead>
                                                 <tr>
                                                     <th>No</th>

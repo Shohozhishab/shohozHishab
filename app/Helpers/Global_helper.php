@@ -50,7 +50,6 @@ function statusView($selected = '1') {
 
 function globalStatus($selected = 'sel') {
     $status = [
-        'sel' => '--Select--',
         '1' => 'Active',
         '0' => 'Inactive',
     ];

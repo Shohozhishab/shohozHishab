@@ -28,6 +28,16 @@
     })
 
 
+      // $('#customer').DataTable();
+      // $('#supplier').DataTable();
+      // $('#account').DataTable();
+      // $('#fund').DataTable();
+      // $('#expense').DataTable();
+      // $('#other').DataTable();
+      // $('#employee').DataTable();
+      // $('#vat').DataTable();
+
+
   })
 
 // This is for go Back Button at the top -- Start --
@@ -1766,6 +1776,48 @@ function calculateDueAndShowBtn() {
             'ordering'    : true,
         });
         ladgerTable.page('last').draw('page');
+
+          $('#customer2').DataTable({
+              "pageLength": 10,
+              "order": [ 0, 'asc' ],
+              'ordering'    : true,
+          });
+          $('#supplier2').DataTable({
+              "pageLength": 10,
+              "order": [ 0, 'asc' ],
+              'ordering'    : true,
+          });
+          $('#account2').DataTable({
+              "pageLength": 10,
+              "order": [ 0, 'asc' ],
+              'ordering'    : true,
+          });
+          $('#fund2').DataTable({
+              "pageLength": 10,
+              "order": [ 0, 'asc' ],
+              'ordering'    : true,
+          });
+          $('#expense2').DataTable({
+              "pageLength": 10,
+              "order": [ 0, 'asc' ],
+              'ordering'    : true,
+          });
+          $('#other2').DataTable({
+              "pageLength": 10,
+              "order": [ 0, 'asc' ],
+              'ordering'    : true,
+          });
+          $('#employee2').DataTable({
+              "pageLength": 10,
+              "order": [ 0, 'asc' ],
+              'ordering'    : true,
+          });
+          $('#vat2').DataTable({
+              "pageLength": 10,
+              "order": [ 0, 'asc' ],
+              'ordering'    : true,
+          });
+
         yearpicker();
         history.pushState({ foo: 'bar' }, '', '<?php echo base_url() ?>'+getUrl2);
       }
