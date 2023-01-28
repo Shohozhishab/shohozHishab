@@ -93,7 +93,7 @@ class Acquisition_due_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
                 echo view('Admin/Acquisition_due/list', $data);
             } else {
                 echo view('no_permission');

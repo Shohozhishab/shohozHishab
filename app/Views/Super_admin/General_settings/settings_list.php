@@ -22,7 +22,7 @@
                                 <h3 class="box-title">General Settings List</h3>
                             </div>
                             <div class="col-lg-3">
-                                 <a href="<?php echo base_url('Super_admin/General_settings/create')?>" class="btn btn-block btn-primary">Add</a>
+<!--                                 <a href="--><?php //echo base_url('Super_admin/General_settings/create')?><!--" class="btn btn-block btn-primary">Add</a>-->
                             </div>
                             <div class="col-lg-12" style="margin-top: 20px;">
                                 <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>

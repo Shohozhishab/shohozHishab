@@ -1,4 +1,4 @@
-<div class="content-wrapper">
+<div class="content-wrapper" id="viewpage">
     <section class="content-header">
       <h1>No Permission!</h1>
     </section>

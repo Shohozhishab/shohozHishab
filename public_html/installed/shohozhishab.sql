@@ -1,13 +1,14 @@
 -- phpMyAdmin SQL Dump
--- version 5.1.1deb3+bionic1
+-- version 5.0.1
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost:3306
--- Generation Time: Aug 02, 2022 at 05:46 AM
--- Server version: 5.7.39-0ubuntu0.18.04.2
--- PHP Version: 7.4.28
+-- Host: 127.0.0.1
+-- Generation Time: Jan 28, 2023 at 07:58 AM
+-- Server version: 10.4.11-MariaDB
+-- PHP Version: 7.4.1
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET AUTOCOMMIT = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
@@ -18,7 +19,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `shohozhishab`
+-- Database: `shohoz_backup_m_2022`
 --
 
 -- --------------------------------------------------------
@@ -33,16 +34,16 @@ CREATE TABLE `admin` (
   `password` varchar(155) NOT NULL,
   `name` varchar(40) NOT NULL,
   `mobile` int(11) NOT NULL,
-  `address` text,
+  `address` text DEFAULT NULL,
   `pic` varchar(100) DEFAULT NULL,
   `country` varchar(155) DEFAULT NULL,
   `ComName` varchar(155) DEFAULT NULL,
   `role_id` int(11) NOT NULL,
   `status` enum('1','0') NOT NULL,
   `createdBy` int(11) NOT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -66,10 +67,11 @@ CREATE TABLE `bank` (
   `name` varchar(155) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `account_no` bigint(100) NOT NULL,
   `balance` double UNSIGNED NOT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `status` enum('0','1') NOT NULL DEFAULT '1',
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -85,11 +87,11 @@ CREATE TABLE `bank_deposit` (
   `sch_id` int(11) NOT NULL,
   `bank_id` int(11) NOT NULL,
   `amount` double UNSIGNED NOT NULL,
-  `commont` text,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `commont` text DEFAULT NULL,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -105,11 +107,11 @@ CREATE TABLE `bank_withdraw` (
   `bank_id` int(11) NOT NULL,
   `sch_id` int(11) NOT NULL,
   `amount` double UNSIGNED NOT NULL,
-  `commont` text,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `commont` text DEFAULT NULL,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -125,10 +127,10 @@ CREATE TABLE `brand` (
   `sch_id` int(11) NOT NULL,
   `name` varchar(155) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `image` varchar(155) DEFAULT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -152,10 +154,10 @@ CREATE TABLE `chaque` (
   `issue_date` date NOT NULL,
   `account_number` int(30) DEFAULT NULL,
   `status` enum('Pending','Bounce','Approved') NOT NULL DEFAULT 'Pending',
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) NOT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -172,17 +174,18 @@ CREATE TABLE `customers` (
   `customer_name` varchar(55) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `father_name` varchar(55) DEFAULT NULL,
   `mother_name` varchar(55) DEFAULT NULL,
-  `address` text,
-  `present_address` text,
+  `address` text DEFAULT NULL,
+  `present_address` text DEFAULT NULL,
   `age` int(11) UNSIGNED DEFAULT NULL,
   `mobile` int(11) DEFAULT NULL,
   `pic` varchar(55) DEFAULT NULL,
   `nid` varchar(155) DEFAULT NULL,
   `cus_type_id` int(11) NOT NULL,
   `balance` double NOT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `status` enum('0','1') NOT NULL DEFAULT '1',
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -198,9 +201,9 @@ CREATE TABLE `customer_type` (
   `cus_type_id` int(11) NOT NULL,
   `sch_id` int(11) NOT NULL,
   `type_name` varchar(155) NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -219,9 +222,10 @@ CREATE TABLE `employee` (
   `salary` int(11) NOT NULL,
   `age` int(11) DEFAULT NULL,
   `balance` double UNSIGNED DEFAULT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `status` enum('0','1') NOT NULL DEFAULT '1',
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -238,10 +242,10 @@ CREATE TABLE `gen_settings` (
   `sch_id` int(11) NOT NULL,
   `label` varchar(155) NOT NULL,
   `value` varchar(155) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -256,10 +260,10 @@ CREATE TABLE `gen_settings_super` (
   `settings_id_sup` int(11) NOT NULL,
   `label` varchar(155) NOT NULL,
   `value` varchar(155) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -288,16 +292,16 @@ CREATE TABLE `invoice` (
   `chaque_id` int(11) DEFAULT NULL,
   `due` double UNSIGNED DEFAULT NULL,
   `creation_timestamp` int(11) DEFAULT NULL,
-  `payment_timestamp` longtext COLLATE utf8_unicode_ci,
-  `payment_method` longtext COLLATE utf8_unicode_ci,
-  `payment_details` longtext COLLATE utf8_unicode_ci,
+  `payment_timestamp` longtext COLLATE utf8_unicode_ci DEFAULT NULL,
+  `payment_method` longtext COLLATE utf8_unicode_ci DEFAULT NULL,
+  `payment_details` longtext COLLATE utf8_unicode_ci DEFAULT NULL,
   `status` enum('1','0') COLLATE utf8_unicode_ci NOT NULL DEFAULT '1',
-  `timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `year` longtext COLLATE utf8_unicode_ci,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `timestamp` timestamp NOT NULL DEFAULT current_timestamp(),
+  `year` longtext COLLATE utf8_unicode_ci DEFAULT NULL,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -320,11 +324,11 @@ CREATE TABLE `invoice_item` (
   `discount` int(11) DEFAULT NULL,
   `final_price` double UNSIGNED NOT NULL,
   `profit` double NOT NULL COMMENT 'profit on individual product',
-  `date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `date` datetime NOT NULL DEFAULT current_timestamp(),
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) UNSIGNED DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -342,10 +346,10 @@ CREATE TABLE `lc` (
   `bank_id` int(11) NOT NULL,
   `amount` float UNSIGNED NOT NULL,
   `rest_balance` float NOT NULL COMMENT 'Rest of the balance of the LC',
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) NOT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) NOT NULL,
   `deletedRole` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -368,9 +372,9 @@ CREATE TABLE `ledger` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double UNSIGNED NOT NULL,
   `rest_balance` double NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -397,9 +401,9 @@ CREATE TABLE `ledger_bank` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double UNSIGNED NOT NULL,
   `rest_balance` double UNSIGNED NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -419,9 +423,9 @@ CREATE TABLE `ledger_capital` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double NOT NULL,
   `rest_balance` double NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -441,9 +445,9 @@ CREATE TABLE `ledger_discount` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double UNSIGNED DEFAULT NULL,
   `rest_balance` double DEFAULT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -465,9 +469,9 @@ CREATE TABLE `ledger_employee` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double UNSIGNED NOT NULL,
   `rest_balance` double UNSIGNED NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -489,9 +493,9 @@ CREATE TABLE `ledger_expense` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double UNSIGNED NOT NULL,
   `rest_balance` double NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -514,9 +518,9 @@ CREATE TABLE `ledger_loan` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double UNSIGNED NOT NULL,
   `rest_balance` double NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -545,9 +549,9 @@ CREATE TABLE `ledger_nagodan` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double UNSIGNED NOT NULL,
   `rest_balance` double UNSIGNED NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -567,9 +571,9 @@ CREATE TABLE `ledger_other_sales` (
   `particulars` text CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double UNSIGNED NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -590,9 +594,9 @@ CREATE TABLE `ledger_profit` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double NOT NULL,
   `rest_balance` double NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -613,9 +617,9 @@ CREATE TABLE `ledger_purchase` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double NOT NULL,
   `rest_balance` double NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -636,9 +640,9 @@ CREATE TABLE `ledger_sales` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double NOT NULL,
   `rest_balance` double NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -660,9 +664,9 @@ CREATE TABLE `ledger_stock` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double NOT NULL,
   `rest_balance` double NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -687,9 +691,9 @@ CREATE TABLE `ledger_suppliers` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double UNSIGNED NOT NULL,
   `rest_balance` double NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -711,9 +715,9 @@ CREATE TABLE `ledger_vat` (
   `trangaction_type` enum('Dr.','Cr.') NOT NULL DEFAULT 'Cr.',
   `amount` double NOT NULL,
   `rest_balance` double NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -732,9 +736,9 @@ CREATE TABLE `license` (
   `start_date` date NOT NULL,
   `end_date` date NOT NULL,
   `status` enum('1','0') NOT NULL DEFAULT '1',
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -751,11 +755,12 @@ CREATE TABLE `loan_provider` (
   `sch_id` int(11) NOT NULL,
   `name` varchar(155) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `phone` int(11) DEFAULT NULL,
-  `address` text,
+  `address` text DEFAULT NULL,
   `balance` double NOT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `status` enum('0','1') NOT NULL DEFAULT '1',
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -774,9 +779,29 @@ CREATE TABLE `money_receipt` (
   `name` varchar(155) DEFAULT NULL,
   `amount` double UNSIGNED NOT NULL,
   `date` datetime NOT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `updatedBy` int(11) DEFAULT NULL,
+  `deleted` int(11) DEFAULT NULL,
+  `deletedRole` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `package`
+--
+
+CREATE TABLE `package` (
+  `package_id` int(11) NOT NULL,
+  `package_name` varchar(55) NOT NULL,
+  `package_all_permission` text DEFAULT NULL,
+  `package_admin_permission` text NOT NULL,
+  `status` enum('Active','Inactive') NOT NULL DEFAULT 'Active',
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
+  `createdBy` int(11) DEFAULT NULL,
+  `updatedDtm` datetime DEFAULT NULL,
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -793,9 +818,9 @@ CREATE TABLE `payment_type` (
   `sch_id` int(11) NOT NULL,
   `type_name` varchar(155) NOT NULL,
   `createdBy` int(11) NOT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -815,7 +840,7 @@ CREATE TABLE `products` (
   `unit` int(11) NOT NULL,
   `purchase_price` double NOT NULL,
   `selling_price` double NOT NULL,
-  `purchase_date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Last purchase price will be added here.',
+  `purchase_date` datetime NOT NULL DEFAULT current_timestamp() COMMENT 'Last purchase price will be added here.',
   `supplier_id` int(11) NOT NULL,
   `size` int(11) DEFAULT NULL,
   `serial_number` int(11) DEFAULT NULL,
@@ -824,9 +849,9 @@ CREATE TABLE `products` (
   `warranty` varchar(55) DEFAULT NULL,
   `barcode` varchar(55) DEFAULT NULL,
   `prod_cat_id` int(11) DEFAULT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -844,9 +869,9 @@ CREATE TABLE `product_category` (
   `parent_pro_cat` int(11) NOT NULL,
   `product_category` varchar(155) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `status` enum('0','1') NOT NULL DEFAULT '1',
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -867,9 +892,9 @@ CREATE TABLE `purchase` (
   `bank_paid` double DEFAULT NULL,
   `bank_id` int(11) DEFAULT NULL,
   `due` double DEFAULT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -888,9 +913,9 @@ CREATE TABLE `purchase_item` (
   `purchase_price` double NOT NULL,
   `quantity` int(11) NOT NULL,
   `total_price` double NOT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -914,16 +939,16 @@ CREATE TABLE `return_purchase` (
   `bank_paid` double UNSIGNED DEFAULT NULL,
   `bank_id` int(11) DEFAULT NULL,
   `creation_timestamp` int(11) DEFAULT NULL,
-  `payment_timestamp` longtext COLLATE utf8_unicode_ci,
-  `payment_method` longtext COLLATE utf8_unicode_ci,
-  `payment_details` longtext COLLATE utf8_unicode_ci,
+  `payment_timestamp` longtext COLLATE utf8_unicode_ci DEFAULT NULL,
+  `payment_method` longtext COLLATE utf8_unicode_ci DEFAULT NULL,
+  `payment_details` longtext COLLATE utf8_unicode_ci DEFAULT NULL,
   `status` enum('1','0') COLLATE utf8_unicode_ci NOT NULL DEFAULT '1',
-  `timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `year` longtext COLLATE utf8_unicode_ci,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `timestamp` timestamp NOT NULL DEFAULT current_timestamp(),
+  `year` longtext COLLATE utf8_unicode_ci DEFAULT NULL,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -943,11 +968,11 @@ CREATE TABLE `return_purchase_item` (
   `price` double UNSIGNED NOT NULL,
   `quantity` int(11) UNSIGNED NOT NULL,
   `total_price` double UNSIGNED NOT NULL,
-  `date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `date` datetime NOT NULL DEFAULT current_timestamp(),
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) UNSIGNED DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -970,16 +995,16 @@ CREATE TABLE `return_sale` (
   `bank_paid` double UNSIGNED DEFAULT NULL,
   `bank_id` int(11) DEFAULT NULL,
   `creation_timestamp` int(11) DEFAULT NULL,
-  `payment_timestamp` longtext COLLATE utf8_unicode_ci,
-  `payment_method` longtext COLLATE utf8_unicode_ci,
-  `payment_details` longtext COLLATE utf8_unicode_ci,
+  `payment_timestamp` longtext COLLATE utf8_unicode_ci DEFAULT NULL,
+  `payment_method` longtext COLLATE utf8_unicode_ci DEFAULT NULL,
+  `payment_details` longtext COLLATE utf8_unicode_ci DEFAULT NULL,
   `status` enum('1','0') COLLATE utf8_unicode_ci NOT NULL DEFAULT '1',
-  `timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `year` longtext COLLATE utf8_unicode_ci,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `timestamp` timestamp NOT NULL DEFAULT current_timestamp(),
+  `year` longtext COLLATE utf8_unicode_ci DEFAULT NULL,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -999,11 +1024,11 @@ CREATE TABLE `return_sale_item` (
   `price` double UNSIGNED NOT NULL,
   `quantity` int(11) UNSIGNED NOT NULL,
   `total_price` double UNSIGNED NOT NULL,
-  `date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `date` datetime NOT NULL DEFAULT current_timestamp(),
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) UNSIGNED DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -1021,9 +1046,9 @@ CREATE TABLE `roles` (
   `permission` text NOT NULL,
   `is_default` enum('1','0') NOT NULL DEFAULT '0',
   `createdBy` int(11) NOT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `updatedby` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -1038,9 +1063,9 @@ CREATE TABLE `sales` (
   `sales_id` int(11) NOT NULL,
   `sch_id` int(11) NOT NULL,
   `invoice_id` int(11) NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -1064,14 +1089,15 @@ CREATE TABLE `shops` (
   `discount` double DEFAULT NULL,
   `purchase_balance` double NOT NULL,
   `sale_balance` double NOT NULL,
-  `address` text,
+  `address` text DEFAULT NULL,
   `mobile` int(11) DEFAULT NULL,
-  `comment` text,
+  `comment` text DEFAULT NULL,
   `logo` varchar(155) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,
   `image` varchar(155) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `package_id` int(11) DEFAULT NULL,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `status` enum('1','0') NOT NULL DEFAULT '1',
   `opening_status` enum('0','1') NOT NULL DEFAULT '0',
   `deleted` int(11) DEFAULT NULL,
@@ -1090,9 +1116,9 @@ CREATE TABLE `stores` (
   `name` varchar(155) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `description` text NOT NULL,
   `is_default` enum('1','0') NOT NULL DEFAULT '0',
-  `createdDtm` datetime DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime DEFAULT current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -1108,11 +1134,12 @@ CREATE TABLE `suppliers` (
   `sch_id` int(11) NOT NULL,
   `name` varchar(155) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `balance` double NOT NULL,
-  `address` text,
+  `address` text DEFAULT NULL,
   `phone` int(11) DEFAULT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `status` enum('0','1') NOT NULL DEFAULT '1',
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -1128,7 +1155,7 @@ CREATE TABLE `transaction` (
   `trans_id` int(11) NOT NULL,
   `sch_id` int(11) NOT NULL,
   `title` varchar(155) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
-  `description` text,
+  `description` text DEFAULT NULL,
   `trangaction_type` enum('Dr.','Cr.') NOT NULL,
   `amount` double UNSIGNED NOT NULL,
   `customer_id` int(11) DEFAULT NULL,
@@ -1138,9 +1165,9 @@ CREATE TABLE `transaction` (
   `supplier_id` int(11) DEFAULT NULL,
   `employee_id` int(11) DEFAULT NULL,
   `vat_id` int(11) DEFAULT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updateDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -1159,16 +1186,16 @@ CREATE TABLE `users` (
   `password` varchar(155) NOT NULL,
   `name` varchar(40) NOT NULL,
   `mobile` int(11) DEFAULT NULL,
-  `address` text,
+  `address` text DEFAULT NULL,
   `pic` varchar(100) NOT NULL,
   `role_id` int(11) NOT NULL,
   `status` enum('1','0') NOT NULL,
   `is_default` enum('1','0') NOT NULL DEFAULT '0',
   `permission` text NOT NULL,
   `createdBy` int(11) DEFAULT NULL,
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -1186,10 +1213,10 @@ CREATE TABLE `vat_register` (
   `vat_register_no` varchar(155) DEFAULT NULL,
   `balance` double NOT NULL,
   `is_default` enum('1','0') NOT NULL DEFAULT '1',
-  `createdDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` datetime NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
   `updatedBy` int(11) DEFAULT NULL,
-  `updatedDtm` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedDtm` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -1209,9 +1236,9 @@ CREATE TABLE `warranty_manage` (
   `customer_address` varchar(55) NOT NULL,
   `customer_name` varchar(55) NOT NULL,
   `mobile` int(11) NOT NULL,
-  `createdDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `createdDtm` timestamp NOT NULL DEFAULT current_timestamp(),
   `createdBy` int(11) NOT NULL,
-  `updateDtm` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updateDtm` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `updatedBy` int(11) DEFAULT NULL,
   `deleted` int(11) DEFAULT NULL,
   `deletedRole` int(11) DEFAULT NULL
@@ -1497,6 +1524,12 @@ ALTER TABLE `money_receipt`
   ADD PRIMARY KEY (`money_receipt_id`),
   ADD KEY `sch_id` (`sch_id`),
   ADD KEY `customer_id` (`customer_id`);
+
+--
+-- Indexes for table `package`
+--
+ALTER TABLE `package`
+  ADD PRIMARY KEY (`package_id`);
 
 --
 -- Indexes for table `payment_type`
@@ -1841,6 +1874,12 @@ ALTER TABLE `loan_provider`
 --
 ALTER TABLE `money_receipt`
   MODIFY `money_receipt_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `package`
+--
+ALTER TABLE `package`
+  MODIFY `package_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `payment_type`

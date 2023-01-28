@@ -43,7 +43,7 @@ class Brand extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
             echo view('Admin/Brand/list',$data);
             }else {
                 echo view('no_permission');
@@ -70,7 +70,7 @@ class Brand extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['create'] == 1) {
+            if (isset($data['mod_access']) AND $data['create'] == 1) {
                 echo view('Admin/Brand/create',$data);
             }else {
                 echo view('no_permission');
@@ -141,7 +141,7 @@ class Brand extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['update'] == 1) {
+            if (isset($data['mod_access']) AND $data['update'] == 1) {
                 echo view('Admin/Brand/update',$data);
             }else {
                 echo view('no_permission');

@@ -52,7 +52,9 @@
                                     <td><?php echo $i++ ?></td>
                                     <td><?php echo $val->role ?></td>
                                     <td>
+                                        <?php if ($val->is_default == 0){ ?>
                                         <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Role_ajax/update/'.$val->role_id); ?>','<?php echo '/Admin/Role/update/'.$val->role_id; ?>')" class="btn btn-warning btn-xs">Update</a>
+                                        <?php } ?>
                                     </td>
                                 </tr>
                             <?php } ?>

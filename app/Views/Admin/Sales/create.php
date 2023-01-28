@@ -74,7 +74,7 @@
                                         <th>Name</th>
                                         <th>Quantity</th>
                                         <th>Price</th>
-                                        <?php if ($discount == 1) { ?>
+                                        <?php if (isset($discount) AND ($discount == 1)) { ?>
                                             <th>Disc %</th>
                                         <?php } ?>
                                         <th>Subtotal</th>
@@ -105,7 +105,7 @@
                                                 <input type="text" class="form-control upprice" name="price[]"
                                                        value="<?php echo $row['price']; ?>">
                                             </td>
-                                            <?php if ($discount == 1) { ?>
+                                            <?php if (isset($discount) AND ($discount == 1)) { ?>
                                                 <td><input type="number" step=any class="form-control disc"
                                                            oninput="minusValueCheck(this.value,this)" name="disc[]"
                                                            id="disc"></td>
@@ -195,7 +195,7 @@
                     </div>
                 </div>
 
-                <?php if ($discount == 1) { ?>
+                <?php if (isset($discount) AND ($discount == 1)) { ?>
                     <div class="col-xs-6"
                          style="border:1px dashed #D0D3D8 ;padding:5px;">
 
@@ -215,7 +215,7 @@
                         <input type="hidden" name="granddiscountlast" id="granddiscountlast">
                     </div>
                 <?php } ?>
-
+                <?php if (isset($vat_option) AND ($vat_option == 1)) { ?>
                 <div class="col-xs-12"
                      style="border:1px dashed #D0D3D8 ; padding:5px; ">
                     <div class="col-xs-6" style="border:1px dashed #D0D3D8 ; padding:5px;">
@@ -232,7 +232,7 @@
 
                     </div>
                 </div>
-
+                <?php } ?>
 
                 <div class="col-xs-12"
                      style="border:1px dashed #D0D3D8 ; padding:5px; ">

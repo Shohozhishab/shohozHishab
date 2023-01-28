@@ -47,7 +47,7 @@
                                                 <input type="text" class="form-control" name="name" id="name" placeholder="Name" value="<?php echo $shops->name; ?>" />
                                             </div>
                                             <div class="form-group">
-                                                <label for="int">Email </label>
+                                                <label for="int">Shop Email </label>
                                                 <input type="text" class="form-control" name="email" id="email" placeholder="Email" value="<?php echo $shops->email; ?>" />
                                             </div>
 
@@ -73,6 +73,13 @@
                                             <div class="form-group">
                                                 <label for="varchar">Mobile</label>
                                                 <input type="number" class="form-control" name="mobile" id="mobile" placeholder="Mobile" value="<?php echo $shops->mobile; ?>" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="enum">Package </label>
+                                                <select class="form-control" name="package_id" id="package_id">
+                                                    <option value="">Please select</option>
+                                                    <?php print getListInOptionCheckLicens($shops->package_id,'package_id','package_name','package'); ?>
+                                                </select>
                                             </div>
 
                                             <div class="form-group">

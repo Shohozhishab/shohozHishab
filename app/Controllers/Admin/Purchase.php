@@ -64,7 +64,7 @@ class Purchase extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
             echo view('Admin/Purchase/list',$data);
             }else {
                 echo view('no_permission');
@@ -91,7 +91,7 @@ class Purchase extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['create'] == 1) {
+            if (isset($data['mod_access']) AND $data['create'] == 1) {
                 echo view('Admin/Purchase/create',$data);
             }else {
                 echo view('no_permission');
@@ -966,7 +966,7 @@ class Purchase extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['read'] == 1) {
+            if (isset($data['mod_access']) AND $data['read'] == 1) {
                 echo view('Admin/Purchase/view',$data);
             }else {
                 echo view('no_permission');

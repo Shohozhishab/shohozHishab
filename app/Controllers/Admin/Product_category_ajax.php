@@ -41,7 +41,7 @@ class Product_category_ajax extends BaseController
             foreach($perm as $key=>$val){
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
             echo view('Admin/Product_category/list',$data);
             }else {
                 echo view('no_permission');
@@ -65,7 +65,7 @@ class Product_category_ajax extends BaseController
             foreach($perm as $key=>$val){
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if ($data['create'] == 1) {
+            if (isset($data['mod_access']) AND $data['create'] == 1) {
                 echo view('Admin/Product_category/create',$data);
             }else {
                 echo view('no_permission');
@@ -92,7 +92,7 @@ class Product_category_ajax extends BaseController
             foreach($perm as $key=>$val){
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if ($data['update'] == 1) {
+            if (isset($data['mod_access']) AND $data['update'] == 1) {
                 echo view('Admin/Product_category/update',$data);
             }else {
                 echo view('no_permission');

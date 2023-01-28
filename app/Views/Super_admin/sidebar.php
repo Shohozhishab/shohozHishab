@@ -27,6 +27,7 @@
                 echo add_main_menu('Shops', '/Super_admin/Shops', 'shops', 'fa fa-list-alt');
                 echo add_main_menu('License', '/Super_admin/License', 'shops', 'fa fa-list-alt');
                 echo add_main_menu('Profile', '/Super_admin/Settings', 'shops', 'fa fa-gears');
+             echo add_main_menu('Package', '/Super_admin/Package', 'package', 'fa fa-list-alt');
                 echo add_main_menu('General Settings', '/Super_admin/General_settings', 'shops', 'fa fa-gears');
 
             ?>

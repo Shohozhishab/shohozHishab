@@ -43,7 +43,7 @@ class Product_category extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
             echo view('Admin/Product_category/list',$data);
             }else {
                 echo view('no_permission');
@@ -70,7 +70,7 @@ class Product_category extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['create'] == 1) {
+            if (isset($data['mod_access']) AND $data['create'] == 1) {
                 echo view('Admin/Product_category/create',$data);
             }else {
                 echo view('no_permission');
@@ -128,7 +128,7 @@ class Product_category extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['update'] == 1) {
+            if (isset($data['mod_access']) AND $data['update'] == 1) {
                 echo view('Admin/Product_category/update',$data);
             }else {
                 echo view('no_permission');

@@ -58,7 +58,11 @@ class Role_ajax extends BaseController
         }else {
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Role/create_action');
-            $data['permission'] = json_decode($this->permission->all_permissions);
+
+            $table = DB()->table('roles');
+            $adminRole = $table->where('sch_id',$shopId)->where('is_default','1')->get()->getRow();
+
+            $data['permission'] = json_decode($adminRole->permission);
 
 
             // All Permissions
@@ -83,8 +87,11 @@ class Role_ajax extends BaseController
         }else {
             $shopId = $this->session->shopId;
             $rolesTable = DB()->table('roles');
+            $table = DB()->table('roles');
+            $adminRole = $table->where('sch_id',$shopId)->where('is_default','1')->get()->getRow();
+
             $data['roles'] = $rolesTable->where('role_id',$id)->get()->getRow();
-            $data['permission'] = json_decode($data['roles']->permission);
+            $data['permission'] = json_decode($adminRole->permission);
             $data['action'] = base_url('Admin/Role/update_action');
 
 

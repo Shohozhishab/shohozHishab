@@ -45,7 +45,7 @@ class Sales extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['mod_access'] == 1){
             echo view('Admin/Sales/list',$data);
             }else {
                 echo view('no_permission');
@@ -75,7 +75,7 @@ class Sales extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['create'] == 1) {
+            if (isset($data['mod_access']) AND $data['create'] == 1) {
             echo view('Admin/Sales/create',$data);
             }else {
                 echo view('no_permission');
@@ -183,12 +183,13 @@ class Sales extends BaseController
         $proId = $this->request->getPost('productId[]');
         $quantity = $this->request->getPost('qty[]');
         $proPrice = $this->request->getPost('price[]');
-        $prodsaleDisc = $this->request->getPost('disc[]');
+
+        $prodsaleDisc = !empty($this->request->getPost('disc[]'))?$this->request->getPost('disc[]'):[];
         $prodsubtotal = $this->request->getPost('subtotal[]');
         $prosubTo = $this->request->getPost('suballtotal[]');
 
         $entiresaleDisc = $this->request->getPost('saleDisc');
-        $vat = $this->request->getPost('vat');
+        $vat = !empty($this->request->getPost('vat'))?$this->request->getPost('vat'):'';
         $vatAmount = $this->request->getPost('vatAmount');
 
 

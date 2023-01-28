@@ -45,7 +45,7 @@ class Bank_withdraw extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
                 echo view('Admin/Bank_withdraw/list', $data);
             } else {
                 echo view('no_permission');
@@ -73,7 +73,7 @@ class Bank_withdraw extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['create'] == 1) {
                 echo view('Admin/Bank_withdraw/create', $data);
             } else {
                 echo view('no_permission');

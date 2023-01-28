@@ -56,7 +56,7 @@
                                 <td><img src="<?php echo $logoimg;?>" width="100"></td>
                                 <td><img src="<?php echo $profiimg; ?>" width="100"></td>
                                 <td>
-                                    <a href="<?php echo base_url('Super_admin/Shops/resetdb/'.$val->sch_id)?>" class="btn btn-primary btn-xs">Reset DB</a>
+                                    <a href="<?php echo base_url('Super_admin/Shops/resetdb/'.$val->sch_id)?>" class="btn btn-primary btn-xs">Reset Shop</a>
                                     <a href="<?php echo base_url('Super_admin/Shops/update/'.$val->sch_id)?>" class="btn btn-warning btn-xs">Update</a>
                                 </td>
                             </tr>

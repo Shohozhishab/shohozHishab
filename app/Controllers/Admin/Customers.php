@@ -48,7 +48,7 @@ class Customers extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['create'] == 1) {
                 echo view('Admin/Customers/list', $data);
             } else {
                 echo view('no_permission');
@@ -77,7 +77,7 @@ class Customers extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['create'] == 1) {
+            if (isset($data['mod_access']) AND $data['create'] == 1) {
                 echo view('Admin/Customers/create', $data);
             } else {
                 echo view('no_permission');
@@ -303,7 +303,7 @@ class Customers extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['update'] == 1) {
+            if (isset($data['mod_access']) AND $data['update'] == 1) {
                 echo view('Admin/Customers/update', $data);
             } else {
                 echo view('no_permission');
