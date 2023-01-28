@@ -46,7 +46,7 @@ class User extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
             echo view('Admin/User/list',$data);
             }else {
                 echo view('no_permission');
@@ -74,7 +74,7 @@ class User extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['create'] == 1) {
+            if (isset($data['mod_access']) AND $data['create'] == 1) {
                 echo view('Admin/User/create',$data);
             }else {
                 echo view('no_permission');
@@ -135,7 +135,7 @@ class User extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['update'] == 1) {
+            if (isset($data['mod_access']) AND $data['update'] == 1) {
                 echo view('Admin/User/update',$data);
             }else {
                 echo view('no_permission');
@@ -270,7 +270,7 @@ class User extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['read'] == 1) {
+            if (isset($data['mod_access']) AND $data['read'] == 1){
                 echo view('Admin/User/view',$data);
             }else {
                 echo view('no_permission');

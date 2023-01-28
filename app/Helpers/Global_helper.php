@@ -1114,17 +1114,17 @@ function bank_ledger_restBalance($bankId,$date){
 }
 
 
-function add_main_ajax_based_menu_with_permission($title, $url, $roleId, $icon, $ajaxUrl){
+function add_main_ajax_based_menu_with_permission($title, $url, $roleId, $icon, $ajaxUrl, $module_name){
 
     $active_url  = current_url(true);
 
     $permission = new Permission();
 
-    $module_name = ucfirst($url);
+    // $module_name = ucfirst($url);
     $menu       = '';
 
-//    $access = $permission->have_access($roleId, $module_name, 'mod_access');
-//    if ($access == 1) {
+    $access = $permission->have_access($roleId, $module_name, 'mod_access');
+    if ($access == 1) {
 
         $class_active   = ($active_url === $url ) ? ' class="active"' : '';
 
@@ -1135,13 +1135,28 @@ function add_main_ajax_based_menu_with_permission($title, $url, $roleId, $icon, 
 
         return $menu;
 
-//    }
+    }
 
 
 
 
 }
 
+function all_menu_permission_check($module_name_array,$role_id){
+    $permission = new Permission();
+
+    foreach ($module_name_array as $module_name){
+        $access[] = $permission->have_access($role_id, $module_name, 'mod_access');
+    }
+
+    if (empty(array_filter($access))){
+        $result = false;
+    }else{
+        $result = true;
+    }
+
+    return $result;
+}
 
 function add_main_menu($title, $url, $access, $icon){
     // $title, $url, $icon, $access.

@@ -185,6 +185,7 @@ class Yearly_closing extends BaseController
             $this->create_users_table_backup($newDb);
             $this->create_vat_register_table_backup($newDb);
             $this->create_warranty_manage_table_backup($newDb);
+            $this->create_package_table_backup($newDb);
 
 
             // delete data all
@@ -1476,7 +1477,31 @@ class Yearly_closing extends BaseController
         }
     }
 
+    private function create_package_table_backup($newDb){
+        $shopId = $this->session->shopId;
+        $database = DB()->database;
+        $tableMain = DB()->table($database.'.package');
+        $data = $tableMain->get()->getResult();
 
+
+        $mastertable = $database.'.package';
+        $tablename = $newDb.'.package';
+
+        DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
+
+        DB()->query('use '.$newDb);
+        $table = 'package';
+        foreach ($data as $row){
+            $tableIn = DB()->table('package');
+            $check = $this->check_data_exists_in_table($table,'package_id',$row->package_id);
+            if ($check == true) {
+                foreach($row as $key => $val){
+                    $tableIn->set($key, $val);
+                }
+                $tableIn->insert();
+            }
+        }
+    }
 
 
     private function check_data_exists_in_table($table,$key,$value){
@@ -1492,8 +1517,10 @@ class Yearly_closing extends BaseController
     }
 
     private function delete_table_data(){
-        $shopId = $this->session->shopId;
         $database = DB()->database;
+        DB()->query('use '.$database);
+
+        $shopId = $this->session->shopId;
 
         $ledgerMain = DB()->table('ledger');
         $ledgerMain->where('sch_id',$shopId)->delete();
@@ -1603,9 +1630,11 @@ class Yearly_closing extends BaseController
     }
 
     private function make_new_ledger(){
+        $database = DB()->database;
+        DB()->query('use '.$database);
+
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
-        $database = DB()->database;
 
         // Bank Balance Ledger create (start)
         $bankTab = DB()->table('bank');

@@ -44,7 +44,7 @@ class Ledger_capital extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
                 echo view('Admin/Ledger_capital/list', $data);
             } else {
                 echo view('no_permission');

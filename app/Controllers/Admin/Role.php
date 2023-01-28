@@ -59,7 +59,10 @@ class Role extends BaseController
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Role/create_action');
 
-            $data['permission'] = json_decode($this->permission->all_permissions);
+            $table = DB()->table('roles');
+            $adminRole = $table->where('sch_id',$shopId)->where('is_default','1')->get()->getRow();
+
+            $data['permission'] = json_decode($adminRole->permission);
 
 
 
@@ -98,13 +101,8 @@ class Role extends BaseController
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         }else{
 
-            $all_permissions = json_decode($this->permission->all_permissions, true);
-            foreach($data['permission'] as $k=>$v){
-                foreach ($v as $key => $value) {
-                    $all_permissions[$k][$key] = $value;
-                }
-            }
-            $perm = json_encode($all_permissions);
+
+            $perm = json_encode($data['permission']);
 
             $dataRole = array(
                 'sch_id' => $shopId,
@@ -131,9 +129,16 @@ class Role extends BaseController
         }else {
             $shopId = $this->session->shopId;
             $rolesTable = DB()->table('roles');
+            $table = DB()->table('roles');
+            $adminRole = $table->where('sch_id',$shopId)->where('is_default','1')->get()->getRow();
+
             $data['roles'] = $rolesTable->where('role_id',$id)->get()->getRow();
-            $data['permission'] = json_decode($data['roles']->permission);
+            $data['permission'] = json_decode($adminRole->permission);
             $data['action'] = base_url('Admin/Role/update_action');
+
+            if ($data['roles']->is_default == 1 ){
+                return redirect()->to(site_url('Admin/Role'));
+            }
 
 
             // All Permissions
@@ -169,13 +174,7 @@ class Role extends BaseController
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         }else{
 
-            $all_permissions = json_decode($this->permission->all_permissions, true);
-            foreach($data['permission'] as $k=>$v){
-                foreach ($v as $key => $value) {
-                    $all_permissions[$k][$key] = $value;
-                }
-            }
-            $perm = json_encode($all_permissions);
+            $perm = json_encode($data['permission']);
 
             $dataRloe = array(
                 'role' => $data['role'],

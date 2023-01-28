@@ -151,8 +151,7 @@ class DashboardAjax extends BaseController
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
 
-//            echo view('Admin/sidebar');
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
             echo view('Admin/Dashboard/dashboard',$data);
             }else {
                 echo view('no_permission');

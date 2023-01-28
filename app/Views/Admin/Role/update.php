@@ -38,10 +38,17 @@
                                     <div class="form-group" >
                                         <label for="varchar">Permission</label>
                                         <ol>
-                                            <?php foreach ($permission as $key => $value) { ?>
+                                            <?php
+                                            $myRole = json_decode($roles->permission);
+                                            foreach ($permission as $key => $value) { ?>
                                                 <li><?php echo $key; ?>
                                                     <?php foreach ($value as $k=>$v) {
-                                                        $isChecked = ($v == 1) ? 'checked="checked"' : ''; ?>
+                                                        if(isset($myRole->$key->$k)) {
+                                                            $isChecked = ($myRole->$key->$k == 1) ? 'checked="checked"' : '';
+                                                        }else{
+                                                            $isChecked = '';
+                                                        }
+                                                    ?>
                                                         <div class="checkbox">
                                                             <label>
                                                                 <input type="checkbox" <?php echo $isChecked; ?> name="permission[<?php print $key; ?>][<?php print $k; ?>]" value="1" ><?php echo $k ?></label>

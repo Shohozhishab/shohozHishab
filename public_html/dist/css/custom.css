@@ -25,3 +25,6 @@
 .content-wrapper{
     margin-top: 50px ;
 }
+#super_ad .content-wrapper{
+    margin-top: 0px ;
+}

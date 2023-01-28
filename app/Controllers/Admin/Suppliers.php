@@ -46,7 +46,7 @@ class Suppliers extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['mod_access'] == 1) {
+            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
                 echo view('Admin/Suppliers/list', $data);
             } else {
                 echo view('no_permission');
@@ -75,7 +75,7 @@ class Suppliers extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['create'] == 1) {
+            if (isset($data['mod_access']) AND $data['create'] == 1) {
                 echo view('Admin/Suppliers/create', $data);
             } else {
                 echo view('no_permission');
@@ -303,7 +303,7 @@ class Suppliers extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if ($data['update'] == 1) {
+            if (isset($data['mod_access']) AND $data['update'] == 1) {
                 echo view('Admin/Suppliers/update', $data);
             } else {
                 echo view('no_permission');

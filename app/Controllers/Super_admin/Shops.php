@@ -245,6 +245,7 @@ class Shops extends BaseController
         $data['mobile'] = $this->request->getPost('mobile');
         $data['address'] = $this->request->getPost('address');
         $data['comment'] = $this->request->getPost('comment');
+        $data['package_id'] = $this->request->getPost('package_id');
 
         $this->validation->setRules([
             'mobile' => ['label' => 'mobile', 'rules' => 'required'],
@@ -257,6 +258,19 @@ class Shops extends BaseController
             return redirect()->to('/Super_admin/Shops/update/'.$data['sch_id'].'?active=personal');
         }else{
             $this->shopsModel->update($data['sch_id'],$data);
+
+            if (!empty($data['package_id'])){
+                $packtable = DB()->table('package');
+                $packPermission = $packtable->where('package_id',$data['package_id'])->get()->getRow();
+                $per = $packPermission->package_admin_permission;
+                $roleUpdate = [ 'permission' => $per ];
+            }else{
+                $per = $this->permission->admin_permissions;
+                $roleUpdate = [ 'permission' => $per ];
+            }
+
+            $table = DB()->table('roles');
+            $table->where('sch_id',$data['sch_id'])->where('is_default','1')->update($roleUpdate);
 
             $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Data update successfully <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
             return redirect()->to('/Super_admin/Shops/update/'.$data['sch_id'].'?active=personal');
