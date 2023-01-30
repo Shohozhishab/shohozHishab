@@ -10,7 +10,7 @@
                 <img src="<?php echo $imglogo; ?>" class="" alt="User Image">
             </div>
             <div class="pull-left info">
-                <p><?php echo newSession()->name;?></p>
+                <p><?php echo profile_name();?></p>
                 <a href="#" ><i class="fa fa-circle text-success"></i> Online</a>
             </div>
         </div>

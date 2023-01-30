@@ -17,7 +17,14 @@
 
                 <div class="box">
                     <div class="box-header">
-                        <h3 class="box-title">Account Head Create</h3>
+                        <h3 class="box-title">Account Head Create
+                        <?php
+                            $str = '1';
+                            $usernamePreg = "/^[a-zA-Z0-9 ]+$/";
+                            print is_numeric($str);
+                        ?>
+
+                        </h3>
                     </div>
                     <!-- /.box-header -->
                     <div class="box-body">
