@@ -560,7 +560,7 @@ class Purchase extends BaseController
             'unit' => ['label' => 'unit', 'rules' => 'required'],
             'price' => ['label' => 'price', 'rules' => 'required|is_natural_no_zero'],
             'salePrice' => ['label' => 'salePrice', 'rules' => 'required|is_natural_no_zero'],
-            'qty' => ['label' => 'qty', 'rules' => 'required|only_numeric_not_allow'],
+            'qty' => ['label' => 'qty', 'rules' => 'required|is_natural_no_zero'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {

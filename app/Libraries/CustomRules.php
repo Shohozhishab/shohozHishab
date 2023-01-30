@@ -15,7 +15,7 @@ class CustomRules{
     public function validusername(string $str, ?string &$error = null): bool
     {
 
-        $usernamePreg = "/^[a-zA-Z0-9]+$/";
+        $usernamePreg = "/^[a-zA-Z0-9 ]+$/";
 
         if( (preg_match($usernamePreg,$str))) {
             return true;
