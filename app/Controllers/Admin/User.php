@@ -188,7 +188,7 @@ class User extends BaseController
 
         $this->validation->setRules([
             'role_id' => ['label' => 'role_id', 'rules' => 'required'],
-            'mobile' => ['label' => 'Mobile', 'rules' => 'required|alpha_numeric|min_length[5]|max_length[12]'],
+            'mobile' => ['label' => 'Mobile', 'rules' => 'required|is_natural_no_zero|alpha_numeric|min_length[5]|max_length[12]'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {

@@ -768,22 +768,23 @@ function goBack() {
           var n = $("input[name^='disc']").length;
           var dis = $("input[name^='disc']");
           var subto = $("input[name^='subtotal']");
-          for(i=0; i<n; i++)
-          {
-            discount =  dis[i].value;
-            subtotal = subto[i].value;
-            dicprice = subtotal -((discount * subtotal)/100);
-            dicprice2 += (discount * subtotal)/100;
-            itemPrice += dicprice;
-            $("#subtl_"+i).html(dicprice);
-            $("#subtl2_"+i).val(dicprice);
+          if ($("input[name^='disc']").val()) {
+              for (i = 0; i < n; i++) {
+                  discount = dis[i].value;
+                  subtotal = subto[i].value;
+                  dicprice = subtotal - ((discount * subtotal) / 100);
+                  dicprice2 += (discount * subtotal) / 100;
+                  itemPrice += dicprice;
+                  $("#subtl_" + i).html(dicprice);
+                  $("#subtl2_" + i).val(dicprice);
+              }
+              $("#totalamount").val(itemPrice);
+              $("#grandtotaldue").val(itemPrice.toFixed(2));
+              $("#grandtotal").val(itemPrice.toFixed(2));
+              $("#grandtotal2").val(itemPrice.toFixed(2));
+              $("#grandtotallast").val(itemPrice.toFixed(2));
+              $("#granddiscountlast").val(dicprice2.toFixed(2));
           }
-          $("#totalamount").val(itemPrice);
-          $("#grandtotaldue").val(itemPrice.toFixed(2));
-          $("#grandtotal").val(itemPrice.toFixed(2));
-          $("#grandtotal2").val(itemPrice.toFixed(2));
-          $("#grandtotallast").val(itemPrice.toFixed(2));
-          $("#granddiscountlast").val(dicprice2.toFixed(2));
         }
       $(document).on( 'input', '.disc', function(){ calculateTotalDiscount(); } );
       //single product sale discount calculet(end)
@@ -793,14 +794,17 @@ function goBack() {
       //Entire Sale Discount calculet (start)
       function allsalecalculate() {
           var total = 0;
-          total = (+$("#saleDisc").val() * +$("#totalamount").val()) / 100 ;
-          totalprice = +$("#totalamount").val() - total;
-          // yourFloatVarHere.toFixed(2)
-          $("#grandtotal").val(totalprice.toFixed(2));
-          $("#grandtotaldue").val(totalprice.toFixed(2));
-          $("#grandtotallast").val(totalprice.toFixed(2));
-          $("#vatTotallast").val(totalprice.toFixed(2));
-          $("#saleDiscshow").val(total.toFixed(2));
+
+          if ($("#saleDisc").val()) {
+              total = (+$("#saleDisc").val() * +$("#totalamount").val()) / 100;
+              totalprice = +$("#totalamount").val() - total;
+              // yourFloatVarHere.toFixed(2)
+              $("#grandtotal").val(totalprice.toFixed(2));
+              $("#grandtotaldue").val(totalprice.toFixed(2));
+              $("#grandtotallast").val(totalprice.toFixed(2));
+              $("#vatTotallast").val(totalprice.toFixed(2));
+              $("#saleDiscshow").val(total.toFixed(2));
+          }
       }
       $(document).on( 'input', '.saleDisc', function(){ calculateTotalDiscount(); } );
       //Entire Sale Discount calculet (end)
@@ -808,12 +812,14 @@ function goBack() {
       //Entire Sale Vat calculet (start)
       function allSaleVatCalculate() {
           var total = 0;
-          total = (+$("#vat").val() * +$("#vatTotallast").val()) / 100 ;
-          grandtotalaftervat = +$("#vatTotallast").val() + total;
-          $("#grandtotal").val(grandtotalaftervat.toFixed(2));
-          $("#grandtotaldue").val(grandtotalaftervat.toFixed(2));
-          $("#grandtotallast").val(grandtotalaftervat.toFixed(2));
-          $("#vatAmount").val(total.toFixed(2));
+          if ($("#vat").val()) {
+              total = (+$("#vat").val() * +$("#vatTotallast").val()) / 100;
+              grandtotalaftervat = +$("#vatTotallast").val() + total;
+              $("#grandtotal").val(grandtotalaftervat.toFixed(2));
+              $("#grandtotaldue").val(grandtotalaftervat.toFixed(2));
+              $("#grandtotallast").val(grandtotalaftervat.toFixed(2));
+              $("#vatAmount").val(total.toFixed(2));
+          }
         }
       $(document).on( 'input', '.vat', function(){ calculateTotalDiscount(); } );
       //Entire Sale Vat calculet (end)

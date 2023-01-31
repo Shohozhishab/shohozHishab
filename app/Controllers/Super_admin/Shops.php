@@ -248,7 +248,7 @@ class Shops extends BaseController
         $data['package_id'] = $this->request->getPost('package_id');
 
         $this->validation->setRules([
-            'mobile' => ['label' => 'mobile', 'rules' => 'required'],
+            'mobile' => ['label' => 'mobile', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space|min_length[5]|max_length[12]'],
             'address' => ['label' => 'address', 'rules' => 'required'],
             'comment' => ['label' => 'comment', 'rules' => 'required'],
         ]);

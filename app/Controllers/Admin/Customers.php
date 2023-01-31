@@ -102,7 +102,7 @@ class Customers extends BaseController
             $data['createdDtm'] = date('Y-m-d h:i:s');
 
             $this->validation->setRules([
-                'mobile' => ['label' => 'Mobile', 'rules' => 'required|alpha_numeric|min_length[5]|max_length[12]'],
+                'mobile' => ['label' => 'Mobile', 'rules' => 'required|alpha_numeric|is_natural_no_zero|min_length[5]|max_length[12]'],
                 'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
                 'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
             ]);
