@@ -326,7 +326,7 @@ class Suppliers extends BaseController
 
         $this->validation->setRules([
             'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
-            'phone' => ['label' => 'phone', 'rules' => 'required|only_numeric_not_allow|min_length[5]|max_length[12]'],
+            'phone' => ['label' => 'phone', 'rules' => 'required|is_natural_no_zero|min_length[5]|max_length[12]'],
             'address' => ['label' => 'Address', 'rules' => 'required|only_numeric_not_allow'],
         ]);
 

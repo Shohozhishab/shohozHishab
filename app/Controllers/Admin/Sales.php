@@ -184,7 +184,12 @@ class Sales extends BaseController
         $quantity = $this->request->getPost('qty[]');
         $proPrice = $this->request->getPost('price[]');
 
-        $prodsaleDisc = !empty($this->request->getPost('disc[]'))?$this->request->getPost('disc[]'):[];
+        $number = count($proId);
+        for($i = 0; $i < $number; $i++) {
+            $prodsaleDiscSingle[] = '';
+        }
+
+        $prodsaleDisc = !empty($this->request->getPost('disc[]'))?$this->request->getPost('disc[]'):$prodsaleDiscSingle;
         $prodsubtotal = $this->request->getPost('subtotal[]');
         $prosubTo = $this->request->getPost('suballtotal[]');
 

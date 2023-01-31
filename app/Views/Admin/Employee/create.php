@@ -43,11 +43,11 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="varchar">Age </label>
-                                        <input type="text" class="form-control" name="age" id="age" placeholder="Age "  >
+                                        <input type="number" class="form-control" name="age" id="age" placeholder="Age "  >
                                     </div>
 
 
-                                    <button type="submit" class="btn btn-primary" onclick="employeeValidat()" >Register</button>
+                                    <button type="button" class="btn btn-primary" onclick="employeeValidat()" >Register</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Employee_ajax/'); ?>','<?php echo '/Admin/Employee/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
                             </div>
@@ -69,7 +69,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="varchar">Age</label>
-                                        <input type="text" class="form-control" name="age" id="age" placeholder="Age "  />
+                                        <input type="number" class="form-control" name="age" id="age" placeholder="Age "  />
                                     </div>
                                     <div class="form-group databank" id="chaque">
                                         <label for="int">Amount </label>
@@ -78,7 +78,7 @@
                                         <div class="error"></div>
                                     </div>
 
-                                    <button type="submit" class="btn btn-primary" onclick="employeeExValidat()" >Register</button>
+                                    <button type="button" class="btn btn-primary" onclick="employeeExValidat()" >Register</button>
                                     <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Employee_ajax/'); ?>','<?php echo '/Admin/Employee/'; ?>')" class="btn btn-default">Cancel</a>
                                 </form>
 

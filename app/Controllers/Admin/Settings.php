@@ -103,9 +103,9 @@ class Settings extends BaseController
         $data['updatedDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername'],
             'email' => ['label' => 'Email', 'rules' => 'required'],
-            'mobile' => ['label' => 'Mobile', 'rules' => 'required'],
+            'mobile' => ['label' => 'Mobile', 'rules' => 'required|is_natural_no_zero|min_length[5]|max_length[12]'],
             'status' => ['label' => 'status', 'rules' => 'required'],
         ]);
 
