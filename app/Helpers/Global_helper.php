@@ -1074,6 +1074,19 @@ function is_unique($table,$whereField,$field){
     }
     return $row;
 }
+
+function is_unique_update($table,$whereField,$field,$whereClause,$id){
+    $table = DB()->table($table);
+    $shopId = $_SESSION['shopId'];
+    $query = $table->where($whereField , $field)->where($whereClause.'!=' , $id)->where('sch_id' , $shopId)->countAllResults();
+    if (!empty($query)){
+        $row = false;
+    }else{
+        $row = true;
+    }
+    return $row;
+}
+
 function get_sup_settings_by_lavel($lavel){
     $table = DB()->table('gen_settings_super');
     $query = $table->where('label',$lavel)->get()->getRow();
@@ -1177,6 +1190,17 @@ function add_main_menu($title, $url, $access, $icon){
 function is_unique_super($table,$whereField,$field){
     $table = DB()->table($table);
     $query = $table->where($whereField , $field)->countAllResults();
+    if (!empty($query)){
+        $row = false;
+    }else{
+        $row = true;
+    }
+    return $row;
+}
+
+function is_unique_super_update($table,$whereField,$field,$whereClause,$id){
+    $table = DB()->table($table);
+    $query = $table->where($whereField , $field)->where($whereClause.'!=' , $id)->countAllResults();
     if (!empty($query)){
         $row = false;
     }else{
