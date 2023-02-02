@@ -236,16 +236,11 @@ class Shops extends BaseController
             $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
             return redirect()->to('/Super_admin/Shops/update/'.$data['sch_id'].'?active=general');
         }else{
-            $emailUnique = is_unique_super('users','email',$data['email']);
-            if ($emailUnique == true) {
-                $this->shopsModel->update($data['sch_id'], $data);
 
-                $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Data update successfully <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-                return redirect()->to('/Super_admin/Shops/update/' . $data['sch_id'] . '?active=general');
-            }else{
-                $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">Email already in use <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-                return redirect()->to('/Super_admin/Shops/update/'.$data['sch_id'].'?active=general');
-            }
+            $this->shopsModel->update($data['sch_id'], $data);
+            $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Data update successfully <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+            return redirect()->to('/Super_admin/Shops/update/' . $data['sch_id'] . '?active=general');
+
         }
     }
 
@@ -362,9 +357,15 @@ class Shops extends BaseController
             return redirect()->to('/Super_admin/Shops/update/'.$data['sch_id'].'?active=user');
         }else{
 
-            $this->usersModel->update($data['sch_id'],$data);
-            $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Data update successfully <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-            return redirect()->to('/Super_admin/Shops/update/'.$data['sch_id'].'?active=user');
+            $emailUnique = is_unique_super_update('users','email',$data['email'],'sch_id',$data['sch_id']);
+            if ($emailUnique == true) {
+                $this->usersModel->update($data['sch_id'], $data);
+                $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Data update successfully <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+                return redirect()->to('/Super_admin/Shops/update/' . $data['sch_id'] . '?active=user');
+            }else{
+                $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">Email already in use <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+                return redirect()->to('/Super_admin/Shops/update/'.$data['sch_id'].'?active=user');
+            }
         }
     }
 

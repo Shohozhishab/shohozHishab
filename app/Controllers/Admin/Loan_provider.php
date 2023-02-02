@@ -337,7 +337,7 @@ class Loan_provider extends BaseController
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
-            $phoneUnique = is_unique('loan_provider','phone',$data['phone']);
+            $phoneUnique = is_unique_update('loan_provider','phone',$data['phone'],'loan_pro_id',$data['loan_pro_id']);
             if ($phoneUnique == true) {
                 if ($this->loan_providerModel->update($data['loan_pro_id'], $data)) {
                     print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';

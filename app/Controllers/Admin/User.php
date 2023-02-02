@@ -172,7 +172,7 @@ class User extends BaseController
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         }else{
-            $emailUnique = is_unique_super('users','email',$data['email']);
+            $emailUnique = is_unique_super_update('users','email',$data['email'],'user_id',$data['user_id']);
             if ($emailUnique == true) {
                 if ($this->usersModel->update($data['user_id'], $data)) {
                     print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';

@@ -333,7 +333,7 @@ class Customers extends BaseController
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
-            $is_unique = is_unique('customers', 'mobile', $data['mobile']);
+            $is_unique = is_unique_update('customers', 'mobile', $data['mobile'],'customer_id',$data['customer_id']);
             if ($is_unique == true) {
 
                 if ($this->customersModel->update($data['customer_id'], $data)) {
