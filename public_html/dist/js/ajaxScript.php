@@ -2041,7 +2041,7 @@ function calculateDueAndShowBtn() {
       }else if (lengthValidation(name) == false){
           $('#name_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
       }else{
-          $('#name_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          // $('#name_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
           var name_validation = true;
       }
 
@@ -2052,7 +2052,7 @@ function calculateDueAndShowBtn() {
       }else if (lengthValidation(account_no) == false){
           $('#account_no_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
       }else{
-          $('#account_no_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          // $('#account_no_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
           var account_no_validation = true;
       }
 
@@ -2061,7 +2061,7 @@ function calculateDueAndShowBtn() {
       }else if(notNumericCheck(amount_ex) == false){
           $('#amount_ex').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
       }else{
-          $('#amount_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          // $('#amount_ex').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
           var amount_ex_validation = true;
       }
 
@@ -2078,7 +2078,7 @@ function calculateDueAndShowBtn() {
       if (required(bank) == false){
           $('#bank_id').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
       }else{
-          $('#bank_id').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          // $('#bank_id').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
           var bank_validation = true;
       }
 
@@ -2087,7 +2087,7 @@ function calculateDueAndShowBtn() {
       }else if(notNumericCheck(amount) == false){
           $('#amount').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
       }else{
-          $('#amount').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          // $('#amount').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
           var amount_validation = true;
       }
 
@@ -2107,7 +2107,7 @@ function calculateDueAndShowBtn() {
       }else if (lengthValidation(name) == false){
           $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
       }else{
-          $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          // $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
           var name_validation = true;
       }
 
@@ -2127,7 +2127,7 @@ function calculateDueAndShowBtn() {
       }else if (lengthValidation(name) == false){
           $('#product_category').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
       }else{
-          $('#product_category').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          // $('#product_category').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
           var name_validation = true;
       }
 
@@ -2147,7 +2147,7 @@ function calculateDueAndShowBtn() {
       }else if (lengthValidation(name) == false){
           $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
       }else{
-          $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          // $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
           var name_validation = true;
       }
 
@@ -2168,7 +2168,7 @@ function calculateDueAndShowBtn() {
       }else if (lengthValidation(name) == false){
           $('#name').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
       }else{
-          $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          // $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
           var name_validation = true;
       }
 
@@ -2177,7 +2177,7 @@ function calculateDueAndShowBtn() {
       }else if(notNumericCheck(mobile) == false){
           $('#phone').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
       }else{
-          $('#phone').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          // $('#phone').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
           var phone_validation = true;
       }
 

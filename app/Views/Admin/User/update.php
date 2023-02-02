@@ -81,7 +81,7 @@
 
                                 <div role="tabpanel" class="tab-pane " id="profile">
                                     <div class="col-lg-6">
-                                        <form id="geniusform" action="<?php echo base_url('Admin/User/personal_update'); ?>" method="post">
+                                        <form id="geniusformUpdate" action="<?php echo base_url('Admin/User/personal_update'); ?>" method="post">
 
                                             <div class="form-group">
                                                 <label for="varchar">Phone </label>

@@ -48,7 +48,7 @@ class Customers extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
                 echo view('Admin/Customers/list', $data);
             } else {
                 echo view('no_permission');
@@ -77,7 +77,7 @@ class Customers extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
                 echo view('Admin/Customers/create', $data);
             } else {
                 echo view('no_permission');
@@ -303,7 +303,7 @@ class Customers extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['update'] == 1) {
+            if (isset($data['mod_access']) and $data['update'] == 1) {
                 echo view('Admin/Customers/update', $data);
             } else {
                 echo view('no_permission');
@@ -333,10 +333,16 @@ class Customers extends BaseController
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
-            if ($this->customersModel->update($data['customer_id'], $data)) {
-                print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            $is_unique = is_unique('customers', 'mobile', $data['mobile']);
+            if ($is_unique == true) {
+
+                if ($this->customersModel->update($data['customer_id'], $data)) {
+                    print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                } else {
+                    print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                }
             } else {
-                print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-danger alert-dismissible" role="alert">This phone number is already in use<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
 
         }

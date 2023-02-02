@@ -45,7 +45,7 @@ class Bank extends BaseController
 
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Bank/list', $data);
             } else {
                 echo view('no_permission');
@@ -75,7 +75,7 @@ class Bank extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
                 echo view('Admin/Bank/create', $data);
             } else {
                 echo view('no_permission');
@@ -97,19 +97,22 @@ class Bank extends BaseController
 
         $this->validation->setRules([
             'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
-            'account_no' => ['label' => 'account_no', 'rules' => 'required|is_natural_no_zero|max_length[32]|alpha_numeric_space'],
+            'account_no' => ['label' => 'account_no', 'rules' => 'required|is_natural_no_zero|max_length[20]|alpha_numeric_space'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
-
-
-            $bankTable = DB()->table('bank');
-            if ($bankTable->insert($data)) {
-                print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            $accCheck = is_unique_bank('bank', 'account_no', $data['account_no'],'name',$data['name']);
+            if ($accCheck == true) {
+                $bankTable = DB()->table('bank');
+                if ($bankTable->insert($data)) {
+                    print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                } else {
+                    print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                }
             } else {
-                print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-danger alert-dismissible" role="alert"> Account on already exists <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
 
 
@@ -138,7 +141,7 @@ class Bank extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['update'] == 1){
+            if (isset($data['mod_access']) and $data['update'] == 1) {
                 echo view('Admin/Bank/update', $data);
             } else {
                 echo view('no_permission');
@@ -160,18 +163,22 @@ class Bank extends BaseController
 
         $this->validation->setRules([
             'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
-            'account_no' => ['label' => 'account_no', 'rules' => 'required|is_natural_no_zero|max_length[32]|alpha_numeric_space'],
+            'account_no' => ['label' => 'account_no', 'rules' => 'required|is_natural_no_zero|max_length[20]|alpha_numeric_space'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
-
-            $bankTable = DB()->table('bank');
-            if ($bankTable->where('bank_id', $bank_id)->update($data)) {
-                print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            $accCheck = is_unique_bank('bank', 'account_no', $data['account_no'],'name',$data['name']);
+            if ($accCheck == true) {
+                $bankTable = DB()->table('bank');
+                if ($bankTable->where('bank_id', $bank_id)->update($data)) {
+                    print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                } else {
+                    print '<div class="alert alert-danger alert-dismissible" role="alert"> Something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                }
             } else {
-                print '<div class="alert alert-danger alert-dismissible" role="alert"> Something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-danger alert-dismissible" role="alert"> Account on already exists <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
 
 

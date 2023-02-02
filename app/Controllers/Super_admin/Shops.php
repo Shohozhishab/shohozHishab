@@ -96,103 +96,107 @@ class Shops extends BaseController
             $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
             return redirect()->to('/Super_admin/Shops/create');
         }else{
-            DB()->transStart();
-            //shop create query
-            $this->shopsModel->insert($data);
-            $shopsId = $this->shopsModel->getInsertID();
-            //shop create query
+            $emailUnique = is_unique_super('users','email',$data['email']);
+            if ($emailUnique == true) {
+                DB()->transStart();
+                //shop create query
+                $this->shopsModel->insert($data);
+                $shopsId = $this->shopsModel->getInsertID();
+                //shop create query
 
 
-            //roles insert in roles table(start)
-            $role['sch_id'] = $shopsId;
-            $role['role'] = 'Admin';
-            $role['is_default'] = '1';
-            $role['permission'] = $this->permission->admin_permissions;
-            $role['createdBy'] = $supuserId;
-            $role['createdDtm'] = date('Y-m-d h:i:s');
-            $this->roleModel->insert($role);
-            $roleId = $this->roleModel->getInsertID();
-            //roles insert in roles table(start)
+                //roles insert in roles table(start)
+                $role['sch_id'] = $shopsId;
+                $role['role'] = 'Admin';
+                $role['is_default'] = '1';
+                $role['permission'] = $this->permission->admin_permissions;
+                $role['createdBy'] = $supuserId;
+                $role['createdDtm'] = date('Y-m-d h:i:s');
+                $this->roleModel->insert($role);
+                $roleId = $this->roleModel->getInsertID();
+                //roles insert in roles table(start)
 
 
-            //create users in users table (start)
-            $userData['sch_id'] = $shopsId;
-            $userData['role_id'] = $roleId;
-            $userData['is_default'] = 1;
-            $userData['name'] = $this->request->getPost('name');
-            $userData['email'] = $this->request->getPost('email');
-            $userData['password'] = sha1($this->request->getPost('password'));
-            $userData['status'] = $this->request->getPost('status');
-            $userData['createdBy'] = $supuserId;
-            $userData['createdDtm'] = date('Y-m-d h:i:s');
-            $this->usersModel->insert($userData);
-            //create users in users table (end)
+                //create users in users table (start)
+                $userData['sch_id'] = $shopsId;
+                $userData['role_id'] = $roleId;
+                $userData['is_default'] = 1;
+                $userData['name'] = $this->request->getPost('name');
+                $userData['email'] = $this->request->getPost('email');
+                $userData['password'] = sha1($this->request->getPost('password'));
+                $userData['status'] = $this->request->getPost('status');
+                $userData['createdBy'] = $supuserId;
+                $userData['createdDtm'] = date('Y-m-d h:i:s');
+                $this->usersModel->insert($userData);
+                //create users in users table (end)
 
 
-
-            //create Vat in vat_register table (start)
-            $vatData['sch_id'] = $shopsId;
-            $vatData['is_default'] = 1;
-            $vatData['name'] = "Default Vat Name";
-            $vatData['vat_register_no'] = "BIN-0000-01";
-            $vatData['createdBy'] = $supuserId;
-            $vatData['createdDtm'] = date('Y-m-d h:i:s');
-            $this->vat_registerModel->insert($vatData);
-            //create Vat in vat_register table (end)
-
+                //create Vat in vat_register table (start)
+                $vatData['sch_id'] = $shopsId;
+                $vatData['is_default'] = 1;
+                $vatData['name'] = "Default Vat Name";
+                $vatData['vat_register_no'] = "BIN-0000-01";
+                $vatData['createdBy'] = $supuserId;
+                $vatData['createdDtm'] = date('Y-m-d h:i:s');
+                $this->vat_registerModel->insert($vatData);
+                //create Vat in vat_register table (end)
 
 
-            // create default store in stores table(start)
-            $storeData['sch_id'] = $shopsId;
-            $storeData['name'] = 'Default';
-            $storeData['description'] = 'Default Store';
-            $storeData['is_default'] = '1';
-            $storeData['createdDtm'] = date('Y-m-d h:i:s');
-            $this->storesModel->insert($storeData);
-            // create default store in stores table(end)
+                // create default store in stores table(start)
+                $storeData['sch_id'] = $shopsId;
+                $storeData['name'] = 'Default';
+                $storeData['description'] = 'Default Store';
+                $storeData['is_default'] = '1';
+                $storeData['createdDtm'] = date('Y-m-d h:i:s');
+                $this->storesModel->insert($storeData);
+                // create default store in stores table(end)
 
 
-            //general settings insert in gen_settings table (start)
-            $gen_settingsData = array(
-                array('sch_id' => $shopsId,'label' => 'barcode_img_size','value' => '100'
-                ),
-                array('sch_id' => $shopsId,'label' => 'barcode_type','value' => 'C128A'
-                ),
-                array('sch_id' => $shopsId,'label' => 'business_type','value' => 'Ownership business'
-                ),
-                array('sch_id' => $shopsId,'label' => 'currency','value' => 'BDT'
-                ),
-                array('sch_id' => $shopsId,'label' => 'currency_before_symbol','value' => '৳'
-                ),
-                array('sch_id' => $shopsId,'label' => 'currency_after_symbol','value' => '/-'
-                ),
-                array('sch_id' => $shopsId,'label' => 'running_year','value' => '2018-2019'
-                ),
-                array('sch_id' => $shopsId,'label' => 'disable_frontend','value' => '0'
-                ),
-                array('sch_id' => $shopsId,'label' => 'phone_code','value' => '880'
-                ),
-                array('sch_id' => $shopsId,'label' => 'country','value' => 'Bangladesh'
-                ),
+                //general settings insert in gen_settings table (start)
+                $gen_settingsData = array(
+                    array('sch_id' => $shopsId, 'label' => 'barcode_img_size', 'value' => '100'
+                    ),
+                    array('sch_id' => $shopsId, 'label' => 'barcode_type', 'value' => 'C128A'
+                    ),
+                    array('sch_id' => $shopsId, 'label' => 'business_type', 'value' => 'Ownership business'
+                    ),
+                    array('sch_id' => $shopsId, 'label' => 'currency', 'value' => 'BDT'
+                    ),
+                    array('sch_id' => $shopsId, 'label' => 'currency_before_symbol', 'value' => '৳'
+                    ),
+                    array('sch_id' => $shopsId, 'label' => 'currency_after_symbol', 'value' => '/-'
+                    ),
+                    array('sch_id' => $shopsId, 'label' => 'running_year', 'value' => '2018-2019'
+                    ),
+                    array('sch_id' => $shopsId, 'label' => 'disable_frontend', 'value' => '0'
+                    ),
+                    array('sch_id' => $shopsId, 'label' => 'phone_code', 'value' => '880'
+                    ),
+                    array('sch_id' => $shopsId, 'label' => 'country', 'value' => 'Bangladesh'
+                    ),
 
-            );
-            $this->gen_settingsModel->insertBatch($gen_settingsData);
-            //general settings insert in gen_settings table (end)
+                );
+                $this->gen_settingsModel->insertBatch($gen_settingsData);
+                //general settings insert in gen_settings table (end)
 
-            //customer type create(start)
-            $cusTypeData = array(
-                'sch_id' => $shopsId,
-                'type_name' => 'regular',
-                'createdBy' => $shopsId,
-                'createdDtm' => date('Y-m-d h:i:s')
-            );
-            $this->customer_typeModel->insert($cusTypeData);
-            //customer type create(end)
+                //customer type create(start)
+                $cusTypeData = array(
+                    'sch_id' => $shopsId,
+                    'type_name' => 'regular',
+                    'createdBy' => $shopsId,
+                    'createdDtm' => date('Y-m-d h:i:s')
+                );
+                $this->customer_typeModel->insert($cusTypeData);
+                //customer type create(end)
 
-            DB()->transComplete();
+                DB()->transComplete();
 
-            $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-            return redirect()->to('/Super_admin/Shops/create');
+                $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+                return redirect()->to('/Super_admin/Shops/create');
+            }else{
+                $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">Email already in use <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+                return redirect()->to('/Super_admin/Shops/create');
+            }
 
         }
     }
@@ -232,10 +236,16 @@ class Shops extends BaseController
             $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
             return redirect()->to('/Super_admin/Shops/update/'.$data['sch_id'].'?active=general');
         }else{
-            $this->shopsModel->update($data['sch_id'],$data);
+            $emailUnique = is_unique_super('users','email',$data['email']);
+            if ($emailUnique == true) {
+                $this->shopsModel->update($data['sch_id'], $data);
 
-            $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Data update successfully <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-            return redirect()->to('/Super_admin/Shops/update/'.$data['sch_id'].'?active=general');
+                $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Data update successfully <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+                return redirect()->to('/Super_admin/Shops/update/' . $data['sch_id'] . '?active=general');
+            }else{
+                $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">Email already in use <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+                return redirect()->to('/Super_admin/Shops/update/'.$data['sch_id'].'?active=general');
+            }
         }
     }
 
@@ -403,6 +413,9 @@ class Shops extends BaseController
         $ledger_capitaltab = DB()->table('ledger_capital');
         $ledger_capitaltab->where('sch_id', $id)->delete();
 
+        $ledger_discounttab = DB()->table('ledger_discount');
+        $ledger_discounttab->where('sch_id', $id)->delete();
+
 
 
         $invoice_itemtab = DB()->table('invoice_item');
@@ -510,6 +523,7 @@ class Shops extends BaseController
             'stockAmount' => 0,
             'expense' => 0,
             'purchase_balance' => 0,
+            'discount' => 0,
             'sale_balance' => 0,
         );
         $shopstabUp = DB()->table('shops');

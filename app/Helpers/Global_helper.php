@@ -1173,3 +1173,26 @@ function add_main_menu($title, $url, $access, $icon){
     return $menu;
 
 }
+
+function is_unique_super($table,$whereField,$field){
+    $table = DB()->table($table);
+    $query = $table->where($whereField , $field)->countAllResults();
+    if (!empty($query)){
+        $row = false;
+    }else{
+        $row = true;
+    }
+    return $row;
+}
+
+function is_unique_bank($table,$whereField,$field,$orWhereField,$orField){
+    $table = DB()->table($table);
+    $shopId = $_SESSION['shopId'];
+    $query = $table->where($whereField , $field)->where($orWhereField , $orField)->where('sch_id' , $shopId)->countAllResults();
+    if (!empty($query)){
+        $row = false;
+    }else{
+        $row = true;
+    }
+    return $row;
+}
