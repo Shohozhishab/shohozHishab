@@ -558,8 +558,8 @@ class Purchase extends BaseController
             'category' => ['label' => 'category', 'rules' => 'required'],
             'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow'],
             'unit' => ['label' => 'unit', 'rules' => 'required'],
-            'price' => ['label' => 'price', 'rules' => 'required|is_natural_no_zero'],
-            'salePrice' => ['label' => 'salePrice', 'rules' => 'required|is_natural_no_zero'],
+            'price' => ['label' => 'price', 'rules' => 'required'],
+            'salePrice' => ['label' => 'salePrice', 'rules' => 'required'],
             'qty' => ['label' => 'qty', 'rules' => 'required|is_natural_no_zero'],
         ]);
 
