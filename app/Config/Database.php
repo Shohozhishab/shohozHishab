@@ -57,7 +57,7 @@ class Database extends Config
         'hostname' => 'localhost',
         'username' => 'root',
         'password' => '',
-        'database' => 'shohoz_backup_2022',
+        'database' => 'shohoz_backup_2023',
         'DBDriver' => 'MySQLi',
         'DBPrefix' => '',
         'pConnect' => false,
