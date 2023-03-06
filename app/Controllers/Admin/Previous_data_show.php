@@ -52,147 +52,161 @@ class Previous_data_show extends BaseController
         $year = $this->request->getPost('year');
         $newDb = 'shohoz_backup_' . $year;
 
+        $newdbExist = DB()->query("SHOW DATABASES LIKE '".$newDb."'")->getNumRows();
+
+        if (empty($newdbExist)){
+            $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert"> No Database available <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+            return redirect()->to(site_url('Admin/Previous_data_show'));
+        }else {
+
+            $this->session->set(['newBD' => $newDb]);
+
+            DB()->query('use ' . $newDb);
+
+            $shopId = $this->session->shopId;
+
+            $shopsCount = DB()->table('shops');
+            $shopExist = $shopsCount->where('sch_id', $shopId)->countAllResults();
+            if (!empty($shopExist)) {
+
+                $customersTab = DB()->table('customers');
+                $customer = $customersTab->where('sch_id', $shopId)->get()->getResult();
 
 
-            $this->session->set(['newBD'=>$newDb]);
+                //shops cash search(start)
+                $shopsTab = DB()->table('shops');
+                $cash = $shopsTab->where('sch_id', $shopId)->get()->getRow()->cash;
+                //shops cash search(start)
 
-            DB()->query('use '.$newDb);
+                //total bank amount calculet(start)
+                $bankTab = DB()->table('bank');
+                $bankCash = $bankTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
+                //total bank amount calculet(end)
 
-            $shopId = $this->session->shopId;;
+                //total customer balance calculet (start)
+                $customersBalTab = DB()->table('customers');
+                $customerCash = $customersBalTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
+                //total customer balance calculet (end)
 
-            $customersTab = DB()->table('customers');
-            $customer = $customersTab->where('sch_id',$shopId)->get()->getResult();
+                //total Lone provider balance calculet(start)
+                $loan_providerTab = DB()->table('loan_provider');
+                $loanPro = $loan_providerTab->where('sch_id', $shopId)->get()->getResult();
 
-
-            //shops cash search(start)
-            $shopsTab = DB()->table('shops');
-            $cash = $shopsTab->where('sch_id', $shopId)->get()->getRow()->cash;
-            //shops cash search(start)
-
-            //total bank amount calculet(start)
-            $bankTab = DB()->table('bank');
-            $bankCash = $bankTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
-            //total bank amount calculet(end)
-
-            //total customer balance calculet (start)
-            $customersBalTab = DB()->table('customers');
-            $customerCash = $customersBalTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
-            //total customer balance calculet (end)
-
-            //total Lone provider balance calculet(start)
-            $loan_providerTab = DB()->table('loan_provider');
-            $loanPro = $loan_providerTab->where('sch_id', $shopId)->get()->getResult();
-
-            $loanProGetCash = 0;
-            foreach ($loanPro as $result) {
-                if ($result->balance > 0) {
-                    $loanProGetCash += $result->balance;
+                $loanProGetCash = 0;
+                foreach ($loanPro as $result) {
+                    if ($result->balance > 0) {
+                        $loanProGetCash += $result->balance;
+                    }
                 }
-            }
-            //total Lone provider balance calculet(end)
+                //total Lone provider balance calculet(end)
 
 
-            //total invoice profite calculet (start)
-            $invoiceTab = DB()->table('invoice');
-            $invoiceCash = $invoiceTab->selectSum('profit')->where('sch_id', $shopId)->get()->getRow()->profit;
+                //total invoice profite calculet (start)
+                $invoiceTab = DB()->table('invoice');
+                $invoiceCash = $invoiceTab->selectSum('profit')->where('sch_id', $shopId)->get()->getRow()->profit;
 
-            $productsTab = DB()->table('products');
-            $product = $productsTab->where('sch_id', $shopId)->get()->getResult();
-            $totalProdPrice = 0;
-            foreach ($product as $row) {
-                $totalProdPrice += $row->quantity * $row->purchase_price;
-            }
-            //total invoice profite calculet (end)
-
-
-            //total other sale amount calculet (start)
-            $ledger_other_salesTab = DB()->table('ledger_other_sales');
-            $otherSaleCash = $ledger_other_salesTab->selectSum('amount')->where('sch_id', $shopId)->get()->getRow()->amount;
-            //total other sale amount calculet (end)
-
-
-            //Total balance calculet (start)
-            $totalGetCash = $customerCash + $loanProGetCash;
-            $totalCash = $cash + $bankCash + $totalGetCash + $totalProdPrice;
-            //Total balance calculet (end)
-
-
-            //total employee Balance (start)
-            $employeeTab = DB()->table('employee');
-            $employeeBalan = $employeeTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
-            //total employee Balance (end)
-
-
-            //total supplier due balance calculet (start)
-            $suppliersTab = DB()->table('suppliers');
-            $suppl = $suppliersTab->where('sch_id', $shopId)->get()->getResult();
-            $suppCash = 0;
-            foreach ($suppl as $result) {
-                if ($result->balance < 0) {
-                    $suppCash -= $result->balance;
+                $productsTab = DB()->table('products');
+                $product = $productsTab->where('sch_id', $shopId)->get()->getResult();
+                $totalProdPrice = 0;
+                foreach ($product as $row) {
+                    $totalProdPrice += $row->quantity * $row->purchase_price;
                 }
-            }
-            //total supplier due balance calculet (end)
+                //total invoice profite calculet (end)
 
 
-            //total Lone due Cash calculet (start)
-            $loanProCash = 0;
-            foreach ($loanPro as $result) {
-                if ($result->balance < 0) {
-                    $loanProCash -= $result->balance;
+                //total other sale amount calculet (start)
+                $ledger_other_salesTab = DB()->table('ledger_other_sales');
+                $otherSaleCash = $ledger_other_salesTab->selectSum('amount')->where('sch_id', $shopId)->get()->getRow()->amount;
+                //total other sale amount calculet (end)
+
+
+                //Total balance calculet (start)
+                $totalGetCash = $customerCash + $loanProGetCash;
+                $totalCash = $cash + $bankCash + $totalGetCash + $totalProdPrice;
+                //Total balance calculet (end)
+
+
+                //total employee Balance (start)
+                $employeeTab = DB()->table('employee');
+                $employeeBalan = $employeeTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
+                //total employee Balance (end)
+
+
+                //total supplier due balance calculet (start)
+                $suppliersTab = DB()->table('suppliers');
+                $suppl = $suppliersTab->where('sch_id', $shopId)->get()->getResult();
+                $suppCash = 0;
+                foreach ($suppl as $result) {
+                    if ($result->balance < 0) {
+                        $suppCash -= $result->balance;
+                    }
                 }
+                //total supplier due balance calculet (end)
+
+
+                //total Lone due Cash calculet (start)
+                $loanProCash = 0;
+                foreach ($loanPro as $result) {
+                    if ($result->balance < 0) {
+                        $loanProCash -= $result->balance;
+                    }
+                }
+                $totalDueCash = $suppCash + $loanProCash;
+                //total Lone due Cash calculet (end)
+
+
+                //total expens amount calculet (start)
+                $ledger_expenseTab = DB()->table('ledger_expense');
+                $expenseCash = $ledger_expenseTab->selectSum('amount')->where('sch_id', $shopId)->get()->getRow()->amount;
+                //total expens amount calculet (end)
+
+
+                //total return sale return profit(start)
+                $return_saleTab = DB()->table('return_sale');
+                $returnProfit = $return_saleTab->selectSum('rtn_profit')->where('sch_id', $shopId)->get()->getRow()->rtn_profit;
+                //total return sale return profit(start)
+
+                // Total vat earning (start)
+                $vat_registerTab = DB()->table('vat_register');
+                $vatEarning = $vat_registerTab->where('sch_id', $shopId)->get()->getRow()->balance;
+                // Total vat earning (end)
+
+
+                //Total due balance calculet (start)
+                $totalDue = $totalDueCash;
+                $totalBalance = $totalCash - $totalDue;
+                //Total due balance calculet (end)
+
+
+                $data = array(
+                    'cash' => $cash,
+                    'bankCash' => $bankCash,
+                    'totalCash' => $totalCash,
+                    'invoiceCash' => $invoiceCash,
+                    'otherSaleCash' => $otherSaleCash,
+                    'totalProdPrice' => $totalProdPrice,
+                    'totalDue' => $totalDue,
+                    'totalGetCash' => $totalGetCash,
+                    'expenseCash' => $expenseCash,
+                    'totalDueCash' => $totalDueCash,
+                    'loanProGetCash' => $loanProGetCash,
+                    'totalBalance' => $totalBalance,
+                    'employeeBalan' => $employeeBalan,
+                    'returnProfit' => $returnProfit,
+                    'vatEarning' => $vatEarning,
+                    'customer' => $customer,
+                );
+
+
+                echo view('Admin/header');
+                echo view('Admin/sidebar');
+                echo view('Admin/Previous_data_show/show', $data);
+                echo view('Admin/footer');
+            }else{
+                $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert"> No data available <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+                return redirect()->to(site_url('Admin/Previous_data_show'));
             }
-            $totalDueCash = $suppCash + $loanProCash;
-            //total Lone due Cash calculet (end)
-
-
-            //total expens amount calculet (start)
-            $ledger_expenseTab = DB()->table('ledger_expense');
-            $expenseCash = $ledger_expenseTab->selectSum('amount')->where('sch_id', $shopId)->get()->getRow()->amount;
-            //total expens amount calculet (end)
-
-
-            //total return sale return profit(start)
-            $return_saleTab = DB()->table('return_sale');
-            $returnProfit = $return_saleTab->selectSum('rtn_profit')->where('sch_id', $shopId)->get()->getRow()->rtn_profit;
-            //total return sale return profit(start)
-
-            // Total vat earning (start)
-            $vat_registerTab = DB()->table('vat_register');
-            $vatEarning = $vat_registerTab->where('sch_id', $shopId)->get()->getRow()->balance;
-            // Total vat earning (end)
-
-
-            //Total due balance calculet (start)
-            $totalDue = $totalDueCash;
-            $totalBalance = $totalCash - $totalDue;
-            //Total due balance calculet (end)
-
-
-            $data = array(
-                'cash' => $cash,
-                'bankCash' => $bankCash,
-                'totalCash' => $totalCash,
-                'invoiceCash' => $invoiceCash,
-                'otherSaleCash' => $otherSaleCash,
-                'totalProdPrice' => $totalProdPrice,
-                'totalDue' => $totalDue,
-                'totalGetCash' => $totalGetCash,
-                'expenseCash' => $expenseCash,
-                'totalDueCash' => $totalDueCash,
-                'loanProGetCash' => $loanProGetCash,
-                'totalBalance' => $totalBalance,
-                'employeeBalan' => $employeeBalan,
-                'returnProfit' => $returnProfit,
-                'vatEarning' => $vatEarning,
-                'customer' => $customer,
-            );
-
-
-            echo view('Admin/header');
-            echo view('Admin/sidebar');
-            echo view('Admin/Previous_data_show/show',$data);
-            echo view('Admin/footer');
+        }
 
     }
 
