@@ -89,7 +89,7 @@ class Brand extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
@@ -159,7 +159,7 @@ class Brand extends BaseController
         $data['updatedBy'] = $userId;
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {

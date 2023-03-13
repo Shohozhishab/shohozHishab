@@ -100,7 +100,7 @@ class Loan_provider extends BaseController
 
         $this->validation->setRules([
             'phone' => ['label' => 'phone', 'rules' => 'required|is_natural_no_zero|min_length[5]|max_length[12]'],
-            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername'],
+            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow'],
             'address' => ['label' => 'address', 'rules' => 'required'],
         ]);
         if ($this->validation->run($data) == FALSE) {
@@ -142,7 +142,7 @@ class Loan_provider extends BaseController
 
             $this->validation->setRules([
                 'phone' => ['label' => 'phone', 'rules' => 'required|only_numeric_not_allow|alpha_numeric_space|min_length[5]|max_length[12]'],
-                'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername'],
+                'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow'],
                 'address' => ['label' => 'address', 'rules' => 'required'],
                 'transaction_type' => ['label' => 'transaction_type', 'rules' => 'required'],
                 'amount' => ['label' => 'Amount', 'rules' => 'required|only_numeric_not_allow'],
@@ -330,7 +330,7 @@ class Loan_provider extends BaseController
 
         $this->validation->setRules([
             'phone' => ['label' => 'phone', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space|min_length[5]|max_length[12]'],
-            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername'],
+            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow'],
             'address' => ['label' => 'Address', 'rules' => 'required'],
         ]);
 

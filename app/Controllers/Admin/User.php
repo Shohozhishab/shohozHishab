@@ -99,7 +99,7 @@ class User extends BaseController
 
         $this->validation->setRules([
             'email' => ['label' => 'email', 'rules' => 'required|valid_emails|max_length[32]'],
-            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'password' => ['label' => 'password', 'rules' => 'required'],
             'con_password' => ['label' => 'con_password', 'rules' => 'required|matches[password]'],
             'role_id' => ['label' => 'role_id', 'rules' => 'required'],
@@ -163,7 +163,7 @@ class User extends BaseController
 
         $this->validation->setRules([
             'email' => ['label' => 'email', 'rules' => 'required|valid_emails|max_length[32]'],
-            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'password' => ['label' => 'password', 'rules' => 'required'],
             'con_password' => ['label' => 'con_password', 'rules' => 'required|matches[password]'],
             'status' => ['label' => 'status', 'rules' => 'required'],

@@ -103,12 +103,14 @@ class Customers extends BaseController
 
             $this->validation->setRules([
                 'mobile' => ['label' => 'Mobile', 'rules' => 'required|alpha_numeric|is_natural_no_zero|min_length[5]|max_length[12]'],
-                'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+                'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
                 'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
             ]);
             if ($this->validation->run($data) == FALSE) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             } else {
+
+
                 if ($this->customersModel->insert($data)) {
                     print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 } else {
@@ -144,7 +146,7 @@ class Customers extends BaseController
 
             $this->validation->setRules([
                 'mobile' => ['label' => 'Mobile', 'rules' => 'required|alpha_numeric|min_length[5]|max_length[12]'],
-                'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+                'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
                 'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
                 'transaction_type' => ['label' => 'transaction_type', 'rules' => 'required'],
                 'amount' => ['label' => 'Amount', 'rules' => 'required|is_natural_no_zero|alpha_numeric'],
@@ -326,7 +328,7 @@ class Customers extends BaseController
 
         $this->validation->setRules([
             'mobile' => ['label' => 'Mobile', 'rules' => 'required|alpha_numeric|min_length[5]|max_length[12]'],
-            'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
         ]);
 
@@ -365,7 +367,7 @@ class Customers extends BaseController
         $this->validation->setRules([
             'father_name' => ['label' => 'father_name', 'rules' => 'required'],
             'nid' => ['label' => 'Nid', 'rules' => 'alpha_numeric_space|max_length[32]'],
-            'mother_name' => ['label' => 'Mother Name', 'rules' => 'only_numeric_not_allow|validusername|max_length[32]'],
+            'mother_name' => ['label' => 'Mother Name', 'rules' => 'only_numeric_not_allow|max_length[60]'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {

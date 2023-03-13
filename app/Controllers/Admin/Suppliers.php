@@ -100,7 +100,7 @@ class Suppliers extends BaseController
 
         $this->validation->setRules([
             'phone' => ['label' => 'phone', 'rules' => 'required|is_natural_no_zero|min_length[5]|max_length[12]'],
-            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'address' => ['label' => 'address', 'rules' => 'required'],
         ]);
         if ($this->validation->run($data) == FALSE) {
@@ -142,7 +142,7 @@ class Suppliers extends BaseController
 
             $this->validation->setRules([
                 'phone' => ['label' => 'phone', 'rules' => 'required|is_natural_no_zero|min_length[5]|max_length[12]'],
-                'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+                'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
                 'address' => ['label' => 'address', 'rules' => 'required'],
                 'transaction_type' => ['label' => 'transaction_type', 'rules' => 'required'],
                 'amount' => ['label' => 'Amount', 'rules' => 'required|only_numeric_not_allow'],
@@ -329,7 +329,7 @@ class Suppliers extends BaseController
         $data['updatedBy'] = $userId;
 
         $this->validation->setRules([
-            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'phone' => ['label' => 'phone', 'rules' => 'required|is_natural_no_zero|min_length[5]|max_length[12]'],
             'address' => ['label' => 'Address', 'rules' => 'required|only_numeric_not_allow'],
         ]);

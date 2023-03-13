@@ -96,7 +96,7 @@ class Bank extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'account_no' => ['label' => 'account_no', 'rules' => 'required|is_natural_no_zero|max_length[20]|alpha_numeric_space'],
         ]);
 
@@ -162,7 +162,7 @@ class Bank extends BaseController
         $data['updatedBy'] = $userId;
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'account_no' => ['label' => 'account_no', 'rules' => 'required|is_natural_no_zero|max_length[20]|alpha_numeric_space'],
         ]);
 
@@ -201,7 +201,7 @@ class Bank extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'account_no' => ['label' => 'account_no', 'rules' => 'required|is_natural_no_zero|max_length[32]|alpha_numeric_space'],
             'amount' => ['label' => 'amount', 'rules' => 'required|is_natural_no_zero|max_length[32]'],
         ]);
