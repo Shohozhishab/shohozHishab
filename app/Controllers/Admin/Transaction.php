@@ -1880,7 +1880,7 @@ class Transaction extends BaseController
                                 <tr>
                                     <th>Date</th>
                                     <th>Particulars</th>
-                                    <th>Loan Provider</th>
+                                    <th>Vat register no</th>
                                     <th>Debit</th>
                                     <th>Credit</th>
                                     <th>Balance</th>
@@ -1908,7 +1908,7 @@ class Transaction extends BaseController
                                 <tr>
                                     <th>Date</th>
                                     <th>Particulars</th>
-                                    <th>Loan Provider</th>
+                                    <th>Vat register no</th>
                                     <th>Debit</th>
                                     <th>Credit</th>
                                     <th>Balance</th>

@@ -96,7 +96,7 @@ class Employee extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'salary' => ['label' => 'Salary', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
             'age' => ['label' => 'age', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
         ]);
@@ -155,7 +155,7 @@ class Employee extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'salary' => ['label' => 'Salary', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
             'age' => ['label' => 'age', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
         ]);
@@ -188,7 +188,7 @@ class Employee extends BaseController
         $data['createdDtm'] = date('Y-m-d h:i:s');
 
         $this->validation->setRules([
-            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|validusername|max_length[32]'],
+            'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'salary' => ['label' => 'Salary', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
             'age' => ['label' => 'age', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
             'amount' => ['label' => 'amount', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
