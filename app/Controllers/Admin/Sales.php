@@ -3,6 +3,7 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
+use App\Libraries\Mycart;
 use App\Libraries\Permission;
 
 
@@ -22,7 +23,7 @@ class Sales extends BaseController
         $this->validation = \Config\Services::validation();
         $this->session = \Config\Services::session();
         $this->crop = \Config\Services::image();
-        $this->cart = \Config\Services::cart();
+        $this->cart = new Mycart();
     }
 
     public function index()
