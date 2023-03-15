@@ -78,30 +78,31 @@ function goBack() {
         var salePrice = $('[name=selling_price]').val();
         var qty = $('[name=qty]').val();
 
-        var specialChars = "<>@!#$%^&*()_+[]{}?:;|'\"\\,./~`="
-        var check = function(string){
-              for(i = 0; i < specialChars.length;i++){
-                  if(string.indexOf(specialChars[i]) > -1){
-                      return true
-                  }
-              }
-              return false;
-          }
-
-        if(check($('[name=name]').val()) == false){
+        // var specialChars = "<>@!#$%^&*()_+[]{}?:;|'\"\\,./~`="
+        // var check = function(string){
+        //       for(i = 0; i < specialChars.length;i++){
+        //           if(string.indexOf(specialChars[i]) > -1){
+        //               return true
+        //           }
+        //       }
+        //       return false;
+        //   }
+        //
+        // if(check($('[name=name]').val()) == false){
             $.ajax({
                 type: "POST",
                 url: "<?php echo site_url('Admin/Purchase/addCart') ?>",
                 dataType: "text",
                 data: {subCatId: subCatId,name:name,price:price,salePrice:salePrice,qty:qty,category:category,unit:unit},
                 success: function(msg){
+                    // alert(msg);
                     $('#message').html(msg);
                     location.reload();
                 }
             });
-        }else{
-            $('#nameValid').html('Illegal characters');
-        }
+        // }else{
+        //     $('#nameValid').html('Illegal characters');
+        // }
 
           
           
@@ -165,7 +166,7 @@ function goBack() {
       // These script is for product purchase module -- End ---
     </script>
 
-    <script type="text/javascript">
+<script type="text/javascript">
       // These script is for product purchase Exixting Itame -- Start ---
       function calculateExixPrice() {
           var totalPrice = 0;
@@ -208,226 +209,229 @@ function goBack() {
     </script>
 
 
-    <script type="text/javascript">
-      //purchase check cash or bank balance (start)
-      function checkShopsBalance(cash){
+<script type="text/javascript">
+  //purchase check cash or bank balance (start)
+  function checkShopsBalance(cash){
+    $.ajax({
+      type: "POST",
+      url: "<?php echo site_url('Admin/Purchase/check_shop_balance') ?>",
+      dataType: "text",
+      data: {cash: cash},
+
+      beforeSend: function(){
+       $('#Balance_valid').css( 'color','#238A09');
+       $('#Balance_valid').html('<img src="<?php print base_url(); ?>/uploads/loading.gif" width="20" alt="loading" > Progressing...');
+      },
+      success: function(msg){
+          if (msg == 1){
+              $('#Balance_valid').html('<span style="color:green">Balance is ok</span>');
+              document.getElementById("createBtn").disabled = false;
+          }
+          if (msg == 0){
+              $('#Balance_valid').html('<span style="color:red">Balance is too low</span>');
+              document.getElementById("createBtn").disabled = true;
+          }
+
+      }
+    });
+  }
+  ////purchase check bank balance
+  function checkBankBalance(amount){
+    var bankId = $('#bank_id').val();
+    //alert(bankId);
+
+      if (bankId == 0) {
+        $('#Bank_valid').html('<span style="color:red">Please Select Bank</span>');
+        $("#bank").val('');
+      }else{
         $.ajax({
           type: "POST",
-          url: "<?php echo site_url('Admin/Purchase/check_shop_balance') ?>",
+          url: "<?php echo site_url('Admin/Purchase/check_bank_balance') ?>",
           dataType: "text",
-          data: {cash: cash},
+          data: {balance: amount,bank_id: bankId},
 
           beforeSend: function(){
-           $('#Balance_valid').css( 'color','#238A09');
-           $('#Balance_valid').html('<img src="<?php print base_url(); ?>/uploads/loading.gif" width="20" alt="loading" > Progressing...');
+           $('#Bank_valid').css( 'color','#238A09');
+           $('#Bank_valid').html('<img src="<?php print base_url(); ?>/uploads/loading.gif" width="20" alt="loading"/> Progressing...');
           },
           success: function(msg){
               if (msg == 1){
-                  $('#Balance_valid').html('<span style="color:green">Balance is ok</span>');
+                  $('#Bank_valid').html('<span style="color:green">Balance is ok</span>');
                   document.getElementById("createBtn").disabled = false;
               }
               if (msg == 0){
-                  $('#Balance_valid').html('<span style="color:red">Balance is too low</span>');
+                  $('#Bank_valid').html('<span style="color:red">Balance is too low</span>');
                   document.getElementById("createBtn").disabled = true;
               }
-
           }
         });
       }
-      ////purchase check bank balance
-      function checkBankBalance(amount){
-        var bankId = $('#bank_id').val();
-        //alert(bankId);
 
-          if (bankId == 0) {
-            $('#Bank_valid').html('<span style="color:red">Please Select Bank</span>');
-            $("#bank").val('');
-          }else{
-            $.ajax({
-              type: "POST",
-              url: "<?php echo site_url('Admin/Purchase/check_bank_balance') ?>",
-              dataType: "text",
-              data: {balance: amount,bank_id: bankId},
+  }
+  //purchase check cash or bank balance (end)
+</script>
+<script type="text/javascript">
+  //Money receipt customer select option create (start)
+  function checkCustomer(id){
+    var view ='';
+    if (id == 1) {
+       view ='<div class="form-group"><label for="varchar">Existing Customer</label><select class="form-control" name="customer_id"><option>Please Select</option><?php echo getAllListInOption('customer_id','customer_id','customer_name','customers'); ?></select></div>';
+        $("#data").html(view).show();
+    }else{
 
-              beforeSend: function(){
-               $('#Bank_valid').css( 'color','#238A09');
-               $('#Bank_valid').html('<img src="<?php print base_url(); ?>/uploads/loading.gif" width="20" alt="loading"/> Progressing...');
-              },
-              success: function(msg){
-                  if (msg == 1){
-                      $('#Bank_valid').html('<span style="color:green">Balance is ok</span>');
-                      document.getElementById("createBtn").disabled = false;
-                  }
-                  if (msg == 0){
-                      $('#Bank_valid').html('<span style="color:red">Balance is too low</span>');
-                      document.getElementById("createBtn").disabled = true;
-                  }
-              }
-            });
-          }
+      view ='<div class="form-group"><label for="varchar">New Customer</label><input type="text" class="form-control" name="name" id="name" placeholder="Name" value="" /></div>';
 
-      }
-      //purchase check cash or bank balance (end)
-    </script>
-    <script type="text/javascript">
-      //Money receipt customer select option create (start)
-      function checkCustomer(id){
-        var view ='';
-        if (id == 1) {
-           view ='<div class="form-group"><label for="varchar">Existing Customer</label><select class="form-control" name="customer_id"><option>Please Select</option><?php echo getAllListInOption('customer_id','customer_id','customer_name','customers'); ?></select></div>';
-            $("#data").html(view).show();
-        }else{
+      $("#data").html(view).show();
+    }
+  }
+   //Money receipt customer select option create (end)
+</script>
 
-          view ='<div class="form-group"><label for="varchar">New Customer</label><input type="text" class="form-control" name="name" id="name" placeholder="Name" value="" /></div>';
+<script type="text/javascript">
 
-          $("#data").html(view).show();
+  //transaction bank check (start)
+  function checkBank(id){
+    if (id == 1) {
+      var view ='<div class="form-group "><label for="varchar">Bank</label><select class="form-control input" name="bank_id" required><option value="">Please select</option><?php echo getTwoValueInOption('bank_id','bank_id','name','account_no','bank'); ?></select></div><div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" step=any class="form-control" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount" required /> </div>';
+
+      $(".databank").html(view).show();
+      $("#databankSup").html(view).show();
+      $("#databankLc").html(view).show();
+      $("#dataexpense").html(view).show();
+      $("#databankloPo").html(view).show();
+      $("#employee").html(view).show();
+      $("#vatpayId").html(view).show();
+      $("#vatpayId").html(view).show();
+    }
+
+    if (id == 3) {
+      var view2 ='<div class="form-group" ><label>Cheque</label><input type="text" class="form-control input" name="chequeNo" id="chequeNo" placeholder="Input Cheque No "></div><div class="form-group" ><label>Cheque Amount</label><input type="number" step=any onchange="cheque()" class="form-control chequeAmount input" oninput="minusValueCheck(this.value,this)" name="chequeAmount" id="chequeAmount" placeholder="Input Cheque Amount " required ><b id="cheque_valid"></b></div>';
+      $("#chaque").html(view2).show();
+      $("#databankSup").html(view2).show();
+      $("#databankloPo").html(view2).show();
+    }
+
+    if (id == 2) {
+      var view3 ='<div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" step=any class="form-control input" oninput="minusValueCheck(this.value,this)" name="amount" id="amount" placeholder="Amount" required /> </div>';
+      $(".databank").html(view3).show();
+      $("#databankSup").html(view3).show();
+      $("#databankloPo").html(view3).show();
+      $("#databankLc").html(view3).show();
+      $("#dataexpense").html(view3).show();
+      $("#employee").html(view3).show();
+      $("#vatpayId").html(view3).show();
+
+    }
+  }
+
+  function checkBank2(id){
+    if (id == 1) {
+       var view ='<div class="form-group"><label for="varchar">Bank </label><select class="form-control" name="bank_id" required><option value="">Please select</option><?php echo getTwoValueInOption('bank_id','bank_id','name','account_no','bank'); ?></select></div><div class="form-group" id="chaque"><label for="int">Amount</label><input type="number" step=any class="form-control" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount" required /> </div>';
+      $("#databankloPo").html(view).show();
+    }
+
+    if (id == 3) {
+      var view2 ='<div class="form-group" ><label>Cheque</label><input type="text" class="form-control" name="chequeNo" id="chequeNo" placeholder="Input Cheque No "></div><div class="form-group" ><label>Cheque Amount</label><input type="number" step=any onchange="cheque()" class="form-control chequeAmount" name="chequeAmount" oninput="minusValueCheck(this.value,this)" id="chequeAmount" placeholder="Input Cheque Amount " required ><b id="cheque_valid"></b></div>';
+      $("#databankloPo").html(view2).show();
+    }
+
+    if (id == 2) {
+      var view3 ='<div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" step=any class="form-control" oninput="minusValueCheck(this.value,this)" name="amount" id="amount" placeholder="Amount" required /> </div>';
+      $("#databankloPo").html(view3).show();
+    }
+  }
+ //transaction bank check (end)
+
+ //transaction account holder payment type change (start)
+ function changepaymenttype(Id)
+ {
+    if (Id == 2) {
+      var view = '<div class="form-group"><label for="payment_type">Payment Type </label><select class="form-control" onchange="checkBank(this.value)" name="payment_type" required><option value="" >Please Select</option><option value="1"  >Bank</option><option value="3"  >Chaque</option><option value="2" >Cash</option></select></div>'
+        $("#paymentloPo").html(view).show();
+        $("#paymentCus").html(view).show();
+        $("#paymentsup").html(view).show();
+    }else{
+      view ='<div class="form-group" ><label for="payment_type">Payment Type </label><select class="form-control" onchange="checkBank(this.value)" name="payment_type" required><option value="" >Please Select</option><option value="1"  >Chaque/Bank</option><option value="2" >Cash</option></select></div>';
+
+      $("#paymentloPo").html(view).show();
+      $("#paymentCus").html(view).show();
+      $("#paymentsup").html(view).show();
+    }
+ }
+ //transaction account holder payment type change (end)
+</script>
+<script type="text/javascript">
+//All ledger view script (start)
+
+  //supplier ledger view (start)
+  function supplTransView(Id){
+      $.ajax({
+        type: "POST",
+        url: "<?php echo site_url('Admin/Transaction/suppData') ?>",
+        data: {suppId: Id},
+        success: function(html){
+          $("#suppData").html(html).show();
         }
+      });
+  }
+  //supplier ledger view (end)
+
+  //customer ledger view (start)
+  function custoTranDet(Id){
+    $.ajax({
+      type: "POST",
+      url: "<?php echo site_url('Admin/Transaction/custData') ?>",
+      data: {custId: Id},
+      success: function(html){
+        $("#custData").html(html).show();
       }
-       //Money receipt customer select option create (end)
-    </script>
+    });
+  }
+  //customer ledger view (end)
 
-    <script type="text/javascript">
-
-      //transaction bank check (start)
-      function checkBank(id){
-        if (id == 1) {
-          var view ='<div class="form-group "><label for="varchar">Bank</label><select class="form-control input" name="bank_id" required><option value="">Please select</option><?php echo getTwoValueInOption('bank_id','bank_id','name','account_no','bank'); ?></select></div><div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" step=any class="form-control" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount" required /> </div>';
-
-          $(".databank").html(view).show();
-          $("#databankSup").html(view).show();
-          $("#databankLc").html(view).show();
-          $("#dataexpense").html(view).show();
-          $("#databankloPo").html(view).show();
-          $("#employee").html(view).show();
-          $("#vatpayId").html(view).show();
-          $("#vatpayId").html(view).show();
-        }
-
-        if (id == 3) {
-          var view2 ='<div class="form-group" ><label>Cheque</label><input type="text" class="form-control input" name="chequeNo" id="chequeNo" placeholder="Input Cheque No "></div><div class="form-group" ><label>Cheque Amount</label><input type="number" step=any onchange="cheque()" class="form-control chequeAmount input" oninput="minusValueCheck(this.value,this)" name="chequeAmount" id="chequeAmount" placeholder="Input Cheque Amount " required ><b id="cheque_valid"></b></div>';
-          $("#chaque").html(view2).show();
-          $("#databankSup").html(view2).show();
-        }
-
-        if (id == 2) {
-          var view3 ='<div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" step=any class="form-control input" oninput="minusValueCheck(this.value,this)" name="amount" id="amount" placeholder="Amount" required /> </div>';
-          $(".databank").html(view3).show();
-          $("#databankSup").html(view3).show();
-          $("#databankloPo").html(view3).show();
-          $("#databankLc").html(view3).show();
-          $("#dataexpense").html(view3).show();
-          $("#employee").html(view3).show();
-          $("#vatpayId").html(view3).show();
-
-        }
+  //loan provider ledger view (start)
+  function lonProvTransView(Id){
+    $.ajax({
+      type: "POST",
+      url: "<?php echo site_url('Admin/Transaction/lonProvData') ?>",
+      data: {lonProvId: Id},
+      success: function(html){
+        $("#lonProvData").html(html).show();
       }
+    });
+  }
+  //loan provider ledger view (end)
 
-      function checkBank2(id){
-        if (id == 1) {
-           var view ='<div class="form-group"><label for="varchar">Bank </label><select class="form-control" name="bank_id" required><option value="">Please select</option><?php echo getTwoValueInOption('bank_id','bank_id','name','account_no','bank'); ?></select></div><div class="form-group" id="chaque"><label for="int">Amount</label><input type="number" step=any class="form-control" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount" required /> </div>';
-          $("#databankloPo").html(view).show();
-        }
 
-        if (id == 3) {
-          var view2 ='<div class="form-group" ><label>Cheque</label><input type="text" class="form-control" name="chequeNo" id="chequeNo" placeholder="Input Cheque No "></div><div class="form-group" ><label>Cheque Amount</label><input type="number" step=any onchange="cheque()" class="form-control chequeAmount" name="chequeAmount" oninput="minusValueCheck(this.value,this)" id="chequeAmount" placeholder="Input Cheque Amount " required ><b id="cheque_valid"></b></div>';
-          $("#databankloPo").html(view2).show();
-        }
-
-        if (id == 2) {
-          var view3 ='<div class="form-group" id="chaque"><label for="int">Amount </label><input type="number" step=any class="form-control" oninput="minusValueCheck(this.value,this)" name="amount" id="amount" placeholder="Amount" required /> </div>';
-          $("#databankloPo").html(view3).show();
-        }
+  //lc ledger view (start)
+  function lcTransView(Id){
+    $.ajax({
+      type: "POST",
+      url: "<?php echo site_url('transaction/lcData') ?>",
+      data: {lcId: Id},
+      success: function(html){
+        $("#lcData").html(html).show();
       }
-     //transaction bank check (end)
+    });
+  }
+  //lc ledger view (end)
 
-     //transaction account holder payment type change (start)
-     function changepaymenttype(Id)
-     {
-        if (Id == 2) {
-          var view = '<div class="form-group"><label for="payment_type">Payment Type </label><select class="form-control" onchange="checkBank2(this.value)" name="payment_type" required><option value="" >Please Select</option><option value="1"  >Bank</option><option value="3"  >Chaque</option><option value="2" >Cash</option></select></div>'
-          $("#paymentloPo").html(view).show();
-        }else{
-          view ='<div class="form-group" id="paymentloPo"><label for="payment_type">Payment Type </label><select class="form-control" onchange="checkBank(this.value)" name="payment_type" required><option value="" >Please Select</option><option value="1"  >Chaque/Bank</option><option value="2" >Cash</option></select></div>';
 
-          $("#paymentloPo").html(view).show();
-          $("#paymentCus").html(view).show();
-          $("#paymentsup").html(view).show();
-        }
-     }
-     //transaction account holder payment type change (end)
-    </script>
-    <script type="text/javascript">
-    //All ledger view script (start)
-
-      //supplier ledger view (start)
-      function supplTransView(Id){
-          $.ajax({
-            type: "POST",
-            url: "<?php echo site_url('Admin/Transaction/suppData') ?>",
-            data: {suppId: Id},
-            success: function(html){
-              $("#suppData").html(html).show();
-            }
-          });
+  //bank ledger view (start)
+  function bankTransView(Id){
+    $.ajax({
+      type: "POST",
+      url: "<?php echo site_url('Admin/Transaction/bankData') ?>",
+      data: {bankId: Id},
+      success: function(html){
+        $("#bankData").html(html).show();
       }
-      //supplier ledger view (end)
+    });
+  }
+  //bank ledger view (end)
 
-      //customer ledger view (start)
-      function custoTranDet(Id){
-        $.ajax({
-          type: "POST",
-          url: "<?php echo site_url('Admin/Transaction/custData') ?>",
-          data: {custId: Id},
-          success: function(html){
-            $("#custData").html(html).show();
-          }
-        });
-      }
-      //customer ledger view (end)
-
-      //loan provider ledger view (start)
-      function lonProvTransView(Id){
-        $.ajax({
-          type: "POST",
-          url: "<?php echo site_url('Admin/Transaction/lonProvData') ?>",
-          data: {lonProvId: Id},
-          success: function(html){
-            $("#lonProvData").html(html).show();
-          }
-        });
-      }
-      //loan provider ledger view (end)
-
-
-      //lc ledger view (start)
-      function lcTransView(Id){
-        $.ajax({
-          type: "POST",
-          url: "<?php echo site_url('transaction/lcData') ?>",
-          data: {lcId: Id},
-          success: function(html){
-            $("#lcData").html(html).show();
-          }
-        });
-      }
-      //lc ledger view (end)
-
-
-      //bank ledger view (start)
-      function bankTransView(Id){
-        $.ajax({
-          type: "POST",
-          url: "<?php echo site_url('Admin/Transaction/bankData') ?>",
-          data: {bankId: Id},
-          success: function(html){
-            $("#bankData").html(html).show();
-          }
-        });
-      }
-      //bank ledger view (end)
-
-      //All ledger view script (end)
-    </script>
+  //All ledger view script (end)
+</script>
 
   <script type="text/javascript">
     //salse moduels search product (start)

@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use App\Libraries\Mycart;
 
 
 class Purchase extends BaseController
@@ -22,7 +23,8 @@ class Purchase extends BaseController
         $this->validation = \Config\Services::validation();
         $this->session = \Config\Services::session();
         $this->crop = \Config\Services::image();
-        $this->cart = \Config\Services::cart();
+//        $this->cart = \Config\Services::cart();
+        $this->cart = new Mycart();
     }
 
     public function index()
@@ -556,7 +558,7 @@ class Purchase extends BaseController
         $this->validation->setRules([
             'subCatId' => ['label' => 'subCatId', 'rules' => 'required'],
             'category' => ['label' => 'category', 'rules' => 'required'],
-            'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow'],
+            'name' => ['label' => 'name', 'rules' => 'required'],
             'unit' => ['label' => 'unit', 'rules' => 'required'],
             'price' => ['label' => 'price', 'rules' => 'required'],
             'salePrice' => ['label' => 'salePrice', 'rules' => 'required'],
@@ -582,6 +584,7 @@ class Purchase extends BaseController
 
                 $this->cart->insert($data2);
                 $this->session->set('cartType', 'purchase');
+
             }else{
                  print '<div class="alert alert-danger alert-dismissible" role="alert">Enter a valid quantity! <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }

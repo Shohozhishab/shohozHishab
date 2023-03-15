@@ -138,8 +138,8 @@ class Transaction extends BaseController
         $chequeAmount = $this->request->getPost('chequeAmount');
 
 
-        $custRestBalan = $custBalance - $amount;
-        $shopRestBalan = $shopsBalance + $amount;
+
+
 
         if ($amount < 0) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">Please enter valid amount<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
@@ -317,6 +317,8 @@ class Transaction extends BaseController
                     }
 
                     if ($custBalance >= $amount) {
+                        $custRestBalan = $custBalance - $amount;
+                        $shopRestBalan = $shopsBalance + $amount;
 
                         DB()->transStart();
                         //insert Transaction in transaction table (start)
@@ -521,13 +523,14 @@ class Transaction extends BaseController
             die();
         }
 
-        $restBalance = $supplierBalance + $amount;
-        $shopUpdateBalance = $shopBalance - $amount;
+
 
 
         $shopCheck = check_shop('suppliers', 'supplier_id', $supplierId);
         if ($shopCheck == 1) {
             if ($availableBalance == true) {
+                $restBalance = $supplierBalance + $amount;
+                $shopUpdateBalance = $shopBalance - $amount;
 
                 DB()->transStart();
 
@@ -862,11 +865,11 @@ class Transaction extends BaseController
             die();
         }
 
-        $restBalance = $loanProBalance + $amount;
-        $restBalanceDr = $loanProBalance - $amount;
 
-        $shopUpdateBalance = $shopBalance - $amount;
-        $shopUpdateBalanceCr = $shopBalance + $amount;
+
+
+
+
 
         $shopCheck = check_shop('loan_provider', 'loan_pro_id', $loanProId);
         if ($shopCheck == 1) {
@@ -893,6 +896,8 @@ class Transaction extends BaseController
 
                 //Cr.
                 if ($trangactionType == 2) {
+                    $restBalanceDr = $loanProBalance - $amount;
+                    $shopUpdateBalanceCr = $shopBalance + $amount;
                     DB()->transStart();
 
                     //insert Transaction table
@@ -988,7 +993,8 @@ class Transaction extends BaseController
             }
             //Dr.
             if ($trangactionType == 1) {
-
+                $restBalance = $loanProBalance + $amount;
+                $shopUpdateBalance = $shopBalance - $amount;
                 if ($availableBalance == true) {
                     DB()->transStart();
 
