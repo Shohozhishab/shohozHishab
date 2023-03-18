@@ -374,7 +374,7 @@ class Yearly_closing extends BaseController
                 foreach($row as $key => $val){
                     $tableIn->set($key, $val);
                 }
-                $tableIn->insert($table);
+                $tableIn->insert();
             }
         }
     }
