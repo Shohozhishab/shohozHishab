@@ -18,6 +18,11 @@ defined('APP_NAMESPACE') || define('APP_NAMESPACE', 'App');
 //server type change e.g : 'local', 'shared', 'dedicated'
 defined('serverType') || define('serverType', 'local');
 
+//Set only Backup Database Prefix. Don't need to create table if it is local or dedicated server.
+//Set Backup Database Prefix after creating database if it is at shared server.
+defined('BACKUP_DB_PREFIX') || define('BACKUP_DB_PREFIX', 'shohoz_backup_');
+
+// Running Software Version
 defined('accounting_version') || define('accounting_version', '3.0.0');
 
 /*

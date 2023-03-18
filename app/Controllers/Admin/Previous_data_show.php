@@ -50,7 +50,7 @@ class Previous_data_show extends BaseController
         $sch_id = $this->session->shopId;
 
         $year = $this->request->getPost('year');
-        $newDb = 'shohoz_backup_' . $year;
+        $newDb = BACKUP_DB_PREFIX . $year;
 
         $newdbExist = DB()->query("SHOW DATABASES LIKE '".$newDb."'")->getNumRows();
 
