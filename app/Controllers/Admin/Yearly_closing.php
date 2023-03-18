@@ -44,9 +44,9 @@ class Yearly_closing extends BaseController
     }
 
     public function server(){
-        $year = date("Y");
-        $db = \Config\Database::connect('custom');
-        $newDb = $db->database;
+//        $year = date("Y");
+//        $db = \Config\Database::connect('custom');
+        $newDb = BACKUP_DB_PREFIX.date("Y");
         DB()->transStart();
             $this->create_product_table_backup($newDb);
             $this->create_admin_table_backup($newDb);
@@ -122,7 +122,7 @@ class Yearly_closing extends BaseController
         DB()->transStart();
 
 //            $newDb = 'shohoz_hishab_backup_'.date('Y');
-            $newDb = 'shohoz_backup_'.date('Y');
+            $newDb = BACKUP_DB_PREFIX.date('Y');
             $this->forge->createDatabase($newDb,true);
 
 
@@ -207,9 +207,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.bank';
         $tablename = $newDb.'.bank';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'bank';
         foreach ($data as $row){
             $check = $this->check_data_exists_in_table($table,'bank_id',$row->bank_id);
@@ -233,9 +234,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.bank_deposit';
         $tablename = $newDb.'.bank_deposit';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'bank_deposit';
         foreach ($data as $row){
             $check = $this->check_data_exists_in_table($table,'dep_id',$row->dep_id);
@@ -258,9 +260,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.bank_withdraw';
         $tablename = $newDb.'.bank_withdraw';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'bank_withdraw';
         foreach ($data as $row){
             $tableIn = DB()->table('bank_withdraw');
@@ -285,9 +288,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.admin';
         $tablename = $newDb.'.admin';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'admin';
         foreach ($data as $row){
             $tableIn = DB()->table('admin');
@@ -311,9 +315,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.products';
         $tablename = $newDb.'.products';
 
+        DB()->query('use '.$newDb);
+
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
         $table = 'products';
         foreach ($data as $row){
             $tableIn = DB()->table('products');
@@ -337,9 +342,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.brand';
         $tablename = $newDb.'.brand';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'brand';
         foreach ($data as $row){
             $tableIn = DB()->table('brand');
@@ -363,9 +369,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.chaque';
         $tablename = $newDb.'.chaque';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'chaque';
         foreach ($data as $row){
             $tableIn = DB()->table('chaque');
@@ -389,9 +396,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.customers';
         $tablename = $newDb.'.customers';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'customers';
         foreach ($data as $row){
             $tableIn = DB()->table('customers');
@@ -415,9 +423,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.customer_type';
         $tablename = $newDb.'.customer_type';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'customer_type';
         foreach ($data as $row){
             $tableIn = DB()->table('customer_type');
@@ -441,9 +450,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.employee';
         $tablename = $newDb.'.employee';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'employee';
         foreach ($data as $row){
             $tableIn = DB()->table('employee');
@@ -467,9 +477,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.gen_settings';
         $tablename = $newDb.'.gen_settings';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'gen_settings';
         foreach ($data as $row){
             $tableIn = DB()->table('gen_settings');
@@ -493,9 +504,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.gen_settings_super';
         $tablename = $newDb.'.gen_settings_super';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'gen_settings_super';
         foreach ($data as $row){
             $tableIn = DB()->table('gen_settings_super');
@@ -522,9 +534,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.invoice';
         $tablename = $newDb.'.invoice';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'invoice';
         foreach ($data as $row){
             $tableIn = DB()->table('invoice');
@@ -548,9 +561,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.invoice_item';
         $tablename = $newDb.'.invoice_item';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'invoice_item';
         foreach ($data as $row){
             $tableIn = DB()->table('invoice_item');
@@ -574,9 +588,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger';
         $tablename = $newDb.'.ledger';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger');
@@ -600,9 +615,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_bank';
         $tablename = $newDb.'.ledger_bank';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_bank';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_bank');
@@ -626,9 +642,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_employee';
         $tablename = $newDb.'.ledger_employee';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_employee';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_employee');
@@ -652,9 +669,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_expense';
         $tablename = $newDb.'.ledger_expense';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_expense';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_expense');
@@ -678,9 +696,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_loan';
         $tablename = $newDb.'.ledger_loan';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_loan';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_loan');
@@ -704,9 +723,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_nagodan';
         $tablename = $newDb.'.ledger_nagodan';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_nagodan';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_nagodan');
@@ -730,9 +750,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_other_sales';
         $tablename = $newDb.'.ledger_other_sales';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_other_sales';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_other_sales');
@@ -756,9 +777,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_suppliers';
         $tablename = $newDb.'.ledger_suppliers';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_suppliers';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_suppliers');
@@ -782,9 +804,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_vat';
         $tablename = $newDb.'.ledger_vat';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_vat';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_vat');
@@ -808,9 +831,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.license';
         $tablename = $newDb.'.license';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'license';
         foreach ($data as $row){
             $tableIn = DB()->table('license');
@@ -834,9 +858,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.loan_provider';
         $tablename = $newDb.'.loan_provider';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'loan_provider';
         foreach ($data as $row){
             $tableIn = DB()->table('loan_provider');
@@ -860,9 +885,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.money_receipt';
         $tablename = $newDb.'.money_receipt';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'money_receipt';
         foreach ($data as $row){
             $tableIn = DB()->table('money_receipt');
@@ -886,9 +912,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.payment_type';
         $tablename = $newDb.'.payment_type';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'payment_type';
         foreach ($data as $row){
             $tableIn = DB()->table('payment_type');
@@ -912,9 +939,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.product_category';
         $tablename = $newDb.'.product_category';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'product_category';
         foreach ($data as $row){
             $tableIn = DB()->table('product_category');
@@ -938,9 +966,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.purchase';
         $tablename = $newDb.'.purchase';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'purchase';
         foreach ($data as $row){
             $tableIn = DB()->table('purchase');
@@ -964,9 +993,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.purchase_item';
         $tablename = $newDb.'.purchase_item';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'purchase_item';
         foreach ($data as $row){
             $tableIn = DB()->table('purchase_item');
@@ -990,9 +1020,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.return_purchase';
         $tablename = $newDb.'.return_purchase';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'return_purchase';
         foreach ($data as $row){
             $tableIn = DB()->table('return_purchase');
@@ -1016,9 +1047,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.return_purchase_item';
         $tablename = $newDb.'.return_purchase_item';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'return_purchase_item';
         foreach ($data as $row){
             $tableIn = DB()->table('return_purchase_item');
@@ -1042,9 +1074,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.return_sale';
         $tablename = $newDb.'.return_sale';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'return_sale';
         foreach ($data as $row){
             $tableIn = DB()->table('return_sale');
@@ -1068,9 +1101,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.return_sale_item';
         $tablename = $newDb.'.return_sale_item';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'return_sale_item';
         foreach ($data as $row){
             $tableIn = DB()->table('return_sale_item');
@@ -1094,9 +1128,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.roles';
         $tablename = $newDb.'.roles';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'roles';
         foreach ($data as $row){
             $tableIn = DB()->table('roles');
@@ -1120,9 +1155,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.shops';
         $tablename = $newDb.'.shops';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'shops';
         foreach ($data as $row){
             $tableIn = DB()->table('shops');
@@ -1146,9 +1182,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.sales';
         $tablename = $newDb.'.sales';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'sales';
         foreach ($data as $row){
             $tableIn = DB()->table('sales');
@@ -1173,9 +1210,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_purchase';
         $tablename = $newDb.'.ledger_purchase';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_purchase';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_purchase');
@@ -1200,9 +1238,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_sales';
         $tablename = $newDb.'.ledger_sales';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_sales';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_sales');
@@ -1226,9 +1265,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_capital';
         $tablename = $newDb.'.ledger_capital';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_capital';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_capital');
@@ -1252,9 +1292,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_profit';
         $tablename = $newDb.'.ledger_profit';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_profit';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_profit');
@@ -1278,9 +1319,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_stock';
         $tablename = $newDb.'.ledger_stock';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_stock';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_stock');
@@ -1304,9 +1346,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.ledger_discount';
         $tablename = $newDb.'.ledger_discount';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'ledger_discount';
         foreach ($data as $row){
             $tableIn = DB()->table('ledger_discount');
@@ -1331,9 +1374,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.stores';
         $tablename = $newDb.'.stores';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'stores';
         foreach ($data as $row){
             $tableIn = DB()->table('stores');
@@ -1357,9 +1401,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.suppliers';
         $tablename = $newDb.'.suppliers';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'suppliers';
         foreach ($data as $row){
             $tableIn = DB()->table('suppliers');
@@ -1383,9 +1428,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.transaction';
         $tablename = $newDb.'.transaction';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'transaction';
         foreach ($data as $row){
             $tableIn = DB()->table('transaction');
@@ -1409,9 +1455,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.users';
         $tablename = $newDb.'.users';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'users';
         foreach ($data as $row){
             $tableIn = DB()->table('users');
@@ -1435,9 +1482,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.vat_register';
         $tablename = $newDb.'.vat_register';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'vat_register';
         foreach ($data as $row){
             $tableIn = DB()->table('vat_register');
@@ -1461,9 +1509,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.warranty_manage';
         $tablename = $newDb.'.warranty_manage';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'warranty_manage';
         foreach ($data as $row){
             $tableIn = DB()->table('warranty_manage');
@@ -1487,9 +1536,10 @@ class Yearly_closing extends BaseController
         $mastertable = $database.'.package';
         $tablename = $newDb.'.package';
 
+        DB()->query('use '.$newDb);
         DB()->query("CREATE TABLE IF NOT EXISTS $tablename LIKE $mastertable");
 
-        DB()->query('use '.$newDb);
+
         $table = 'package';
         foreach ($data as $row){
             $tableIn = DB()->table('package');
