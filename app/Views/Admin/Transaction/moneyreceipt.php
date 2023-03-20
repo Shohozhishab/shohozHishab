@@ -54,7 +54,7 @@
         <div class="row">
             <div class="col-sm-12 " style="padding: 10px; border:1px dashed #D0D3D8;">
                 <div class="col-sm-12" style="padding: 10px;">
-                    <b>Received Whith thanks from :</b> <span style=" border-bottom:2px dashed #D0D3D8; "> <?php $cusId = get_data_by_id('customer_id','transaction','trans_id',$transactionId); echo get_data_by_id('customer_name','customers','customer_id',$cusId);?></span>
+                    <b>Received From :</b> <span style=" border-bottom:2px dashed #D0D3D8; "> <?php $cusId = get_data_by_id('customer_id','transaction','trans_id',$transactionId); echo get_data_by_id('customer_name','customers','customer_id',$cusId);?></span>
                 </div>
 
                 <div class="col-sm-8" style="padding: 10px;">
@@ -76,7 +76,7 @@
                         <td><b>Total Amount:</b> <span style=" border-bottom:2px dashed #D0D3D8; "><?php echo showWithCurrencySymbol(get_data_by_id('amount','transaction','trans_id',$transactionId));?></span></td>
                     </tr>
                     <tr>
-                        <td><b>Amount In Word:</b>  <span style=" border-bottom:2px dashed #D0D3D8; "><?php $bal = get_data_by_id('amount','transaction','trans_id',$transactionId); echo numberTowords($bal);?> Tk.</span></td>
+                        <td><b>Amount In Word:</b>  <span style=" border-bottom:2px dashed #D0D3D8; text-transform: capitalize; "><?php $bal = get_data_by_id('amount','transaction','trans_id',$transactionId); echo numberTowords($bal);?> Tk.</span></td>
                     </tr>
 
 
