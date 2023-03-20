@@ -209,8 +209,9 @@ class Bank extends BaseController
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
-            if (is_numeric($data['name']) != 1) {
 
+            $accCheck = is_unique_bank('bank', 'account_no', $data['account_no'],'name',$data['name']);
+            if ($accCheck == true) {
                 DB()->transStart();
 
                 $data = array(
@@ -269,7 +270,7 @@ class Bank extends BaseController
 
                 DB()->transComplete();
             } else {
-                print '<div class="alert alert-danger alert-dismissible" role="alert">Name field value not only number!  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-danger alert-dismissible" role="alert"> Account on already exists <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
 
         }

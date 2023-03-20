@@ -127,7 +127,7 @@ class Suppliers extends BaseController
         $userId = $this->session->userId;
 
         $mobile = $this->request->getPost('mobile');
-        $is_unique = is_unique('customers', 'mobile', $mobile);
+        $is_unique = is_unique('suppliers','phone',$mobile);
         if ($is_unique == true) {
             $amount = $this->request->getPost('amount');
             $transaction_type = $this->request->getPost('transaction_type');
@@ -145,7 +145,7 @@ class Suppliers extends BaseController
                 'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
                 'address' => ['label' => 'address', 'rules' => 'required'],
                 'transaction_type' => ['label' => 'transaction_type', 'rules' => 'required'],
-                'amount' => ['label' => 'Amount', 'rules' => 'required|only_numeric_not_allow'],
+                'amount' => ['label' => 'Amount', 'rules' => 'required'],
             ]);
             if ($this->validation->run($data) == FALSE) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';

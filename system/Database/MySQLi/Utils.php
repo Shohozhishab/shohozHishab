@@ -154,7 +154,7 @@ class Utils extends BaseUtils
 					else
 					{
 						// escape the data if it's not an integer
-						$val_str .= ($is_int[$i] === FALSE) ? $db->protectIdentifiers($v) : $v;
+						$val_str .= ($is_int[$i] === FALSE) ? $db->protectIdentifiers("'".$v."'") : "'".$v."'";
 					}
 
 					// Append a comma
