@@ -92,11 +92,10 @@ class Sales extends BaseController
         $keyWord = $this->request->getPost("keyWord");
 
         $proTable = DB()->table('products');
-        $data = $proTable->where("sch_id", $shopId)->where("quantity >", 0)->like('name',$keyWord)->orLike('prod_id',$keyWord)->get()->getResult();
+        $whereLike = "(`name` LIKE '%{$keyWord}%' ESCAPE '!' OR  `prod_id` LIKE '%{$keyWord}%' ESCAPE '!')";
+        $data = $proTable->where("sch_id", $shopId)->where("quantity >", 0)->where($whereLike)->get()->getResult();
 
 
-
-        // print $this->db->last_query();
         $view = '';
         foreach ($data as $sval) {
             $image = ($sval->picture == NULL)? 'no_image.jpg': $sval->picture;
