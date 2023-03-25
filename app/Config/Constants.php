@@ -23,7 +23,7 @@ defined('serverType') || define('serverType', 'local');
 defined('BACKUP_DB_PREFIX') || define('BACKUP_DB_PREFIX', 'shohoz_backup_');
 
 // Running Software Version
-defined('accounting_version') || define('accounting_version', '3.0.0');
+defined('accounting_version') || define('accounting_version', '3.2.0');
 
 /*
  | --------------------------------------------------------------------------
