@@ -1,2 +1,5 @@
 /access.log
 /error.log
+/vendor
+/composer.lock
+/SECURITY.md
