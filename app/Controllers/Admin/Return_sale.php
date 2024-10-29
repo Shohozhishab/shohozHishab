@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Return_sale extends BaseController
@@ -21,93 +22,110 @@ class Return_sale extends BaseController
         $this->validation = \Config\Services::validation();
         $this->session = \Config\Services::session();
         $this->crop = \Config\Services::image();
-//        $this->request = \Config\Services::request();
     }
 
+    /**
+     * @description This method provides return sale view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $return_saleTable = DB()->table('return_sale');
-            $data['return_sale_data'] = $return_saleTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['return_sale_data'] = $return_saleTable->where('sch_id', $shopId)->where('deleted IS NULL')->get()->getResult();
 
-            $data['menu'] = view('Admin/menu_sales',$data);
+            $data['menu'] = view('Admin/menu_sales', $data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
-            echo view('Admin/Return_sale/list',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
+                echo view('Admin/Return_sale/list', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
 
-    public function invoice_search(){
+    /**
+     * @description This method invoice search
+     * @return void
+     */
+    public function invoice_search()
+    {
 
-            $shopId = $this->session->shopId;
-            $invoiceId = $this->request->getPost('invoiceId');
+        $shopId = $this->session->shopId;
+        $invoiceId = $this->request->getPost('invoiceId');
 
-            $invoiceTable = DB()->table('invoice');
-            $data['invoice_data'] = $invoiceTable->where('sch_id',$shopId)->where('invoice_id',$invoiceId)->get()->getResult();
+        $invoiceTable = DB()->table('invoice');
+        $data['invoice_data'] = $invoiceTable->where('sch_id', $shopId)->where('invoice_id', $invoiceId)->get()->getResult();
 
-//            print $invoiceId;
-//            die();
-            $data['menu'] = view('Admin/menu_sales',$data);
-            echo view('Admin/header');
-            echo view('Admin/sidebar');
-            echo view('Admin/Return_sale/search',$data);
-            echo view('Admin/footer');
+        $data['menu'] = view('Admin/menu_sales', $data);
+        echo view('Admin/header');
+        echo view('Admin/sidebar');
+        echo view('Admin/Return_sale/search', $data);
+        echo view('Admin/footer');
     }
 
-    public function return($id){
+    /**
+     * @description This method provides return view
+     * @param int $id
+     * @return RedirectResponse|void
+     */
+    public function return($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
 
             $invoice_itemTab = DB()->table('invoice_item');
-            $data['invoice_item'] = $invoice_itemTab->where('invoice_id',$id)->where('sch_id',$shopId)->get()->getResult();
+            $data['invoice_item'] = $invoice_itemTab->where('invoice_id', $id)->where('sch_id', $shopId)->get()->getResult();
 
             $invoiceTab = DB()->table('invoice');
-            $data['invoice'] =$invoiceTab->where('invoice_id',$id)->where('sch_id',$shopId)->get()->getResult();
+            $data['invoice'] = $invoiceTab->where('invoice_id', $id)->where('sch_id', $shopId)->get()->getResult();
 
 
             $data['action'] = site_url('Admin/Return_sale/create_action');
             $data['invoiceId'] = $id;
 
 
-            $data['menu'] = view('Admin/menu_sales',$data);
+            $data['menu'] = view('Admin/menu_sales', $data);
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
             if ($data['create'] == 1) {
-                echo view('Admin/Return_sale/return',$data);
-            }else {
+                echo view('Admin/Return_sale/return', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
 
-    public function create_action(){
+    /**
+     * @description This method store return sale
+     * @return RedirectResponse
+     */
+    public function create_action()
+    {
 
         $userId = $this->session->userId;
         $shopId = $this->session->shopId;
@@ -132,24 +150,24 @@ class Return_sale extends BaseController
         $bankId = $this->request->getPost('bank_id');
 
         $dueAmount = $this->request->getPost('due');
-        $totalVat = (empty($this->request->getPost('vatAmount')))?0:$this->request->getPost('vatAmount');
+        $totalVat = (empty($this->request->getPost('vatAmount'))) ? 0 : $this->request->getPost('vatAmount');
 
         // If customer name of Id not selected (start)
         if (empty($customerName) && empty($customerId)) {
-            return redirect()->to(site_url('Admin/Return_sale/return/'. $InvId));
+            return redirect()->to(site_url('Admin/Return_sale/return/' . $InvId));
         }
         // If customer name of Id not selected (End)
 
         if (empty($amount)) {
             $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">Please select any product <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-            return redirect()->to(site_url('Admin/Return_sale/return/'. $InvId));
+            return redirect()->to(site_url('Admin/Return_sale/return/' . $InvId));
         }
 
         // Validation for the new customer. New customer should only pay through cash and full payment. Other payment will not exeute. (Start)
         if (!empty($customerName)) {
             if ($dueAmount != 0) {
                 $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">Please clear due<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-                return redirect()->to(site_url('Admin/Return_sale/return/'. $InvId));
+                return redirect()->to(site_url('Admin/Return_sale/return/' . $InvId));
             }
         }
         // Validation for the new customer. New customer should only pay through cash and full payment. Other payment will not exeute. (End)
@@ -157,7 +175,7 @@ class Return_sale extends BaseController
 
         if (($dueAmount < 0)) {
             $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">Please valid input due<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-            return redirect()->to(site_url('Admin/Return_sale/return/'. $InvId));
+            return redirect()->to(site_url('Admin/Return_sale/return/' . $InvId));
         }
 
         DB()->transStart();
@@ -499,13 +517,6 @@ class Return_sale extends BaseController
         return redirect()->to(site_url('Admin/Return_sale/'));
 
     }
-
-
-
-
-
-
-
 
 
 }

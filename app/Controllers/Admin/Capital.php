@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\ShopsModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Capital extends BaseController
@@ -27,6 +28,10 @@ class Capital extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -45,7 +50,7 @@ class Capital extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Capital/list', $data);
             } else {
                 echo view('no_permission');
@@ -54,7 +59,12 @@ class Capital extends BaseController
         }
     }
 
-    public function deposit(){
+    /**
+     * @description This method store Capital
+     * @return void
+     */
+    public function deposit()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -71,7 +81,7 @@ class Capital extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
+        } else {
             DB()->transStart();
 
             $particulars = $this->request->getPost('particulars');
@@ -132,13 +142,6 @@ class Capital extends BaseController
             DB()->transComplete();
         }
     }
-
-
-
-
-
-
-
 
 
 }

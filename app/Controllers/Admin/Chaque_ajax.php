@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Chaque_ajax extends BaseController
@@ -24,6 +25,10 @@ class Chaque_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -34,7 +39,7 @@ class Chaque_ajax extends BaseController
             $shopId = $this->session->shopId;
 
             $chaqueTable = DB()->table('chaque');
-            $data['chaque'] = $chaqueTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['chaque'] = $chaqueTable->where('sch_id', $shopId)->where('deleted IS NULL')->get()->getResult();
 
 
             $data['menu'] = view('Admin/menu_bank');
@@ -44,20 +49,13 @@ class Chaque_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Chaque/list', $data);
             } else {
                 echo view('no_permission');
             }
         }
     }
-
-
-
-
-
-
-
 
 
 }

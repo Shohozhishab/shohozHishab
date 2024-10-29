@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\Customer_typeModel;
 use App\Models\CustomersModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Customers extends BaseController
@@ -29,6 +30,10 @@ class Customers extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -57,6 +62,10 @@ class Customers extends BaseController
         }
     }
 
+    /**
+     * @description This method provides create view
+     * @return RedirectResponse|void
+     */
     public function create()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -86,6 +95,11 @@ class Customers extends BaseController
         }
     }
 
+    /**
+     * @description This method store customer
+     * @return void
+     * @throws \ReflectionException
+     */
     public function create_action()
     {
         $shopId = $this->session->shopId;
@@ -125,6 +139,11 @@ class Customers extends BaseController
 
     }
 
+    /**
+     * @description This method store existing customer
+     * @return void
+     * @throws \ReflectionException
+     */
     public function existing_create_action()
     {
         $shopId = $this->session->shopId;
@@ -285,7 +304,11 @@ class Customers extends BaseController
 
     }
 
-
+    /**
+     * @description This method provides update view
+     * @param $id
+     * @return RedirectResponse|void
+     */
     public function update($id)
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -314,6 +337,11 @@ class Customers extends BaseController
         }
     }
 
+    /**
+     * @description This method update general customer
+     * @return void
+     * @throws \ReflectionException
+     */
     public function general_update()
     {
         $shopId = $this->session->shopId;
@@ -335,7 +363,7 @@ class Customers extends BaseController
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
-            $is_unique = is_unique_update('customers', 'mobile', $data['mobile'],'customer_id',$data['customer_id']);
+            $is_unique = is_unique_update('customers', 'mobile', $data['mobile'], 'customer_id', $data['customer_id']);
             if ($is_unique == true) {
 
                 if ($this->customersModel->update($data['customer_id'], $data)) {
@@ -350,6 +378,11 @@ class Customers extends BaseController
         }
     }
 
+    /**
+     * @description This method update personal customer
+     * @return void
+     * @throws \ReflectionException
+     */
     public function personal_update()
     {
         $shopId = $this->session->shopId;
@@ -383,6 +416,10 @@ class Customers extends BaseController
         }
     }
 
+    /**
+     * @description This method update photo customer
+     * @return void
+     */
     public function photo_update()
     {
         $shopId = $this->session->shopId;
@@ -425,6 +462,11 @@ class Customers extends BaseController
 
     }
 
+    /**
+     * @description This method transaction
+     * @param $id
+     * @return RedirectResponse|void
+     */
     public function transaction($id)
     {
         $isLoggedIn = $this->session->isLoggedIn;

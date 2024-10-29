@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\ShopsModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Capital_ajax extends BaseController
@@ -27,6 +28,10 @@ class Capital_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -43,20 +48,13 @@ class Capital_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Capital/list', $data);
             } else {
                 echo view('no_permission');
             }
         }
     }
-
-
-
-
-
-
-
 
 
 }

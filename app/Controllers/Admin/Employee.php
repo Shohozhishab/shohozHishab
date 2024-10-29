@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\EmployeeModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Employee extends BaseController
@@ -27,6 +28,10 @@ class Employee extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -35,7 +40,7 @@ class Employee extends BaseController
             return redirect()->to(site_url('Admin/login'));
         } else {
             $shopId = $this->session->shopId;
-            $data['employee_data'] = $this->employeeModel->where('sch_id',$shopId)->where('deleted IS NULL')->orderBy('name','ASC')->get()->getResult();
+            $data['employee_data'] = $this->employeeModel->where('sch_id', $shopId)->where('deleted IS NULL')->orderBy('name', 'ASC')->get()->getResult();
 
 
             // All Permissions
@@ -46,7 +51,7 @@ class Employee extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1){
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Employee/list', $data);
             } else {
                 echo view('no_permission');
@@ -55,6 +60,10 @@ class Employee extends BaseController
         }
     }
 
+    /**
+     * @description This method provides create view
+     * @return RedirectResponse|void
+     */
     public function create()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -75,7 +84,7 @@ class Employee extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
                 echo view('Admin/Employee/create', $data);
             } else {
                 echo view('no_permission');
@@ -84,7 +93,13 @@ class Employee extends BaseController
         }
     }
 
-    public function create_action(){
+    /**
+     * @description This method store employee
+     * @return void
+     * @throws \ReflectionException
+     */
+    public function create_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -103,17 +118,23 @@ class Employee extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
+        } else {
 
-            if ($this->employeeModel->insert($data)){
+            if ($this->employeeModel->insert($data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
     }
 
-    public function update($id){
+    /**
+     * @description This method provides update view
+     * @param $id
+     * @return RedirectResponse|void
+     */
+    public function update($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
@@ -121,7 +142,7 @@ class Employee extends BaseController
         } else {
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Employee/update_action');
-            $data['employee_data'] = $this->employeeModel->where('employee_id',$id)->get()->getRow();
+            $data['employee_data'] = $this->employeeModel->where('employee_id', $id)->get()->getRow();
 
 
             // All Permissions
@@ -132,7 +153,7 @@ class Employee extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['update'] == 1) {
+            if (isset($data['mod_access']) and $data['update'] == 1) {
                 echo view('Admin/Employee/update', $data);
             } else {
                 echo view('no_permission');
@@ -141,7 +162,13 @@ class Employee extends BaseController
         }
     }
 
-    public function update_action(){
+    /**
+     * @description This method update employee
+     * @return void
+     * @throws \ReflectionException
+     */
+    public function update_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -162,17 +189,23 @@ class Employee extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
+        } else {
 
-            if ($this->employeeModel->update($data['employee_id'],$data)){
+            if ($this->employeeModel->update($data['employee_id'], $data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
     }
 
-    public function existing_create_action(){
+    /**
+     * @description This method store existing employee
+     * @return void
+     * @throws \ReflectionException
+     */
+    public function existing_create_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -196,7 +229,7 @@ class Employee extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
+        } else {
             DB()->transStart();
 
             $data = array(
@@ -258,9 +291,6 @@ class Employee extends BaseController
 
         }
     }
-
-
-
 
 
 }

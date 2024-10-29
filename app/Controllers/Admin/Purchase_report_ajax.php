@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Purchase_report_ajax extends BaseController
@@ -24,6 +25,10 @@ class Purchase_report_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides purchase report view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -35,17 +40,17 @@ class Purchase_report_ajax extends BaseController
 
             //all suppliers purchase total amount show (start)
             $suppliersTab = DB()->table('suppliers');
-            $suppliers = $suppliersTab->where('sch_id',$shopId)->get()->getResult();
+            $suppliers = $suppliersTab->where('sch_id', $shopId)->get()->getResult();
             //all suppliers purchase total amount show (start)
 
             $purchase = array();
             //Purchase item show list (start)
             $i = 0;
             $purchaseTab = DB()->table('purchase');
-            $purchaseId = $purchaseTab->where('sch_id',$shopId)->get()->getResult();
+            $purchaseId = $purchaseTab->where('sch_id', $shopId)->get()->getResult();
             foreach ($purchaseId as $value) {
                 $purchase_itemTab = DB()->table('purchase_item');
-                $query = $purchase_itemTab->where('purchase_id',$value->purchase_id)->orderBy('purchase_item_id', 'DESC')->limit('10')->get()->getResult();
+                $query = $purchase_itemTab->where('purchase_id', $value->purchase_id)->orderBy('purchase_item_id', 'DESC')->limit('10')->get()->getResult();
                 $purchase[$i] = $query;
                 $i++;
             }
@@ -58,7 +63,6 @@ class Purchase_report_ajax extends BaseController
             );
 
 
-
             $data['menu'] = view('Admin/menu_report');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
@@ -66,20 +70,13 @@ class Purchase_report_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1){
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Purchase_report/list', $data);
             } else {
                 echo view('no_permission');
             }
         }
     }
-
-
-
-
-
-
-
 
 
 }

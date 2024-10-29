@@ -1,11 +1,13 @@
 <?php
 
 namespace App\Controllers\Admin;
+
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\CustomersModel;
 use App\Models\Loan_providerModel;
 use App\Models\SuppliersModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Closing extends BaseController
@@ -34,6 +36,10 @@ class Closing extends BaseController
         $this->cart = \Config\Services::cart();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -53,6 +59,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method provides cash view
+     * @return RedirectResponse|void
+     */
     public function cash()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -71,6 +81,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method store cash
+     * @return void
+     */
     public function cash_action()
     {
         $shopId = $this->session->shopId;
@@ -124,6 +138,10 @@ class Closing extends BaseController
 
     }
 
+    /**
+     * @description This method provides bank view
+     * @return RedirectResponse|void
+     */
     public function bank()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -142,6 +160,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method store bank
+     * @return void
+     */
     public function bank_action()
     {
         $shopId = $this->session->shopId;
@@ -201,6 +223,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method provides capital view
+     * @return RedirectResponse|void
+     */
     public function capital()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -219,6 +245,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method store capital
+     * @return void
+     */
     public function capital_action()
     {
         $shopId = $this->session->shopId;
@@ -271,7 +301,10 @@ class Closing extends BaseController
         }
     }
 
-
+    /**
+     * @description This method provides stock view
+     * @return RedirectResponse|void
+     */
     public function stock()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -290,6 +323,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method store stock
+     * @return void
+     */
     public function stock_action()
     {
         $shopId = $this->session->shopId;
@@ -362,7 +399,10 @@ class Closing extends BaseController
         }
     }
 
-
+    /**
+     * @description This method provides customer view
+     * @return RedirectResponse|void
+     */
     public function customers()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -381,6 +421,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method action customer
+     * @return void
+     */
     public function cus_action()
     {
         $shopId = $this->session->shopId;
@@ -461,12 +505,17 @@ class Closing extends BaseController
 
     }
 
+    /**
+     * @description This method store customer bulk
+     * @return void
+     * @throws \ReflectionException
+     */
     public function cus_bulk_action()
     {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
-        $cus_type_id = get_data_by_id('cus_type_id','customer_type','type_name','regular');
+        $cus_type_id = get_data_by_id('cus_type_id', 'customer_type', 'type_name', 'regular');
 
         if ($file = $this->request->getFile('file')) {
             if ($file->isValid() && !$file->hasMoved()) {
@@ -520,7 +569,7 @@ class Closing extends BaseController
                 DB()->transComplete();
 
 
-                print '<div class="alert alert-success alert-dismissible" role="alert">('.$count.')Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-success alert-dismissible" role="alert">(' . $count . ')Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">File coud not be imported.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
@@ -530,7 +579,10 @@ class Closing extends BaseController
 
     }
 
-
+    /**
+     * @description This method provides account holder view
+     * @return RedirectResponse|void
+     */
     public function accountHolder()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -549,6 +601,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method store account holder
+     * @return void
+     */
     public function account_action()
     {
         $shopId = $this->session->shopId;
@@ -631,7 +687,12 @@ class Closing extends BaseController
         }
     }
 
-    public function acc_bulk_action(){
+    /**
+     * @description This method store account holder bulk
+     * @return void
+     */
+    public function acc_bulk_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -685,7 +746,7 @@ class Closing extends BaseController
                 }
                 DB()->transComplete();
 
-                print '<div class="alert alert-success alert-dismissible" role="alert">('.$count.')Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-success alert-dismissible" role="alert">(' . $count . ')Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">File coud not be imported.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
@@ -694,7 +755,10 @@ class Closing extends BaseController
         }
     }
 
-
+    /**
+     * @description This method provides supplier view
+     * @return RedirectResponse|void
+     */
     public function suppliers()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -713,6 +777,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method store supplier
+     * @return void
+     */
     public function sup_action()
     {
         $shopId = $this->session->shopId;
@@ -795,7 +863,13 @@ class Closing extends BaseController
         }
     }
 
-    public function sup_bulk_action(){
+    /**
+     * @description This method store supplier bulk
+     * @return void
+     * @throws \ReflectionException
+     */
+    public function sup_bulk_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -849,7 +923,7 @@ class Closing extends BaseController
                 }
                 DB()->transComplete();
 
-                print '<div class="alert alert-success alert-dismissible" role="alert">('.$count.')Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-success alert-dismissible" role="alert">(' . $count . ')Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">File coud not be imported.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
@@ -858,7 +932,10 @@ class Closing extends BaseController
         }
     }
 
-
+    /**
+     * @description This method provides employ view
+     * @return RedirectResponse|void
+     */
     public function employe()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -877,6 +954,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method store employ
+     * @return void
+     */
     public function employee_action()
     {
         $shopId = $this->session->shopId;
@@ -927,7 +1008,10 @@ class Closing extends BaseController
         }
     }
 
-
+    /**
+     * @description This method provides expense view
+     * @return RedirectResponse|void
+     */
     public function expense()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -946,6 +1030,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method store expense
+     * @return void
+     */
     public function expense_action()
     {
         $shopId = $this->session->shopId;
@@ -994,7 +1082,10 @@ class Closing extends BaseController
         }
     }
 
-
+    /**
+     * @description This method provides profit view
+     * @return RedirectResponse|void
+     */
     public function profit()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -1013,6 +1104,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method store profit
+     * @return void
+     */
     public function profit_action()
     {
         $shopId = $this->session->shopId;
@@ -1062,6 +1157,10 @@ class Closing extends BaseController
 
     }
 
+    /**
+     * @description This method provides vat ledger view
+     * @return RedirectResponse|void
+     */
 
     public function ledger_vat()
     {
@@ -1081,6 +1180,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method provides vat ledger action
+     * @return void
+     */
     public function ledger_vat_action()
     {
         $shopId = $this->session->shopId;
@@ -1133,7 +1236,10 @@ class Closing extends BaseController
         }
     }
 
-
+    /**
+     * @description This method provides products view
+     * @return RedirectResponse|void
+     */
     public function products()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -1152,6 +1258,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method update products
+     * @return RedirectResponse
+     */
     public function product_update()
     {
         $shopId = $this->session->shopId;
@@ -1210,7 +1320,12 @@ class Closing extends BaseController
 
     }
 
-    public function pro_bulk_action(){
+    /**
+     * @description This method update products bulk
+     * @return void
+     */
+    public function pro_bulk_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -1257,7 +1372,7 @@ class Closing extends BaseController
                     }
                 }
 
-                print '<div class="alert alert-success alert-dismissible" role="alert">('.$count.')Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                print '<div class="alert alert-success alert-dismissible" role="alert">(' . $count . ')Rows successfully added.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">File coud not be imported.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
@@ -1266,6 +1381,10 @@ class Closing extends BaseController
         }
     }
 
+    /**
+     * @description This method update shop opening status
+     * @return void
+     */
     public function change_status()
     {
 
@@ -1273,7 +1392,7 @@ class Closing extends BaseController
         $userId = $this->session->userId;
 
         $data = array(
-            'opening_status' =>  '1',
+            'opening_status' => '1',
         );
 
         $shopsTab = DB()->table('shops');

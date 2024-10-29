@@ -4,6 +4,7 @@ namespace App\Controllers\Super_admin;
 
 use App\Controllers\BaseController;
 use App\Models\AdminModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 class Login extends BaseController
 {
@@ -14,9 +15,14 @@ class Login extends BaseController
     public function __construct()
     {
         $this->adminModel = new AdminModel();
-        $this->validation =  \Config\Services::validation();
+        $this->validation = \Config\Services::validation();
         $this->session = \Config\Services::session();
     }
+
+    /**
+     * @description This method provides login view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedInSuperAdmin = $this->session->isLoggedInSuperAdmin;
@@ -24,41 +30,46 @@ class Login extends BaseController
 
             print view('Super_admin/login');
 
-        }else{
+        } else {
             return redirect()->to(site_url("/Super_admin/Shops"));
         }
 
     }
 
-    public function action(){
+    /**
+     * @description This method login action
+     * @return RedirectResponse
+     */
+    public function action()
+    {
         $this->validation->setRule('email', 'Email', 'required|valid_email|max_length[128]|trim');
         $this->validation->setRule('password', 'Password', 'required|max_length[32]');
 
-        if($this->validation->withRequest($this->request)->run() == FALSE){
+        if ($this->validation->withRequest($this->request)->run() == FALSE) {
 
             $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">All field is required <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
             return redirect()->to(site_url('Super_admin/login'));
-        }else{
+        } else {
 
             $email = strtolower($this->request->getPost('email'));
             $password = $this->request->getPost('password');
 
             $result = $this->loginMe($email, $password);
 
-            if(!empty($result)){
+            if (!empty($result)) {
 
                 // Remember me (Remembering the user email and password) Start
                 if (!empty($this->request->getPost("remember"))) {
 
-                    setcookie('login_email',$email,time()+ (86400 * 30), "/");
-                    setcookie('login_password',$password,time() + (86400 * 30), "/");
+                    setcookie('login_email', $email, time() + (86400 * 30), "/");
+                    setcookie('login_password', $password, time() + (86400 * 30), "/");
 
-                }else{
+                } else {
                     if (isset($_COOKIE['login_email'])) {
-                        setcookie('login_email','', 0, "/");
+                        setcookie('login_email', '', 0, "/");
                     }
                     if (isset($_COOKIE['login_password'])) {
-                        setcookie('login_password','', 0, "/");
+                        setcookie('login_password', '', 0, "/");
                     }
                 }
                 // Remember me (Remembering the user email and password) End
@@ -66,8 +77,8 @@ class Login extends BaseController
                 print $result->email;
 
                 $sessionArray = array(
-                    'userIdSuper'=>$result->user_id,
-                    'sup_name'=>$result->name,
+                    'userIdSuper' => $result->user_id,
+                    'sup_name' => $result->name,
                     'isLoggedInSuperAdmin' => TRUE
                 );
 
@@ -75,7 +86,7 @@ class Login extends BaseController
 
                 return redirect()->to(site_url("/Super_admin/Shops"));
 
-            }else{
+            } else {
                 $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">Email or password mismatch <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
                 return redirect()->to(site_url("/Super_admin/login"));
             }
@@ -83,8 +94,15 @@ class Login extends BaseController
         }
     }
 
-    private function loginMe($email,$password){
-        $user = $this->adminModel->where('email',$email)->first();
+    /**
+     * @description This method check data exists
+     * @param string $email
+     * @param string $password
+     * @return array|object
+     */
+    private function loginMe($email, $password)
+    {
+        $user = $this->adminModel->where('email', $email)->first();
 
         if (!empty($user)) {
             if (SHA1($password) == $user->password) {
@@ -97,6 +115,10 @@ class Login extends BaseController
         }
     }
 
+    /**
+     * @description This method destroy login session
+     * @return RedirectResponse
+     */
     public function logout()
     {
 

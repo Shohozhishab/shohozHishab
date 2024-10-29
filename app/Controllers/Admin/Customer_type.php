@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\Customer_typeModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Customer_type extends BaseController
@@ -24,6 +25,10 @@ class Customer_type extends BaseController
         $this->session = \Config\Services::session();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -43,7 +48,7 @@ class Customer_type extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Customer_type/list', $data);
             } else {
                 echo view('no_permission');
@@ -52,6 +57,10 @@ class Customer_type extends BaseController
         }
     }
 
+    /**
+     * @description This method provides create view
+     * @return RedirectResponse|void
+     */
     public function create()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -71,7 +80,7 @@ class Customer_type extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
                 echo view('Admin/Customer_type/create', $data);
             } else {
                 echo view('no_permission');
@@ -80,6 +89,11 @@ class Customer_type extends BaseController
         }
     }
 
+    /**
+     * @description This method store customer type
+     * @return void
+     * @throws \ReflectionException
+     */
     public function create_action()
     {
         $shopId = $this->session->shopId;
@@ -105,6 +119,11 @@ class Customer_type extends BaseController
         }
     }
 
+    /**
+     * @description This method provides update view
+     * @param $id
+     * @return RedirectResponse|void
+     */
     public function update($id)
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -125,7 +144,7 @@ class Customer_type extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['update'] == 1) {
+            if (isset($data['mod_access']) and $data['update'] == 1) {
                 echo view('Admin/Customer_type/update', $data);
             } else {
                 echo view('no_permission');
@@ -134,6 +153,11 @@ class Customer_type extends BaseController
         }
     }
 
+    /**
+     * @description This method update customer type
+     * @return void
+     * @throws \ReflectionException
+     */
     public function update_action()
     {
         $shopId = $this->session->shopId;

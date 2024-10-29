@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Daily_book extends BaseController
@@ -24,6 +25,10 @@ class Daily_book extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides  view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -60,7 +65,7 @@ class Daily_book extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1){
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Daily_book/list', $data);
             } else {
                 echo view('no_permission');
@@ -68,8 +73,10 @@ class Daily_book extends BaseController
             echo view('Admin/footer');
         }
     }
-
-    //search_bankLedg
+    /**
+     * @description This method bank ledger search
+     * @return void
+     */
     public function search_bankLedg()
     {
 
@@ -131,10 +138,14 @@ class Daily_book extends BaseController
                             </table>';
 
         print $view;
-        
+
 
     }
 
+    /**
+     * @description This method search ledger
+     * @return RedirectResponse|void
+     */
     public function search()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -149,20 +160,19 @@ class Daily_book extends BaseController
 
 
             $ledger_nagodanTab = DB()->table('ledger_nagodan');
-            $prevbalance = $ledger_nagodanTab->where('createdDtm <', $date)->where("sch_id",$shopId)->limit(1)->orderBy("createdDtm","DESC")->get()->getRow();
-            $data['prev_balance'] = empty($prevbalance)? 0 : $prevbalance->rest_balance;
+            $prevbalance = $ledger_nagodanTab->where('createdDtm <', $date)->where("sch_id", $shopId)->limit(1)->orderBy("createdDtm", "DESC")->get()->getRow();
+            $data['prev_balance'] = empty($prevbalance) ? 0 : $prevbalance->rest_balance;
 
             $ledgerTab = DB()->table('ledger_nagodan');
-            $data['cashledger'] = $ledgerTab->where("sch_id",$shopId)->like('createdDtm',$date)->orderBy("createdDtm","DESC")->get()->getResult();
+            $data['cashledger'] = $ledgerTab->where("sch_id", $shopId)->like('createdDtm', $date)->orderBy("createdDtm", "DESC")->get()->getResult();
 
             $ledger_nagTab = DB()->table('ledger_nagodan');
-            $balance = $ledger_nagTab->where("sch_id",$shopId)->like('createdDtm', $date)->limit(1)->orderBy("createdDtm","DESC")->get()->getRow();
-            $data['cashrest_balance'] = empty($balance)? 0 : $balance->rest_balance;
-
+            $balance = $ledger_nagTab->where("sch_id", $shopId)->like('createdDtm', $date)->limit(1)->orderBy("createdDtm", "DESC")->get()->getRow();
+            $data['cashrest_balance'] = empty($balance) ? 0 : $balance->rest_balance;
 
 
             $bankTab = DB()->table('bank');
-            $data['allBank'] = $bankTab->where("sch_id",$shopId)->get()->getResult();
+            $data['allBank'] = $bankTab->where("sch_id", $shopId)->get()->getResult();
 
 
             // All Permissions
@@ -182,7 +192,12 @@ class Daily_book extends BaseController
         }
     }
 
-    public function print_preview(){
+    /**
+     * @description This method print preview
+     * @return RedirectResponse|void
+     */
+    public function print_preview()
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
@@ -191,23 +206,21 @@ class Daily_book extends BaseController
             $shopId = $this->session->shopId;
 
             $ledgerTab = DB()->table('ledger_nagodan');
-            $data['cashLedger'] = $ledgerTab->where("sch_id",$shopId)->like('createdDtm',date('Y-m-d'))->orderBy("createdDtm","DESC")->get()->getResult();
+            $data['cashLedger'] = $ledgerTab->where("sch_id", $shopId)->like('createdDtm', date('Y-m-d'))->orderBy("createdDtm", "DESC")->get()->getResult();
 
 
             $ledger_nagTab = DB()->table('ledger_nagodan');
-            $balance = $ledger_nagTab->where("sch_id",$shopId)->like('createdDtm', date('Y-m-d'))->limit(1)->orderBy("createdDtm","DESC")->get()->getRow();
-            $data['cashrest_balance'] = empty($balance)? 0 : $balance->rest_balance;
+            $balance = $ledger_nagTab->where("sch_id", $shopId)->like('createdDtm', date('Y-m-d'))->limit(1)->orderBy("createdDtm", "DESC")->get()->getRow();
+            $data['cashrest_balance'] = empty($balance) ? 0 : $balance->rest_balance;
 
 
             $ledger_nagodanTab = DB()->table('ledger_nagodan');
-            $prevbalance = $ledger_nagodanTab->where('createdDtm <', date('Y-m-d'))->where("sch_id",$shopId)->limit(1)->orderBy("createdDtm","DESC")->get()->getRow();
-            $data['prevAll_balance'] = empty($prevbalance)? 0 : $prevbalance->rest_balance;
-
+            $prevbalance = $ledger_nagodanTab->where('createdDtm <', date('Y-m-d'))->where("sch_id", $shopId)->limit(1)->orderBy("createdDtm", "DESC")->get()->getRow();
+            $data['prevAll_balance'] = empty($prevbalance) ? 0 : $prevbalance->rest_balance;
 
 
             $bankTab = DB()->table('bank');
-            $data['allBank'] = $bankTab->where("sch_id",$shopId)->get()->getResult();
-
+            $data['allBank'] = $bankTab->where("sch_id", $shopId)->get()->getResult();
 
 
             // All Permissions

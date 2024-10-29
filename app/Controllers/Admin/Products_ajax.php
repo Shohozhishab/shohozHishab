@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Products_ajax extends BaseController
@@ -22,58 +23,73 @@ class Products_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides products view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $productTable = DB()->table('products');
-            $data['products_data'] = $productTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['products_data'] = $productTable->where('sch_id', $shopId)->where('deleted IS NULL')->get()->getResult();
 
             $data['menu'] = view('Admin/menu_stock');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
-            echo view('Admin/Products/list',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
+                echo view('Admin/Products/list', $data);
+            } else {
                 echo view('no_permission');
             }
         }
     }
 
-    public function update($id){
+    /**
+     * @description This method update products
+     * @param int $id
+     * @return RedirectResponse|void
+     */
+    public function update($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $productsTable = DB()->table('products');
-            $data['product'] = $productsTable->where('prod_id',$id)->where('sch_id',$shopId)->get()->getRow();
+            $data['product'] = $productsTable->where('prod_id', $id)->where('sch_id', $shopId)->get()->getRow();
 
             $data['menu'] = view('Admin/menu_stock');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['update'] == 1) {
-                echo view('Admin/Products/update',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['update'] == 1) {
+                echo view('Admin/Products/update', $data);
+            } else {
                 echo view('no_permission');
             }
         }
     }
 
-    public function general_update(){
+    /**
+     * @description This method update products general
+     * @return void
+     */
+    public function general_update()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -91,16 +107,21 @@ class Products_ajax extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
-            if ($this->ProductsModel->update($data['customer_id'],$data)){
+        } else {
+            if ($this->ProductsModel->update($data['customer_id'], $data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
     }
 
-    public function personal_update(){
+    /**
+     * @description This method update products personal
+     * @return void
+     */
+    public function personal_update()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -119,63 +140,60 @@ class Products_ajax extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
-            if ($this->ProductsModel->update($data['customer_id'],$data)){
+        } else {
+            if ($this->ProductsModel->update($data['customer_id'], $data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
     }
 
-    public function photo_update(){
+    /**
+     * @description This method update products photo
+     * @return void
+     */
+    public function photo_update()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $data['customer_id'] = $this->request->getPost('customer_id');
 
-        if (!empty($_FILES['pic']['name'])){
+        if (!empty($_FILES['pic']['name'])) {
             $target_dir = FCPATH . '/uploads/customer_image/';
-            if(!file_exists($target_dir)){
-                mkdir($target_dir,0777);
+            if (!file_exists($target_dir)) {
+                mkdir($target_dir, 0777);
             }
 
             //old image unlink
-            $old_img = get_data_by_id('pic','Products','customer_id',$data['customer_id']);
-            if (!empty($old_img)){
-                unlink($target_dir.''.$old_img);
+            $old_img = get_data_by_id('pic', 'Products', 'customer_id', $data['customer_id']);
+            if (!empty($old_img)) {
+                unlink($target_dir . '' . $old_img);
             }
 
             //new image uplode
             $pic = $this->request->getFile('pic');
             $namePic = $pic->getRandomName();
-            $pic->move($target_dir,$namePic);
-            $pro_nameimg = 'customer_'.$pic->getName();
-            $this->crop->withFile($target_dir.''.$namePic)->fit(300, 300, 'center')->save($target_dir.''.$pro_nameimg);
-            unlink($target_dir.''.$namePic);
+            $pic->move($target_dir, $namePic);
+            $pro_nameimg = 'customer_' . $pic->getName();
+            $this->crop->withFile($target_dir . '' . $namePic)->fit(300, 300, 'center')->save($target_dir . '' . $pro_nameimg);
+            unlink($target_dir . '' . $namePic);
             $data['pic'] = $pro_nameimg;
 
 
-            if ($this->ProductsModel->update($data['customer_id'],$data)){
+            if ($this->ProductsModel->update($data['customer_id'], $data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
 
-        }else{
+        } else {
             print '<div class="alert alert-danger alert-dismissible" role="alert"> please select a image  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         }
 
 
-
-
     }
-
-
-
-
-
-
 
 
 }
