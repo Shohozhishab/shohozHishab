@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\SuppliersModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Suppliers_ajax extends BaseController
@@ -26,37 +27,46 @@ class Suppliers_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides suppliers view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
-            $data['supplier'] = $this->suppliersModel->where('sch_id',$shopId)->orderBy('name','ASC')->findAll();
+            $data['supplier'] = $this->suppliersModel->where('sch_id', $shopId)->orderBy('name', 'ASC')->findAll();
 
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
-            echo view('Admin/Suppliers/list',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
+                echo view('Admin/Suppliers/list', $data);
+            } else {
                 echo view('no_permission');
             }
         }
     }
 
-    public function create(){
+    /**
+     * @description This method provides suppliers create view
+     * @return RedirectResponse|void
+     */
+    public function create()
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Suppliers/create_action');
             $data['action2'] = base_url('Admin/Suppliers/existing_create_action');
@@ -65,20 +75,25 @@ class Suppliers_ajax extends BaseController
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
-                echo view('Admin/Suppliers/create',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
+                echo view('Admin/Suppliers/create', $data);
+            } else {
                 echo view('no_permission');
             }
 
         }
     }
 
-
-    public function update($id){
+    /**
+     * @description This method provides suppliers update view
+     * @param int $id
+     * @return RedirectResponse|void
+     */
+    public function update($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
@@ -95,7 +110,7 @@ class Suppliers_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['update'] == 1){
+            if (isset($data['mod_access']) and $data['update'] == 1) {
                 echo view('Admin/Suppliers/update', $data);
             } else {
                 echo view('no_permission');
@@ -103,8 +118,13 @@ class Suppliers_ajax extends BaseController
         }
     }
 
-
-    public function transaction($id){
+    /**
+     * @description This method provides suppliers transaction view
+     * @param int $id
+     * @return RedirectResponse|void
+     */
+    public function transaction($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
@@ -131,12 +151,6 @@ class Suppliers_ajax extends BaseController
             }
         }
     }
-
-
-
-
-
-
 
 
 }

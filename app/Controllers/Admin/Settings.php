@@ -5,6 +5,8 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\ShopsModel;
+use CodeIgniter\HTTP\DownloadResponse;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Settings extends BaseController
@@ -27,6 +29,10 @@ class Settings extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides settings view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -36,7 +42,7 @@ class Settings extends BaseController
         } else {
             $shopId = $this->session->shopId;
             $shopTable = DB()->table('shops');
-            $data['stores'] = $shopTable->where('sch_id',$shopId)->get()->getRow();
+            $data['stores'] = $shopTable->where('sch_id', $shopId)->get()->getRow();
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
@@ -46,7 +52,7 @@ class Settings extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1){
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Settings/list', $data);
             } else {
                 echo view('no_permission');
@@ -55,7 +61,12 @@ class Settings extends BaseController
         }
     }
 
-    public function update(){
+    /**
+     * @description This method provides settings update view
+     * @return RedirectResponse|void
+     */
+    public function update()
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
@@ -63,13 +74,13 @@ class Settings extends BaseController
         } else {
             $shopId = $this->session->shopId;
             $shopTable = DB()->table('shops');
-            $data['stores'] = $shopTable->where('sch_id',$shopId)->get()->getRow();
+            $data['stores'] = $shopTable->where('sch_id', $shopId)->get()->getRow();
 
             $gen_settingsTable = DB()->table('gen_settings');
-            $data['gen_setting'] = $gen_settingsTable->where('sch_id' , $shopId)->get()->getResult();
+            $data['gen_setting'] = $gen_settingsTable->where('sch_id', $shopId)->get()->getResult();
 
             $vat_registerTable = DB()->table('vat_register');
-            $data['vat_register'] = $vat_registerTable->where('sch_id' , $shopId)->get()->getRow();
+            $data['vat_register'] = $vat_registerTable->where('sch_id', $shopId)->get()->getRow();
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
@@ -79,7 +90,7 @@ class Settings extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['update'] == 1) {
+            if (isset($data['mod_access']) and $data['update'] == 1) {
                 echo view('Admin/Settings/update', $data);
             } else {
                 echo view('no_permission');
@@ -88,7 +99,12 @@ class Settings extends BaseController
         }
     }
 
-    public function general_update(){
+    /**
+     * @description This method update general
+     * @return void
+     */
+    public function general_update()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -111,75 +127,86 @@ class Settings extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
+        } else {
             $shopTable = DB()->table('shops');
 
-            if ($shopTable->where('sch_id',$shopId)->update($data)){
+            if ($shopTable->where('sch_id', $shopId)->update($data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
     }
 
-    public function photo_update(){
+    /**
+     * @description This method update photo
+     * @return void
+     * @throws \ReflectionException
+     */
+    public function photo_update()
+    {
         $data['sch_id'] = $this->request->getPost('sch_id');
 
 
-        if (!empty($_FILES['logo']['name'])){
+        if (!empty($_FILES['logo']['name'])) {
             $target_dir = FCPATH . '/uploads/schools/';
-            if(!file_exists($target_dir)){
-                mkdir($target_dir,0777);
+            if (!file_exists($target_dir)) {
+                mkdir($target_dir, 0777);
             }
 
             //old image unlink
-            $old_img = get_data_by_id('logo','shops','sch_id',$data['sch_id']);
-            if (!empty($old_img)){
-                unlink($target_dir.''.$old_img);
+            $old_img = get_data_by_id('logo', 'shops', 'sch_id', $data['sch_id']);
+            if (!empty($old_img)) {
+                unlink($target_dir . '' . $old_img);
             }
 
             //new image uplode
             $pic = $this->request->getFile('logo');
             $namePic = $pic->getRandomName();
-            $pic->move($target_dir,$namePic);
-            $pro_nameimg = 'profile_'.$pic->getName();
-            $this->crop->withFile($target_dir.''.$namePic)->fit(350, 100, 'center')->save($target_dir.''.$pro_nameimg);
-            unlink($target_dir.''.$namePic);
+            $pic->move($target_dir, $namePic);
+            $pro_nameimg = 'profile_' . $pic->getName();
+            $this->crop->withFile($target_dir . '' . $namePic)->fit(350, 100, 'center')->save($target_dir . '' . $pro_nameimg);
+            unlink($target_dir . '' . $namePic);
             $data['logo'] = $pro_nameimg;
         }
 
-        if (!empty($_FILES['profile_image']['name'])){
+        if (!empty($_FILES['profile_image']['name'])) {
             $target_dir = FCPATH . '/uploads/schools/';
-            if(!file_exists($target_dir)){
-                mkdir($target_dir,0777);
+            if (!file_exists($target_dir)) {
+                mkdir($target_dir, 0777);
             }
 
             //old image unlink
-            $old_img_pro = get_data_by_id('image','shops','sch_id',$data['sch_id']);
-            if (!empty($old_img_pro)){
-                unlink($target_dir.''.$old_img_pro);
+            $old_img_pro = get_data_by_id('image', 'shops', 'sch_id', $data['sch_id']);
+            if (!empty($old_img_pro)) {
+                unlink($target_dir . '' . $old_img_pro);
             }
 
             //new image uplode
             $picpRO = $this->request->getFile('profile_image');
             $namePicPRO = $picpRO->getRandomName();
-            $picpRO->move($target_dir,$namePicPRO);
-            $pro_nameimg_Pro = 'pro_'.$picpRO->getName();
-            $this->crop->withFile($target_dir.''.$namePicPRO)->fit(160, 160, 'center')->save($target_dir.''.$pro_nameimg_Pro);
-            unlink($target_dir.''.$namePicPRO);
+            $picpRO->move($target_dir, $namePicPRO);
+            $pro_nameimg_Pro = 'pro_' . $picpRO->getName();
+            $this->crop->withFile($target_dir . '' . $namePicPRO)->fit(160, 160, 'center')->save($target_dir . '' . $pro_nameimg_Pro);
+            unlink($target_dir . '' . $namePicPRO);
             $data['image'] = $pro_nameimg_Pro;
         }
 
-            if ($this->shopsModel->update($data['sch_id'],$data)){
-                print '<div class="alert alert-success alert-dismissible" role="alert"> update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
-                print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }
+        if ($this->shopsModel->update($data['sch_id'], $data)) {
+            print '<div class="alert alert-success alert-dismissible" role="alert"> update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        } else {
+            print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
 
 
     }
 
-    public function general_settings_update(){
+    /**
+     * @description This method update general settings
+     * @return void
+     */
+    public function general_settings_update()
+    {
         $id = $this->request->getPost('id[]');
         $value = $this->request->getPost('value[]');
 
@@ -190,7 +217,12 @@ class Settings extends BaseController
         print '<div class="alert alert-success alert-dismissible" role="alert"> update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
     }
 
-    public function vat_update(){
+    /**
+     * @description This method update vat
+     * @return void
+     */
+    public function vat_update()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -207,38 +239,37 @@ class Settings extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
+        } else {
             $vat_registerTable = DB()->table('vat_register');
 
-            if ($vat_registerTable->where('vat_id',$data['vat_id'])->update($data)){
+            if ($vat_registerTable->where('vat_id', $data['vat_id'])->update($data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
     }
 
-    public function databaseBackup(){
+    /**
+     * @description This method database backup
+     * @return DownloadResponse|null
+     */
+    public function databaseBackup()
+    {
         helper('filesystem');
 
         $db = \Config\Database::connect();
         $dbname = $db->database;
-        $path = FCPATH.'/uploads/';      		 // change path here
-        $filename = $dbname.'_'.date('dMY_Hi').'.sql';   // change file name here
+        $path = FCPATH . '/uploads/';             // change path here
+        $filename = $dbname . '_' . date('dMY_Hi') . '.sql';   // change file name here
         $prefs = ['filename' => $filename];              // I only set the file name, for complete prefs see below
 
         $util = (new \CodeIgniter\Database\Database())->loadUtils($db);
-        $backup = $util->backup($prefs,$db);
+        $backup = $util->backup($prefs, $db);
 
-        write_file($path.$filename.'.gz', $backup);
-        return $this->response->download($path.$filename.'.gz',null);
+        write_file($path . $filename . '.gz', $backup);
+        return $this->response->download($path . $filename . '.gz', null);
     }
-
-
-
-
-
-
 
 
 }

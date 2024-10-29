@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\EmployeeModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Employee_ajax extends BaseController
@@ -27,6 +28,10 @@ class Employee_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -36,7 +41,7 @@ class Employee_ajax extends BaseController
         } else {
             $shopId = $this->session->shopId;
 
-            $data['employee_data'] = $this->employeeModel->where('sch_id',$shopId)->where('deleted IS NULL')->orderBy('name','ASC')->get()->getResult();
+            $data['employee_data'] = $this->employeeModel->where('sch_id', $shopId)->where('deleted IS NULL')->orderBy('name', 'ASC')->get()->getResult();
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
@@ -44,7 +49,7 @@ class Employee_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Employee/list', $data);
             } else {
                 echo view('no_permission');
@@ -52,6 +57,10 @@ class Employee_ajax extends BaseController
         }
     }
 
+    /**
+     * @description This method provides create
+     * @return RedirectResponse|void
+     */
     public function create()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -70,7 +79,7 @@ class Employee_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
                 echo view('Admin/Employee/create', $data);
             } else {
                 echo view('no_permission');
@@ -78,7 +87,13 @@ class Employee_ajax extends BaseController
         }
     }
 
-    public function update($id){
+    /**
+     * @description This method provides update
+     * @param $id
+     * @return RedirectResponse|void
+     */
+    public function update($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
@@ -86,7 +101,7 @@ class Employee_ajax extends BaseController
         } else {
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Employee/update_action');
-            $data['employee_data'] = $this->employeeModel->where('employee_id',$id)->get()->getRow();
+            $data['employee_data'] = $this->employeeModel->where('employee_id', $id)->get()->getRow();
 
 
             // All Permissions
@@ -95,15 +110,13 @@ class Employee_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['update'] == 1) {
+            if (isset($data['mod_access']) and $data['update'] == 1) {
                 echo view('Admin/Employee/update', $data);
             } else {
                 echo view('no_permission');
             }
         }
     }
-
-
 
 
 }

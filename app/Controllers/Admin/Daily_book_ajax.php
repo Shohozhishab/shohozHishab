@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Daily_book_ajax extends BaseController
@@ -24,6 +25,10 @@ class Daily_book_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -35,24 +40,21 @@ class Daily_book_ajax extends BaseController
 
             //Show today all cash transaction list in ledger_nagodan table (start)
             $ledger_nagodanTab = DB()->table('ledger_nagodan');
-            $data['cashLedger'] = $ledger_nagodanTab->where('sch_id', $shopId)->like('createdDtm',date('Y-m-d'))->orderBy("createdDtm","DESC")->get()->getResult();
+            $data['cashLedger'] = $ledger_nagodanTab->where('sch_id', $shopId)->like('createdDtm', date('Y-m-d'))->orderBy("createdDtm", "DESC")->get()->getResult();
 
             $nagodTab = DB()->table('ledger_nagodan');
-            $rest = $nagodTab->where('sch_id', $shopId)->like('createdDtm',date('Y-m-d'))->orderBy("createdDtm","DESC")->limit(1)->get()->getRow();
-            $data['cashrest_balance'] = empty($rest)? 0 : $rest->rest_balance;
+            $rest = $nagodTab->where('sch_id', $shopId)->like('createdDtm', date('Y-m-d'))->orderBy("createdDtm", "DESC")->limit(1)->get()->getRow();
+            $data['cashrest_balance'] = empty($rest) ? 0 : $rest->rest_balance;
 
             //Show today all cash transaction list in ledger_nagodan table (end)
 
             $prevTab = DB()->table('ledger_nagodan');
-            $prevbalance = $prevTab->where("sch_id",$shopId)->where('createdDtm <', date('Y-m-d'))->limit(1)->orderBy("createdDtm","DESC")->get()->getRow();
-            $data['prev_balance'] = empty($prevbalance)? 0 : $prevbalance->rest_balance;
+            $prevbalance = $prevTab->where("sch_id", $shopId)->where('createdDtm <', date('Y-m-d'))->limit(1)->orderBy("createdDtm", "DESC")->get()->getRow();
+            $data['prev_balance'] = empty($prevbalance) ? 0 : $prevbalance->rest_balance;
 
 
             $bankTab = DB()->table('bank');
-            $data['allBank'] =$bankTab->where("sch_id",$shopId)->get()->getResult();
-
-
-
+            $data['allBank'] = $bankTab->where("sch_id", $shopId)->get()->getResult();
 
 
             // All Permissions
@@ -61,20 +63,13 @@ class Daily_book_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Daily_book/list', $data);
             } else {
                 echo view('no_permission');
             }
         }
     }
-
-
-
-
-
-
-
 
 
 }

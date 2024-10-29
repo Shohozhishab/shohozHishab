@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Owe_amount_ajax extends BaseController
@@ -24,6 +25,10 @@ class Owe_amount_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -36,7 +41,7 @@ class Owe_amount_ajax extends BaseController
 
             //total customer balance calculet (start)
             $customersTab = DB()->table('customers');
-            $cusCash = $customersTab->selectSum('balance')->where('sch_id',$shopId)->get()->getRow()->balance;
+            $cusCash = $customersTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
             $customerCash = 0;
             if ($cusCash < 0) {
                 $customerCash = $cusCash;
@@ -47,10 +52,9 @@ class Owe_amount_ajax extends BaseController
             //total customer balance calculet (end)
 
 
-
             //total Lone provider balance calculet(start)
             $loan_providerTab = DB()->table('loan_provider');
-            $loanProCash = $loan_providerTab->selectSum('balance')->where('sch_id',$shopId)->get()->getRow()->balance;
+            $loanProCash = $loan_providerTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
             $loanCash = 0;
             if ($loanProCash < 0) {
                 $loanCash = $loanProCash;
@@ -61,10 +65,9 @@ class Owe_amount_ajax extends BaseController
             //total Lone provider balance calculet(end)
 
 
-
             //total supplier due balance calculet (start)
             $suppliersTab = DB()->table('suppliers');
-            $supCash = $suppliersTab->selectSum('balance')->where('sch_id',$shopId)->get()->getRow()->balance;
+            $supCash = $suppliersTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
             $supplierCash = 0;
             if ($supCash < 0) {
                 $supplierCash = $supCash;
@@ -79,10 +82,10 @@ class Owe_amount_ajax extends BaseController
             $data = array(
                 'customer' => $customerCash,
                 'customerData' => $cusData,
-                'loanProvider' =>$loanCash,
-                'loanProData' =>$loanPro,
-                'supplier' =>$supplierCash,
-                'supplierData' =>$suppl,
+                'loanProvider' => $loanCash,
+                'loanProData' => $loanPro,
+                'supplier' => $supplierCash,
+                'supplierData' => $suppl,
                 'totalAcquisitionDue' => $totalDue
             );
 
@@ -93,20 +96,13 @@ class Owe_amount_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Owe_amount/list', $data);
             } else {
                 echo view('no_permission');
             }
         }
     }
-
-
-
-
-
-
-
 
 
 }

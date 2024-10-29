@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Bank_withdraw extends BaseController
@@ -23,6 +24,10 @@ class Bank_withdraw extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -32,10 +37,10 @@ class Bank_withdraw extends BaseController
         } else {
             $shopId = $this->session->shopId;
             $bank_withdrawTable = DB()->table('bank_withdraw');
-            $data['bank_withdraw'] = $bank_withdrawTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['bank_withdraw'] = $bank_withdrawTable->where('sch_id', $shopId)->where('deleted IS NULL')->get()->getResult();
 
             $bank = DB()->table('bank');
-            $data['bank'] = $bank->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['bank'] = $bank->where('sch_id', $shopId)->where('deleted IS NULL')->get()->getResult();
             $data['menu'] = view('Admin/menu_bank');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
@@ -45,7 +50,7 @@ class Bank_withdraw extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Bank_withdraw/list', $data);
             } else {
                 echo view('no_permission');
@@ -54,6 +59,10 @@ class Bank_withdraw extends BaseController
         }
     }
 
+    /**
+     * @description This method provides create view
+     * @return RedirectResponse|void
+     */
     public function create()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -73,7 +82,7 @@ class Bank_withdraw extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
                 echo view('Admin/Bank_withdraw/create', $data);
             } else {
                 echo view('no_permission');
@@ -82,7 +91,12 @@ class Bank_withdraw extends BaseController
         }
     }
 
-    public function create_action(){
+    /**
+     * @description This method create bank withdraw
+     * @return void
+     */
+    public function create_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -97,10 +111,9 @@ class Bank_withdraw extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
-            $shopsBalance = get_data_by_id('cash', 'shops','sch_id',$shopId);
-            $shopCheck = check_shop('bank','bank_id',$data['bank_id']);
-            $bankBalance = get_data_by_id('balance', 'bank','bank_id',$data['bank_id']);
+        } else {
+            $shopCheck = check_shop('bank', 'bank_id', $data['bank_id']);
+            $bankBalance = get_data_by_id('balance', 'bank', 'bank_id', $data['bank_id']);
 
             if ($shopCheck == 1) {
                 if ($bankBalance >= $data['amount']) {
@@ -170,22 +183,16 @@ class Bank_withdraw extends BaseController
                     }
 
                     DB()->transComplete();
-                }else{
+                } else {
                     print '<div class="alert alert-danger alert-dismissible" role="alert"> Bank balance is too low for this Withdraw  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> Please input valid bank  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
 
 
-
         }
     }
-
-
-
-
-
 
 
 }
