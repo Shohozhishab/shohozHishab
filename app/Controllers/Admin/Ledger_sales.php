@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Ledger_sales extends BaseController
@@ -24,6 +25,10 @@ class Ledger_sales extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -44,7 +49,7 @@ class Ledger_sales extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1){
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Ledger_sales/list', $data);
             } else {
                 echo view('no_permission');
@@ -52,13 +57,6 @@ class Ledger_sales extends BaseController
             echo view('Admin/footer');
         }
     }
-
-
-
-
-
-
-
 
 
 }

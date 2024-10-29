@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\UsersModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class User extends BaseController
@@ -26,64 +27,77 @@ class User extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides user view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $usersTable = DB()->table('users');
-            $data['users_data'] = $usersTable->where('sch_id',$shopId)->where('deleted IS NULL')->orderBy('name','ASC')->get()->getResult();
+            $data['users_data'] = $usersTable->where('sch_id', $shopId)->where('deleted IS NULL')->orderBy('name', 'ASC')->get()->getResult();
 
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
-            echo view('Admin/User/list',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
+                echo view('Admin/User/list', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
 
-    public function create(){
+    /**
+     * @description This method provides user create view
+     * @return RedirectResponse|void
+     */
+    public function create()
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/User/create_action');
-
 
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
-                echo view('Admin/User/create',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
+                echo view('Admin/User/create', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
 
-    public function create_action(){
+    /**
+     * @description This method store user
+     * @return void
+     */
+    public function create_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -108,48 +122,60 @@ class User extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
-            $emailUnique = is_unique_super('users','email',$data['email']);
+        } else {
+            $emailUnique = is_unique_super('users', 'email', $data['email']);
             if ($emailUnique == true) {
                 if ($this->usersModel->insert($data)) {
                     print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 } else {
                     print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">Email already in use  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
     }
 
-    public function update($id){
+    /**
+     * @description This method provides user update view
+     * @param int $id
+     * @return RedirectResponse|void
+     */
+    public function update($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
-            $data['user'] = $this->usersModel->where('user_id',$id)->first();
+            $data['user'] = $this->usersModel->where('user_id', $id)->first();
 
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['update'] == 1) {
-                echo view('Admin/User/update',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['update'] == 1) {
+                echo view('Admin/User/update', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
 
-    public function register_update(){
+    /**
+     * @description This method update user register
+     * @return void
+     * @throws \ReflectionException
+     */
+    public function register_update()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -171,21 +197,26 @@ class User extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
-            $emailUnique = is_unique_super_update('users','email',$data['email'],'user_id',$data['user_id']);
+        } else {
+            $emailUnique = is_unique_super_update('users', 'email', $data['email'], 'user_id', $data['user_id']);
             if ($emailUnique == true) {
                 if ($this->usersModel->update($data['user_id'], $data)) {
                     print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 } else {
                     print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">Email already in use  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
     }
 
-    public function personal_update(){
+    /**
+     * @description This method update user personal
+     * @return void
+     */
+    public function personal_update()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -202,17 +233,22 @@ class User extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
+        } else {
 
-            if ($this->usersModel->update($data['user_id'],$data)){
+            if ($this->usersModel->update($data['user_id'], $data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
     }
 
-    public function photo_update(){
+    /**
+     * @description This method update user photo
+     * @return void
+     */
+    public function photo_update()
+    {
 
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
@@ -221,25 +257,25 @@ class User extends BaseController
         $data['updatedBy'] = $userId;
 
 
-        if (!empty($_FILES['pic']['name'])){
+        if (!empty($_FILES['pic']['name'])) {
             $target_dir = FCPATH . '/uploads/users_image/';
-            if(!file_exists($target_dir)){
-                mkdir($target_dir,0777);
+            if (!file_exists($target_dir)) {
+                mkdir($target_dir, 0777);
             }
 
             //old image unlink
-            $old_img = get_data_by_id('pic','users','user_id',$data['user_id']);
-            if (!empty($old_img)){
-                unlink($target_dir.''.$old_img);
+            $old_img = get_data_by_id('pic', 'users', 'user_id', $data['user_id']);
+            if (!empty($old_img)) {
+                unlink($target_dir . '' . $old_img);
             }
 
             //new image uplode
             $pic = $this->request->getFile('pic');
             $namePic = $pic->getRandomName();
-            $pic->move($target_dir,$namePic);
-            $pro_nameimg = 'users_'.$pic->getName();
-            $this->crop->withFile($target_dir.''.$namePic)->fit(300, 300, 'center')->save($target_dir.''.$pro_nameimg);
-            unlink($target_dir.''.$namePic);
+            $pic->move($target_dir, $namePic);
+            $pro_nameimg = 'users_' . $pic->getName();
+            $this->crop->withFile($target_dir . '' . $namePic)->fit(300, 300, 'center')->save($target_dir . '' . $pro_nameimg);
+            unlink($target_dir . '' . $namePic);
             $data['pic'] = $pro_nameimg;
         }
 
@@ -250,49 +286,49 @@ class User extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
+        } else {
 
-            if ($this->usersModel->update($data['user_id'],$data)){
+            if ($this->usersModel->update($data['user_id'], $data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
 
     }
 
-    public function view($id){
+    /**
+     * @description This method provides user view
+     * @param int $id
+     * @return RedirectResponse|void
+     */
+    public function view($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
-            $data['user'] = $this->usersModel->where('user_id',$id)->first();
+            $data['user'] = $this->usersModel->where('user_id', $id)->first();
 
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['read'] == 1){
-                echo view('Admin/User/view',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['read'] == 1) {
+                echo view('Admin/User/view', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
-
-
-
-
-
-
 
 
 }

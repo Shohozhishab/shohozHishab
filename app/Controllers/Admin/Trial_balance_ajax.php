@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\SuppliersModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Trial_balance_ajax extends BaseController
@@ -27,6 +28,10 @@ class Trial_balance_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides trial balance view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -40,10 +45,10 @@ class Trial_balance_ajax extends BaseController
 
             // shop balance(start)
             $shopDeTab = DB()->table('shops');
-            $queryCash = $shopDeTab->where('sch_id',$shopId)->get();
+            $queryCash = $shopDeTab->where('sch_id', $shopId)->get();
             if (!empty($queryCash->getRow()->cash)) {
                 $cash = $queryCash->getRow()->cash;
-            }else{
+            } else {
                 $cash = 0;
             }
             // $purchasePri = $queryCash->row()->purchase_balance;
@@ -55,18 +60,17 @@ class Trial_balance_ajax extends BaseController
 
             // expence
             $shopExTab = DB()->table('shops');
-            $expensequ = $shopExTab->where('sch_id',$shopId)->get();
+            $expensequ = $shopExTab->where('sch_id', $shopId)->get();
             $expense = $expensequ->getRow()->expense;
             // expence
 
 
             // bank balance(start)
             $bankTab = DB()->table('bank');
-            $queryBank = $bankTab->where('sch_id',$shopId)->get()->getResult();
+            $queryBank = $bankTab->where('sch_id', $shopId)->get()->getResult();
             $bankBlTab = DB()->table('bank');
-            $bankCash = $bankBlTab->selectSum('balance')->where('sch_id',$shopId)->get()->getRow()->balance;
+            $bankCash = $bankBlTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
             // bank balance(end)
-
 
 
             //total customer balance calculet (start)
@@ -78,9 +82,6 @@ class Trial_balance_ajax extends BaseController
                 $customerCash = $cusCash;
             }
             //total customer balance calculet (end)
-
-
-
 
 
             //total Lone provider balance calculet(start)
@@ -96,11 +97,10 @@ class Trial_balance_ajax extends BaseController
 
             // employe balance calculet(start)
             $emplTab = DB()->table('employee');
-            $emplBal = $emplTab->selectSum('balance')->where('sch_id',$shopId)->get()->getRow()->balance;
+            $emplBal = $emplTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
             $emplTab2 = DB()->table('employee');
-            $employee = $emplTab2->where('sch_id',$shopId)->get()->getResult();
+            $employee = $emplTab2->where('sch_id', $shopId)->get()->getResult();
             // employe balance calculet(start)
-
 
 
             //total supplier due balance calculet (start)
@@ -121,8 +121,6 @@ class Trial_balance_ajax extends BaseController
             // all debit (end)
 
 
-
-
             // all Credit(start)
             //total customer balance calculet (start)
             $customersTable = DB()->table('customers');
@@ -135,7 +133,6 @@ class Trial_balance_ajax extends BaseController
             //total customer balance calculet (end)
 
 
-
             //total Lone provider balance calculet(start)
             $whereCluseCr = array('sch_id' => $shopId, 'balance < ' => 0);
             $loan_providerTable = DB()->table('loan_provider');
@@ -145,7 +142,6 @@ class Trial_balance_ajax extends BaseController
                 $loanCredit = $queryLon;
             }
             //total Lone provider balance calculet(end)
-
 
 
             //total supplier due balance calculet (start)
@@ -166,12 +162,12 @@ class Trial_balance_ajax extends BaseController
 
             // vat amount(start)
             $vat_registerTable = DB()->table('vat_register');
-            $vatEarn = $vat_registerTable->where('sch_id' , $shopId)->get()->getRow()->balance;
+            $vatEarn = $vat_registerTable->where('sch_id', $shopId)->get()->getRow()->balance;
             // vat amount(end)
 
             // capital
             $shopsTable2 = DB()->table('shops');
-            $capital = $shopsTable2->where('sch_id' ,$shopId)->get()->getRow()->capital;
+            $capital = $shopsTable2->where('sch_id', $shopId)->get()->getRow()->capital;
             $capitalCredit = 0;
             if ($capital > 0) {
                 $capitalCredit = $capital;
@@ -184,18 +180,18 @@ class Trial_balance_ajax extends BaseController
             // all Credit(end)
 
             $customersTable = DB()->table('customers');
-            $customerData = $customersTable->where('sch_id',$shopId)->get()->getResult();
+            $customerData = $customersTable->where('sch_id', $shopId)->get()->getResult();
             $loan_providerTable = DB()->table('loan_provider');
-            $loanProData = $loan_providerTable->where('sch_id',$shopId)->get()->getResult();
+            $loanProData = $loan_providerTable->where('sch_id', $shopId)->get()->getResult();
             $suppliersTable2 = DB()->table('suppliers');
-            $supplierData = $suppliersTable2->where('sch_id',$shopId)->get()->getResult();
+            $supplierData = $suppliersTable2->where('sch_id', $shopId)->get()->getResult();
 
 
             $data = array(
                 'allDue' => $totalDue,
                 'cash' => $cash,
                 'bankCash' => $bankCash,
-                'bankData' =>$queryBank,
+                'bankData' => $queryBank,
                 'totalDebit' => $totalDebit,
                 'totalAmo' => $totalAmo,
                 'vatEarn' => $vatEarn,
@@ -218,15 +214,13 @@ class Trial_balance_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Trial_balance/list', $data);
             } else {
                 echo view('no_permission');
             }
         }
     }
-
-
 
 
 }

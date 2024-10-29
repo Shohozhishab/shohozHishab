@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Stock_report extends BaseController
@@ -24,6 +25,10 @@ class Stock_report extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides stock report view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -32,8 +37,6 @@ class Stock_report extends BaseController
             return redirect()->to(site_url('Admin/login'));
         } else {
             $shopId = $this->session->shopId;
-
-
 
 
             $data['menu'] = view('Admin/menu_report');
@@ -45,7 +48,7 @@ class Stock_report extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Stock_report/list', $data);
             } else {
                 echo view('no_permission');
@@ -54,6 +57,10 @@ class Stock_report extends BaseController
         }
     }
 
+    /**
+     * @description This method search store product
+     * @return void
+     */
     public function search_store_product()
     {
         $storeId = $this->request->getPost('storeId');
@@ -61,18 +68,18 @@ class Stock_report extends BaseController
 
 
         $productsTb = DB()->table('products');
-        $data =$productsTb->where('store_id',$storeId)->where('sch_id',$shopId)->orderBy('prod_id',"DESC")->get()->getResult();
+        $data = $productsTb->where('store_id', $storeId)->where('sch_id', $shopId)->orderBy('prod_id', "DESC")->get()->getResult();
 
 
         $prodQtyTb = DB()->table('products');
-        $quty = $prodQtyTb->where('store_id',$storeId)->where('sch_id',$shopId)->orderBy('prod_id',"DESC")->get()->getRow();
+        $quty = $prodQtyTb->where('store_id', $storeId)->where('sch_id', $shopId)->orderBy('prod_id', "DESC")->get()->getRow();
         $quantity = '0';
-        if (!empty($quty)){
+        if (!empty($quty)) {
             $quantity = $quty->quantity;
         }
 
         $prodPurTb = DB()->table('products');
-        $purchasePricequery = $prodPurTb->where('store_id',$storeId)->where('sch_id',$shopId)->orderBy('prod_id',"DESC")->get()->getResult();
+        $purchasePricequery = $prodPurTb->where('store_id', $storeId)->where('sch_id', $shopId)->orderBy('prod_id', "DESC")->get()->getResult();
 
         $purchasePrice = 0;
 
@@ -80,13 +87,13 @@ class Stock_report extends BaseController
             $purchasePrice += $pur->quantity * $pur->purchase_price;
         }
 
-        $name = get_data_by_id('name','stores','store_id',$storeId);
+        $name = get_data_by_id('name', 'stores', 'store_id', $storeId);
 
-        $view ='<div class="box">
+        $view = '<div class="box">
                 <div class="box-header">
-                    <h3 class="box-title" >Store Name: <b >'.$name.'</b></h3>
-                    <span class="pull-right" style="margin-right:10px;" ><b>Storage Inventory Prices:</b> '.showWithCurrencySymbol($purchasePrice).'</span>
-                    <span class="pull-right" style="margin-right:40px;"> <b>Storage Inventory Quantity:</b> '.$quantity.'.</span>
+                    <h3 class="box-title" >Store Name: <b >' . $name . '</b></h3>
+                    <span class="pull-right" style="margin-right:10px;" ><b>Storage Inventory Prices:</b> ' . showWithCurrencySymbol($purchasePrice) . '</span>
+                    <span class="pull-right" style="margin-right:40px;"> <b>Storage Inventory Quantity:</b> ' . $quantity . '.</span>
                 </div>
                 <div class="box-body">
                     <table class="table table-bordered table-striped" id="TFtable">
@@ -101,18 +108,18 @@ class Stock_report extends BaseController
                             </tr>
                         </thead>
                         <tbody>';
-        $i='';
-        foreach ($data as  $row) {
-            $view.='<tr>
-                                    <td>'.++$i .'</td>
-                                    <td>'.$row->name.'</td>
-                                    <td>'.get_data_by_id('product_category','product_category','prod_cat_id',$row->prod_cat_id).'</td>
-                                    <td>'.$row->quantity.'</td>
-                                    <td>'.showWithCurrencySymbol($row->purchase_price).'</td>
-                                    <td>'.showWithCurrencySymbol($row->selling_price).'</td>
+        $i = '';
+        foreach ($data as $row) {
+            $view .= '<tr>
+                                    <td>' . ++$i . '</td>
+                                    <td>' . $row->name . '</td>
+                                    <td>' . get_data_by_id('product_category', 'product_category', 'prod_cat_id', $row->prod_cat_id) . '</td>
+                                    <td>' . $row->quantity . '</td>
+                                    <td>' . showWithCurrencySymbol($row->purchase_price) . '</td>
+                                    <td>' . showWithCurrencySymbol($row->selling_price) . '</td>
                                 </tr>';
         }
-        $view.='</tbody>
+        $view .= '</tbody>
                         <tfoot>
                             <tr>
                                 <th>No</th>
@@ -130,13 +137,6 @@ class Stock_report extends BaseController
         print $view;
 
     }
-
-
-
-
-
-
-
 
 
 }

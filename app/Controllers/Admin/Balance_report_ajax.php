@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Balance_report_ajax extends BaseController
@@ -24,6 +25,10 @@ class Balance_report_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides Balance report view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -36,14 +41,14 @@ class Balance_report_ajax extends BaseController
 
             //shops cash search(start)
             $shopsTab = DB()->table('shops');
-            $cash = $shopsTab->where('sch_id',$shopId)->get()->getRow()->cash;
+            $cash = $shopsTab->where('sch_id', $shopId)->get()->getRow()->cash;
             //shops cash search(start)
 
             //total bank amount calculet(start)
             $bankCash = 0;
             $bankTab = DB()->table('bank');
-            $bankCashsearc = $bankTab->where('sch_id',$shopId)->get()->getRow();
-            if (!empty($bankCashsearc)){
+            $bankCashsearc = $bankTab->where('sch_id', $shopId)->get()->getRow();
+            if (!empty($bankCashsearc)) {
                 $bankCash = $bankCashsearc->balance;
             }
 
@@ -52,19 +57,19 @@ class Balance_report_ajax extends BaseController
             //total customer balance calculet (start)
             $customerCash = 0;
             $customersTab = DB()->table('customers');
-            $customerCashsearch = $customersTab->where('sch_id',$shopId)->get()->getRow();
-            if (!empty($customerCashsearch)){
+            $customerCashsearch = $customersTab->where('sch_id', $shopId)->get()->getRow();
+            if (!empty($customerCashsearch)) {
                 $customerCash = $customerCashsearch->balance;
             }
             //total customer balance calculet (end)
 
             //total Lone provider balance calculet(start)
             $loan_providerTab = DB()->table('loan_provider');
-            $loanPro = $loan_providerTab->where('sch_id',$shopId)->get()->getResult();
+            $loanPro = $loan_providerTab->where('sch_id', $shopId)->get()->getResult();
 
             $loanProGetCash = 0;
             foreach ($loanPro as $result) {
-                if ($result->balance > 0 ) {
+                if ($result->balance > 0) {
                     $loanProGetCash += $result->balance;
                 }
             }
@@ -74,13 +79,13 @@ class Balance_report_ajax extends BaseController
             //total invoice profite calculet (start)
             $invoiceCash = 0;
             $invoiceTab = DB()->table('invoice');
-            $invoiceCashsearch = $invoiceTab->where('sch_id',$shopId)->get()->getRow();
-            if (!empty($invoiceCashsearch)){
+            $invoiceCashsearch = $invoiceTab->where('sch_id', $shopId)->get()->getRow();
+            if (!empty($invoiceCashsearch)) {
                 $invoiceCash = $invoiceCashsearch->profit;
             }
 
             $productsTab = DB()->table('products');
-            $product = $productsTab->where('sch_id',$shopId)->get()->getResult();
+            $product = $productsTab->where('sch_id', $shopId)->get()->getResult();
             $totalProdPrice = 0;
             foreach ($product as $row) {
                 $totalProdPrice += $row->quantity * $row->purchase_price;
@@ -91,12 +96,11 @@ class Balance_report_ajax extends BaseController
             //total other sale amount calculet (start)
             $otherSaleCash = 0;
             $ledger_other_salesTab = DB()->table('ledger_other_sales');
-            $otherSaleCashSear = $ledger_other_salesTab->where('sch_id',$shopId)->get()->getRow();
-            if (!empty($otherSaleCashSear)){
+            $otherSaleCashSear = $ledger_other_salesTab->where('sch_id', $shopId)->get()->getRow();
+            if (!empty($otherSaleCashSear)) {
                 $otherSaleCash = $otherSaleCashSear->amount;
             }
             //total other sale amount calculet (end)
-
 
 
             //Total balance calculet (start)
@@ -108,8 +112,8 @@ class Balance_report_ajax extends BaseController
             //total employee Balance (start)
             $employeeBalan = 0;
             $employeeTab = DB()->table('employee');
-            $employeeBalanSear = $employeeTab->where('sch_id',$shopId)->get()->getRow();
-            if (!empty($employeeBalanSear)){
+            $employeeBalanSear = $employeeTab->where('sch_id', $shopId)->get()->getRow();
+            if (!empty($employeeBalanSear)) {
                 $employeeBalan = $employeeBalanSear->balance;
             }
             //total employee Balance (end)
@@ -117,10 +121,10 @@ class Balance_report_ajax extends BaseController
 
             //total supplier due balance calculet (start)
             $suppliersTab = DB()->table('suppliers');
-            $suppl = $suppliersTab->where('sch_id',$shopId)->get()->getResult();
+            $suppl = $suppliersTab->where('sch_id', $shopId)->get()->getResult();
             $suppCash = 0;
             foreach ($suppl as $result) {
-                if ($result->balance < 0 ) {
+                if ($result->balance < 0) {
                     $suppCash -= $result->balance;
                 }
             }
@@ -129,7 +133,7 @@ class Balance_report_ajax extends BaseController
 
             // capital
             $shopsCapTab = DB()->table('shops');
-            $capital = $shopsCapTab->where('sch_id',$shopId)->get()->getRow()->capital;
+            $capital = $shopsCapTab->where('sch_id', $shopId)->get()->getRow()->capital;
             $capitalCredit = 0;
             if ($capital < 0) {
                 $capitalCredit -= $capital;
@@ -139,39 +143,38 @@ class Balance_report_ajax extends BaseController
             //total Lone due Cash calculet (start)
             $loanProCash = 0;
             foreach ($loanPro as $result) {
-                if ($result->balance < 0 ) {
+                if ($result->balance < 0) {
                     $loanProCash -= $result->balance;
                 }
             }
-            $totalDueCash = $suppCash + $loanProCash ;
+            $totalDueCash = $suppCash + $loanProCash;
             //total Lone due Cash calculet (end)
 
 
             //total expens amount calculet (start)
             $ledger_expenseTab = DB()->table('ledger_expense');
-            $expenseCash = $ledger_expenseTab->selectSum('amount')->where('sch_id',$shopId)->get()->getRow()->amount;
+            $expenseCash = $ledger_expenseTab->selectSum('amount')->where('sch_id', $shopId)->get()->getRow()->amount;
             //total expens amount calculet (end)
 
 
             //total return sale return profit(start)
             $return_saleTab = DB()->table('return_sale');
-            $returnProfit = $return_saleTab->selectSum('rtn_profit')->where('sch_id',$shopId)->get()->getRow()->rtn_profit;
+            $returnProfit = $return_saleTab->selectSum('rtn_profit')->where('sch_id', $shopId)->get()->getRow()->rtn_profit;
             //total return sale return profit(start)
 
             // Total vat earning (start)
             $vat_registerTab = DB()->table('vat_register');
-            $vatEarning = $vat_registerTab->where('sch_id',$shopId)->get()->getRow()->balance;
+            $vatEarning = $vat_registerTab->where('sch_id', $shopId)->get()->getRow()->balance;
             // Total vat earning (end)
-
 
 
             //Total due balance calculet (start)
             $totalDue = $totalDueCash + $capitalCredit;
-            $totalBalance = $totalCash - $totalDue  ;
+            $totalBalance = $totalCash - $totalDue;
             //Total due balance calculet (end)
 
             $invoice_itemTab = DB()->table('invoice_item');
-            $saleprofit = $invoice_itemTab->selectSum('profit')->where('sch_id',$shopId)->get()->getRow()->profit;
+            $saleprofit = $invoice_itemTab->selectSum('profit')->where('sch_id', $shopId)->get()->getRow()->profit;
 
             $data = array(
                 'cash' => $cash,
@@ -187,13 +190,11 @@ class Balance_report_ajax extends BaseController
                 'loanProGetCash' => $loanProGetCash,
                 'totalBalance' => $totalBalance,
                 'employeeBalan' => $employeeBalan,
-                'returnProfit' =>$returnProfit,
-                'vatEarning'  => $vatEarning,
+                'returnProfit' => $returnProfit,
+                'vatEarning' => $vatEarning,
                 'capital' => $capitalCredit,
-                'profit' =>$saleprofit,
+                'profit' => $saleprofit,
             );
-
-
 
 
             $data['menu'] = view('Admin/menu_report');
@@ -203,20 +204,13 @@ class Balance_report_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Balance_report/list', $data);
             } else {
                 echo view('no_permission');
             }
         }
     }
-
-
-
-
-
-
-
 
 
 }

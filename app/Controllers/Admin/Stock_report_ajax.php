@@ -34,8 +34,6 @@ class Stock_report_ajax extends BaseController
             $shopId = $this->session->shopId;
 
 
-
-
             $data['menu'] = view('Admin/menu_report');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
@@ -43,20 +41,13 @@ class Stock_report_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Stock_report/list', $data);
             } else {
                 echo view('no_permission');
             }
         }
     }
-
-
-
-
-
-
-
 
 
 }

@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Ledger_nagodan_ajax extends BaseController
@@ -24,6 +25,10 @@ class Ledger_nagodan_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -34,7 +39,7 @@ class Ledger_nagodan_ajax extends BaseController
             $shopId = $this->session->shopId;
 
             $table = DB()->table('ledger_nagodan');
-            $data['ledger_nagodan_data'] = $table->where('sch_id',$shopId)->where('deleted IS NULL')->orderBy('ledg_nagodan_id','DESC')->get()->getResult();
+            $data['ledger_nagodan_data'] = $table->where('sch_id', $shopId)->where('deleted IS NULL')->orderBy('ledg_nagodan_id', 'DESC')->get()->getResult();
 
             $data['menu'] = view('Admin/menu_ledger');
             // All Permissions
@@ -43,15 +48,13 @@ class Ledger_nagodan_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Ledger_nagodan/list', $data);
             } else {
                 echo view('no_permission');
             }
         }
     }
-
-
 
 
 }

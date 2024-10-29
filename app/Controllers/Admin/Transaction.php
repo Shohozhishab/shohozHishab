@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Transaction extends BaseController
@@ -23,6 +24,10 @@ class Transaction extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides transaction view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -43,7 +48,7 @@ class Transaction extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Transaction/list', $data);
             } else {
                 echo view('no_permission');
@@ -52,6 +57,10 @@ class Transaction extends BaseController
         }
     }
 
+    /**
+     * @description This method provides transaction create view
+     * @return RedirectResponse|void
+     */
     public function create()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -81,7 +90,7 @@ class Transaction extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
                 echo view('Admin/Transaction/create', $data);
             } else {
                 echo view('no_permission');
@@ -90,6 +99,10 @@ class Transaction extends BaseController
         }
     }
 
+    /**
+     * @description This method store transaction
+     * @return void
+     */
     public function create_action()
     {
         $shopId = $this->session->shopId;
@@ -118,6 +131,10 @@ class Transaction extends BaseController
         }
     }
 
+    /**
+     * @description This method store customer transaction
+     * @return void
+     */
     public function customer_transaction_action()
     {
         $shopId = $this->session->shopId;
@@ -138,9 +155,6 @@ class Transaction extends BaseController
         $chequeAmount = $this->request->getPost('chequeAmount');
 
 
-
-
-
         if ($amount < 0) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">Please enter valid amount<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             die();
@@ -155,7 +169,7 @@ class Transaction extends BaseController
             }
             $availableBalance = checkBankBalance($bankId, $amount);
 
-            if (empty($bankId)){
+            if (empty($bankId)) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">Please select a bank <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 die();
             }
@@ -431,7 +445,10 @@ class Transaction extends BaseController
 
     }
 
-    //customer ledger
+    /**
+     * @description This method customer ledger
+     * @return void
+     */
     public function custData()
     {
 
@@ -479,7 +496,10 @@ class Transaction extends BaseController
         print $view;
     }
 
-    //supplier transaction
+    /**
+     * @description This method store supplier transaction
+     * @return void
+     */
     public function supplier_transaction_action()
     {
         $shopId = $this->session->shopId;
@@ -508,7 +528,7 @@ class Transaction extends BaseController
             }
             $availableBalance = checkBankBalance($bankId, $amount);
 
-            if (empty($bankId)){
+            if (empty($bankId)) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">Please select a bank <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 die();
             }
@@ -522,8 +542,6 @@ class Transaction extends BaseController
             print '<div class="alert alert-danger alert-dismissible" role="alert">Please enter valid amount<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             die();
         }
-
-
 
 
         $shopCheck = check_shop('suppliers', 'supplier_id', $supplierId);
@@ -755,7 +773,10 @@ class Transaction extends BaseController
 
     }
 
-    //supplier ledger
+    /**
+     * @description This method supplier ledger
+     * @return void
+     */
     public function suppData()
     {
         $suppId = $this->request->getPost('suppId');
@@ -818,8 +839,10 @@ class Transaction extends BaseController
         print $view;
     }
 
-
-    //Loan Provider transaction
+    /**
+     * @description This method store Loan Provider transaction
+     * @return void
+     */
     public function loan_pro_transaction_action()
     {
 
@@ -850,7 +873,7 @@ class Transaction extends BaseController
                 $bankUpDataCr = $bankCash + $amount;
             }
             $availableBalance = checkBankBalance($bankId, $amount);
-            if (empty($bankId)){
+            if (empty($bankId)) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">Please select a bank <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 die();
             }
@@ -864,11 +887,6 @@ class Transaction extends BaseController
             print '<div class="alert alert-danger alert-dismissible" role="alert">Please enter valid amount<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             die();
         }
-
-
-
-
-
 
 
         $shopCheck = check_shop('loan_provider', 'loan_pro_id', $loanProId);
@@ -1099,7 +1117,10 @@ class Transaction extends BaseController
 
     }
 
-    //loan provider ledger
+    /**
+     * @description This method Loan Provider ledger
+     * @return void
+     */
     public function lonProvData()
     {
         $lonProvId = $this->request->getPost('lonProvId');
@@ -1160,8 +1181,10 @@ class Transaction extends BaseController
         print $view;
     }
 
-
-    //Bank transaction
+    /**
+     * @description This method store bank transaction
+     * @return void
+     */
     public function bank_transaction_action()
     {
         $shopId = $this->session->shopId;
@@ -1271,7 +1294,10 @@ class Transaction extends BaseController
 
     }
 
-    //bank ledger
+    /**
+     * @description This method store bank ledger
+     * @return void
+     */
     public function bankData()
     {
         $bankId = $this->request->getPost('bankId');
@@ -1325,6 +1351,10 @@ class Transaction extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method check bank balance
+     * @return void
+     */
     public function check_bank_balance()
     {
 
@@ -1341,8 +1371,10 @@ class Transaction extends BaseController
 
     }
 
-
-    //expense_transaction
+    /**
+     * @description This method store expense transaction
+     * @return void
+     */
     public function expense_transaction_action()
     {
         $shopId = $this->session->shopId;
@@ -1362,7 +1394,7 @@ class Transaction extends BaseController
                 $bankUpData = $bankCash - $amount;
             }
             $availableBalance = checkBankBalance($bankId, $amount);
-            if (empty($bankId)){
+            if (empty($bankId)) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">Please select a bank <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 die();
             }
@@ -1478,8 +1510,10 @@ class Transaction extends BaseController
         }
 
     }
-
-    //otherSales_transaction
+    /**
+     * @description This method store other sales transaction
+     * @return void
+     */
     public function otherSales_transaction_action()
     {
         $shopId = $this->session->shopId;
@@ -1558,7 +1592,10 @@ class Transaction extends BaseController
 
     }
 
-
+    /**
+     * @description This method store salary employee transaction
+     * @return void
+     */
     public function salaryEmployee_transaction_action()
     {
         $shopId = $this->session->shopId;
@@ -1583,7 +1620,7 @@ class Transaction extends BaseController
             }
             $availableBalance = checkBankBalance($bankId, $amount);
 
-            if (empty($bankId)){
+            if (empty($bankId)) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">Please select a bank <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 die();
             }
@@ -1703,6 +1740,10 @@ class Transaction extends BaseController
 
     }
 
+    /**
+     * @description This method search salary employee
+     * @return void
+     */
     public function search_employeeSalary()
     {
         $employeeId = $this->request->getPost('id');
@@ -1712,6 +1753,10 @@ class Transaction extends BaseController
         print $query->salary;
     }
 
+    /**
+     * @description This method store vat pay transaction
+     * @return void
+     */
     public function vat_pay_action()
     {
 
@@ -1739,7 +1784,7 @@ class Transaction extends BaseController
                 $bankUpData = $bankCash - $amount;
             }
             $availableBalance = checkBankBalance($bankId, $amount);
-            if (empty($bankId)){
+            if (empty($bankId)) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">Please select a bank <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 die();
             }
@@ -1871,6 +1916,10 @@ class Transaction extends BaseController
 
     }
 
+    /**
+     * @description This method ledger vat pay
+     * @return void
+     */
     public function vatLedgerData()
     {
         $vatId = $this->request->getPost('vatId');
@@ -1926,7 +1975,11 @@ class Transaction extends BaseController
         print $view;
     }
 
-
+    /**
+     * @description This method store money receipt transaction
+     * @param int $id
+     * @return RedirectResponse|void
+     */
     public function moneyReceipt($id)
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -1941,7 +1994,7 @@ class Transaction extends BaseController
             $data['money'] = $transactionTab->where('trans_id', $id)->get()->getResult();
 
             $shopsTab = DB()->table('shops');
-            $data['shops'] =$shopsTab->where('sch_id', $shopId)->get()->getResult();
+            $data['shops'] = $shopsTab->where('sch_id', $shopId)->get()->getResult();
             $data['transactionId'] = $id;
 
 
@@ -1962,6 +2015,11 @@ class Transaction extends BaseController
         }
     }
 
+    /**
+     * @description This method store salary receipt transaction
+     * @param int $id
+     * @return RedirectResponse|void
+     */
     public function salaryreceipt($id)
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -1993,7 +2051,13 @@ class Transaction extends BaseController
         }
     }
 
-    public function read($id){
+    /**
+     * @description This method transaction view
+     * @param int $id
+     * @return RedirectResponse|void
+     */
+    public function read($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
@@ -2015,7 +2079,7 @@ class Transaction extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['read'] == 1) {
+            if (isset($data['mod_access']) and $data['read'] == 1) {
                 echo view('Admin/Transaction/read', $data);
             } else {
                 echo view('no_permission');

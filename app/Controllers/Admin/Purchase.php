@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Libraries\Mycart;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Purchase extends BaseController
@@ -23,35 +24,38 @@ class Purchase extends BaseController
         $this->validation = \Config\Services::validation();
         $this->session = \Config\Services::session();
         $this->crop = \Config\Services::image();
-//        $this->cart = \Config\Services::cart();
         $this->cart = new Mycart();
     }
 
+    /**
+     * @description This method provides purchase view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $purchaseTable = DB()->table('purchase');
-            $data['purchase_data'] = $purchaseTable->where('sch_id',$shopId)->get()->getResult();
+            $data['purchase_data'] = $purchaseTable->where('sch_id', $shopId)->get()->getResult();
 
 
             //purchase table null value delete (start)
             $purcTable = DB()->table('purchase');
-            $purchId =$purcTable->where('sch_id', $shopId)->where('due', NULL)->get()->getResult();
+            $purchId = $purcTable->where('sch_id', $shopId)->where('due', NULL)->get()->getResult();
             foreach ($purchId as $value) {
                 // purchasa itame fiend count (start)
                 $purchase_itemTable = DB()->table('purchase_item');
-                $purItem =$purchase_itemTable->where('purchase_id', $value->purchase_id)->countAllResults();
+                $purItem = $purchase_itemTable->where('purchase_id', $value->purchase_id)->countAllResults();
                 // purchasa itame fiend count (end)
 
                 //deleted Nul value in purchase (start)
                 if ($purItem < 1) {
                     $purcDelTable = DB()->table('purchase');
-                    $purcDelTable->where('purchase_id',$value->purchase_id)->delete();
+                    $purcDelTable->where('purchase_id', $value->purchase_id)->delete();
                 }
                 //deleted Nul value in purchase (end)
             }
@@ -61,26 +65,31 @@ class Purchase extends BaseController
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
-            echo view('Admin/Purchase/list',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
+                echo view('Admin/Purchase/list', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
 
-    public function create(){
+    /**
+     * @description This method provides purchase create view
+     * @return RedirectResponse|void
+     */
+    public function create()
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Purchase/create_action');
 
@@ -88,21 +97,26 @@ class Purchase extends BaseController
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
-                echo view('Admin/Purchase/create',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
+                echo view('Admin/Purchase/create', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
 
-    public function create_action(){
+    /**
+     * @description This method store purchase
+     * @return RedirectResponse
+     */
+    public function create_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -117,9 +131,9 @@ class Purchase extends BaseController
         if ($this->validation->run($data) == FALSE) {
             $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
             return redirect()->to(site_url('Admin/Purchase/create'));
-        }else{
+        } else {
 
-            $shopCheck = check_shop('suppliers','supplier_id',$data['supplier_id']);
+            $shopCheck = check_shop('suppliers', 'supplier_id', $data['supplier_id']);
             if ($shopCheck == 1) {
 
                 $datapur = array(
@@ -144,27 +158,32 @@ class Purchase extends BaseController
                     return redirect()->to(site_url('Admin/Purchase/existing_product'));
                 }
 
-            }else{
-                $this->session->setFlashdata('message','<div class="alert alert-danger alert-dismissible" role="alert">please select a valid supplier<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+            } else {
+                $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">please select a valid supplier<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
                 return redirect()->to(site_url('Admin/Purchase/create'));
             }
 
         }
     }
 
-    public function new_product(){
+    /**
+     * @description This method new product
+     * @return RedirectResponse|void
+     */
+    public function new_product()
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Purchase/product_create_action');
-            if (empty($this->session->purchaseId)){
+            if (empty($this->session->purchaseId)) {
                 return redirect()->to(site_url('Admin/Purchase/create'));
             }
-            if (!empty($this->session->cartType)){
-                if ($this->session->cartType == 'sale'){
+            if (!empty($this->session->cartType)) {
+                if ($this->session->cartType == 'sale') {
                     $this->cart->destroy();
                 }
             }
@@ -176,33 +195,38 @@ class Purchase extends BaseController
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
             if ($data['create'] == 1) {
-                echo view('Admin/Purchase/new_product',$data);
-            }else {
+                echo view('Admin/Purchase/new_product', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
 
-    public function existing_product(){
+    /**
+     * @description This method existing product
+     * @return RedirectResponse|void
+     */
+    public function existing_product()
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Purchase/existing_create_action');
-            if (empty($this->session->purchaseId)){
+            if (empty($this->session->purchaseId)) {
                 return redirect()->to(site_url('Admin/Purchase/create'));
             }
-            if (!empty($this->session->cartType)){
-                if ($this->session->cartType == 'sale'){
+            if (!empty($this->session->cartType)) {
+                if ($this->session->cartType == 'sale') {
                     $this->cart->destroy();
                 }
             }
@@ -211,30 +235,34 @@ class Purchase extends BaseController
             $data['purchaseId'] = $this->session->purchaseId;
 
             $proTable = DB()->table('products');
-            $data['product'] = $proTable->where('supplier_id',$data['supplierId'])->get()->getResult();
+            $data['product'] = $proTable->where('supplier_id', $data['supplierId'])->get()->getResult();
 
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
             if ($data['create'] == 1) {
-                echo view('Admin/Purchase/existing_product',$data);
-            }else {
+                echo view('Admin/Purchase/existing_product', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
 
 
-
     }
 
-    public function existing_create_action(){
+    /**
+     * @description This method store purchase
+     * @return RedirectResponse
+     */
+    public function existing_create_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -246,10 +274,10 @@ class Purchase extends BaseController
         $productQuantity = $this->request->getPost('quantity[]');
         $productPrice = $this->request->getPost('purchase_price[]');
         //payment data
-        $totalPrice = str_replace( ',', '', $this->request->getPost('totalPrice'));
-        $cashAmount = str_replace( ',', '', $this->request->getPost('cash'));
-        $bankAmount = str_replace( ',', '', $this->request->getPost('bank'));
-        $dueAmount = str_replace( ',', '', $this->request->getPost('due'));
+        $totalPrice = str_replace(',', '', $this->request->getPost('totalPrice'));
+        $cashAmount = str_replace(',', '', $this->request->getPost('cash'));
+        $bankAmount = str_replace(',', '', $this->request->getPost('bank'));
+        $dueAmount = str_replace(',', '', $this->request->getPost('due'));
         $bankId = $this->request->getPost('bank_id');
 
         DB()->transStart();
@@ -260,21 +288,21 @@ class Purchase extends BaseController
 
             $suppData = array(
                 'balance' => $newCash,
-                'updatedBy' =>$userId,
+                'updatedBy' => $userId,
             );
             $tabsuppliers = DB()->table('suppliers');
-            $tabsuppliers->where('supplier_id',$supplierId)->update($suppData);
+            $tabsuppliers->where('supplier_id', $supplierId)->update($suppData);
 
             //create suppliers ledger
             $lgSuplData = array(
                 'sch_id' => $shopId,
-                'supplier_id'=>$supplierId,
-                'purchase_id'=>$purchaseId,
-                'particulars'=>'Purchase Cash Due',
-                'trangaction_type'=>'Cr.',
-                'amount'=>$totalPrice,
-                'rest_balance'=>$newCash,
-                'createdBy'=>$userId,
+                'supplier_id' => $supplierId,
+                'purchase_id' => $purchaseId,
+                'particulars' => 'Purchase Cash Due',
+                'trangaction_type' => 'Cr.',
+                'amount' => $totalPrice,
+                'rest_balance' => $newCash,
+                'createdBy' => $userId,
                 'createdDtm' => date('Y-m-d h:i:s')
             );
             $tabledger_suppliers = DB()->table('ledger_suppliers');
@@ -287,22 +315,19 @@ class Purchase extends BaseController
             $restBalPurc = $purchaseBal + $totalPrice;
 
 
-
             $purUpdata = array('purchase_balance' => $restBalPurc);
             $tabshops = DB()->table('shops');
             $tabshops->where('sch_id', $shopId)->update($purUpdata);
 
 
-
-
             $purLedgData = array(
                 'sch_id' => $shopId,
-                'purchase_id'=>$purchaseId,
-                'trangaction_type'=>'Dr.',
-                'particulars'=>'New purchase amount',
-                'amount'=>$totalPrice,
-                'rest_balance'=>$restBalPurc,
-                'createdBy'=>$userId,
+                'purchase_id' => $purchaseId,
+                'trangaction_type' => 'Dr.',
+                'particulars' => 'New purchase amount',
+                'amount' => $totalPrice,
+                'rest_balance' => $restBalPurc,
+                'createdBy' => $userId,
                 'createdDtm' => date('Y-m-d h:i:s')
             );
             $tabledger_purchase = DB()->table('ledger_purchase');
@@ -315,28 +340,24 @@ class Purchase extends BaseController
             $restBalStock = $stockBal + $totalPrice;
 
 
-
             $stockUpdata = array('stockAmount' => $restBalStock);
             $tabshopsSt = DB()->table('shops');
             $tabshopsSt->where('sch_id', $shopId)->update($stockUpdata);
 
 
-
-
             $stockLedgData = array(
                 'sch_id' => $shopId,
-                'purchase_id'=>$purchaseId,
-                'trangaction_type'=>'Dr.',
-                'particulars'=>'New purchase amount',
-                'amount'=>$totalPrice,
-                'rest_balance'=>$restBalStock,
-                'createdBy'=>$userId,
+                'purchase_id' => $purchaseId,
+                'trangaction_type' => 'Dr.',
+                'particulars' => 'New purchase amount',
+                'amount' => $totalPrice,
+                'rest_balance' => $restBalStock,
+                'createdBy' => $userId,
                 'createdDtm' => date('Y-m-d h:i:s')
             );
             $tabledger_stock = DB()->table('ledger_stock');
             $tabledger_stock->insert($stockLedgData);
             // stock balance update and ledger create (end)
-
 
 
             if ($cashAmount > 0) {
@@ -348,26 +369,25 @@ class Purchase extends BaseController
                     $upCahs = $shopsCash - $cashAmount;
                     $shopsData = array(
                         'cash' => $upCahs,
-                        'updatedBy' =>$userId,
+                        'updatedBy' => $userId,
                     );
                     $tabshops = DB()->table('shops');
-                    $tabshops->where('sch_id',$shopId)->update($shopsData);
+                    $tabshops->where('sch_id', $shopId)->update($shopsData);
 
                     //nagodan ledger create
                     $lgNagData = array(
                         'sch_id' => $shopId,
-                        'purchase_id'=>$purchaseId,
-                        'trangaction_type'=>'Cr.',
-                        'particulars'=>'Purchase Cash Pay',
-                        'amount'=>$cashAmount,
-                        'rest_balance'=>$upCahs,
-                        'createdBy'=>$userId,
+                        'purchase_id' => $purchaseId,
+                        'trangaction_type' => 'Cr.',
+                        'particulars' => 'Purchase Cash Pay',
+                        'amount' => $cashAmount,
+                        'rest_balance' => $upCahs,
+                        'createdBy' => $userId,
                         'createdDtm' => date('Y-m-d h:i:s')
                     );
                     $tabledger_nagodan = DB()->table('ledger_nagodan');
                     $tabledger_nagodan->insert($lgNagData);
                     //purshase pay cash amount calculet to shops cash and update shops cash or create ledger_nagodan statment in ledger_nagodan table (end)
-
 
 
                     //purshase pay cash amount calculet to suppliers balance and update suppliers balance or create supplier ledger in ledger_suppliers table (start)
@@ -376,21 +396,21 @@ class Purchase extends BaseController
 
                     $cashsuppData = array(
                         'balance' => $suppCash,
-                        'updatedBy' =>$userId,
+                        'updatedBy' => $userId,
                     );
                     $tabsuppliers = DB()->table('suppliers');
-                    $tabsuppliers->where('supplier_id',$supplierId)->update($cashsuppData);
+                    $tabsuppliers->where('supplier_id', $supplierId)->update($cashsuppData);
 
                     //suppliers ledger create
                     $lgSuplData = array(
                         'sch_id' => $shopId,
-                        'supplier_id'=>$supplierId,
-                        'purchase_id'=>$purchaseId,
-                        'particulars'=>'Purchase Cash Pay',
-                        'trangaction_type'=>'Dr.',
-                        'amount'=>$cashAmount,
-                        'rest_balance'=>$suppCash,
-                        'createdBy'=>$userId,
+                        'supplier_id' => $supplierId,
+                        'purchase_id' => $purchaseId,
+                        'particulars' => 'Purchase Cash Pay',
+                        'trangaction_type' => 'Dr.',
+                        'amount' => $cashAmount,
+                        'rest_balance' => $suppCash,
+                        'createdBy' => $userId,
                         'createdDtm' => date('Y-m-d h:i:s')
                     );
                     $tabledger_suppliers = DB()->table('ledger_suppliers');
@@ -409,27 +429,26 @@ class Purchase extends BaseController
                     $upCahs = $bankCash - $bankAmount;
                     $bankData = array(
                         'balance' => $upCahs,
-                        'updatedBy' =>$userId,
+                        'updatedBy' => $userId,
                     );
                     $tabbank = DB()->table('bank');
-                    $tabbank->where('bank_id',$bankId)->update($bankData);
+                    $tabbank->where('bank_id', $bankId)->update($bankData);
 
                     //bank ledger create
                     $lgBankData = array(
                         'sch_id' => $shopId,
-                        'bank_id'=>$bankId,
-                        'purchase_id'=>$purchaseId,
-                        'trangaction_type'=>'Cr.',
-                        'particulars'=>'Purchase Bank Pay',
-                        'amount'=>$bankAmount,
-                        'rest_balance'=>$upCahs,
-                        'createdBy'=>$userId,
+                        'bank_id' => $bankId,
+                        'purchase_id' => $purchaseId,
+                        'trangaction_type' => 'Cr.',
+                        'particulars' => 'Purchase Bank Pay',
+                        'amount' => $bankAmount,
+                        'rest_balance' => $upCahs,
+                        'createdBy' => $userId,
                         'createdDtm' => date('Y-m-d h:i:s')
                     );
                     $tabledger_bank = DB()->table('ledger_bank');
                     $tabledger_bank->insert($lgBankData);
                     //purshase pay bank amountcalculet to bank balance and update bank balance or create bank ledger in ledger_bank table (end)
-
 
 
                     //purshase pay bank amount calculet to suppliers balance and update suppliers balance or create supplier ledger in ledger_suppliers table (start)
@@ -438,21 +457,21 @@ class Purchase extends BaseController
 
                     $banksuppData = array(
                         'balance' => $suppBaCash,
-                        'updatedBy' =>$userId,
+                        'updatedBy' => $userId,
                     );
                     $tabsuppliers = DB()->table('suppliers');
-                    $tabsuppliers->where('supplier_id',$supplierId)->update($banksuppData);
+                    $tabsuppliers->where('supplier_id', $supplierId)->update($banksuppData);
 
                     //suppliers ledger create
                     $lgSuplData = array(
                         'sch_id' => $shopId,
-                        'supplier_id'=>$supplierId,
-                        'purchase_id'=>$purchaseId,
-                        'particulars'=>'Purchase Bank Pay',
-                        'trangaction_type'=>'Dr.',
-                        'amount'=>$bankAmount,
-                        'rest_balance'=>$suppBaCash,
-                        'createdBy'=>$userId,
+                        'supplier_id' => $supplierId,
+                        'purchase_id' => $purchaseId,
+                        'particulars' => 'Purchase Bank Pay',
+                        'trangaction_type' => 'Dr.',
+                        'amount' => $bankAmount,
+                        'rest_balance' => $suppBaCash,
+                        'createdBy' => $userId,
                         'createdDtm' => date('Y-m-d h:i:s')
                     );
                     $tabledger_suppliers = DB()->table('ledger_suppliers');
@@ -462,10 +481,8 @@ class Purchase extends BaseController
             }
 
 
-
-
             //purchase product insert in product table and purchase item table (start)
-            foreach($returnchecked as $value){
+            foreach ($returnchecked as $value) {
                 $k = array_flip($products);
                 $key = $k[$value];
 
@@ -473,7 +490,7 @@ class Purchase extends BaseController
                 $quantity = $productQuantity[$key];
                 $price = $productPrice[$key];
                 //Update each product quantity and price
-                $exixQunt = get_data_by_id('quantity','products', 'prod_id',$product_id);
+                $exixQunt = get_data_by_id('quantity', 'products', 'prod_id', $product_id);
                 $newQunt = $exixQunt + $quantity;
 
                 $data = array(
@@ -484,13 +501,13 @@ class Purchase extends BaseController
                 $tabproducts->where('prod_id', $product_id)->update($data);
 
                 //insetr purchase Item in purchase item table
-                $total_price = $price *$quantity;
+                $total_price = $price * $quantity;
                 $purItemData = array(
                     'prod_id' => $product_id,
                     'purchase_id' => $purchaseId,
                     'quantity' => $quantity,
                     'purchase_price' => $price,
-                    'total_price'=> $total_price,
+                    'total_price' => $total_price,
                     'createdBy' => $userId,
                     'createdDtm' => date('Y-m-d h:i:s')
                 );
@@ -498,7 +515,6 @@ class Purchase extends BaseController
                 $tabpurchase_item->insert($purItemData);
             }
             //purchase product insert in product table and purchase item table (end)
-
 
 
             //purchase all pay amount detail Update in purchase table(start)
@@ -511,9 +527,9 @@ class Purchase extends BaseController
                 'updatedBy' => $userId,
             );
             $tabpurchase = DB()->table('purchase');
-            $tabpurchase->where('purchase_id',$purchaseId)->update($parsData);
+            $tabpurchase->where('purchase_id', $purchaseId)->update($parsData);
             //purchase all pay amount detail Update in purchase table(end)
-        }else{
+        } else {
             $this->session->set_flashdata('message', '<div style="margin-top: 12px" class="alert alert-danger" id="message">Invalid Quantity</div>');
             redirect(site_url('purchase'));
         }
@@ -524,25 +540,32 @@ class Purchase extends BaseController
         return redirect()->to(site_url('Admin/Purchase'));
     }
 
-
-
-
-    public function check_sub_cat(){
+    /**
+     * @description This method check sub cat
+     * @return void
+     */
+    public function check_sub_cat()
+    {
         $shopId = $this->session->shopId;
 
         $Id = $this->request->getPost('ID');
         $product_categoryTable = DB()->table('product_category');
-        $query = $product_categoryTable->where('parent_pro_cat',$Id)->where('sch_id',$shopId)->where("deleted IS NULL")->get()->getResult();
+        $query = $product_categoryTable->where('parent_pro_cat', $Id)->where('sch_id', $shopId)->where("deleted IS NULL")->get()->getResult();
         $options = '';
         foreach ($query as $row) {
 
             $options .= '<option value="' . $row->prod_cat_id . '" ';
-            $options .= '>' . $row->product_category. '</option>';
+            $options .= '>' . $row->product_category . '</option>';
         }
         print $options;
     }
 
-    public function addCart(){
+    /**
+     * @description This method add cart
+     * @return void
+     */
+    public function addCart()
+    {
 
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
@@ -566,11 +589,9 @@ class Purchase extends BaseController
         ]);
 
         if ($this->validation->run($data) == FALSE) {
-//            $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-//            return redirect()->to(site_url('Admin/Purchase/create'));
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
-            if($data['qty'] > 0) {
+        } else {
+            if ($data['qty'] > 0) {
                 $i = count($this->cart->contents());
                 $data2 = array(
                     'id' => ++$i,
@@ -585,24 +606,39 @@ class Purchase extends BaseController
                 $this->cart->insert($data2);
                 $this->session->set('cartType', 'purchase');
 
-            }else{
-                 print '<div class="alert alert-danger alert-dismissible" role="alert">Enter a valid quantity! <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            } else {
+                print '<div class="alert alert-danger alert-dismissible" role="alert">Enter a valid quantity! <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
 
         }
 
     }
 
-    public function remove_cart(){
+    /**
+     * @description This method remove cart
+     * @return void
+     */
+    public function remove_cart()
+    {
         $id = $this->request->getPost('id');
         $this->cart->remove($id);
     }
 
-    public function clearCart(){
+    /**
+     * @description This method clear cart
+     * @return void
+     */
+    public function clearCart()
+    {
         $this->cart->destroy();
     }
 
-    public function check_shop_balance(){
+    /**
+     * @description This method check shop balance
+     * @return int
+     */
+    public function check_shop_balance()
+    {
         $shopId = $this->session->shopId;
         $cash = $this->request->getPost('cash');
 
@@ -610,38 +646,46 @@ class Purchase extends BaseController
         $query = $shopsTable->where('sch_id', $shopId)->get()->getRow();
 
         $balance = $query->cash;
-        if ($cash > $balance ) {
-            //print '<span style="color:red">Balance is too low</span>';
+        if ($cash > $balance) {
             return print '0';
-        }else {
-            //print '<span style="color:green">Balance is ok</span>';
+        } else {
             return print '1';
         }
     }
 
-    public function check_bank_balance(){
+    /**
+     * @description This method check bank balance
+     * @return int
+     */
+    public function check_bank_balance()
+    {
         $amount = $this->request->getPost('balance');
         $bankId = $this->request->getPost('bank_id');
 
         $bankBalance = get_data_by_id('balance', 'bank', 'bank_id', $bankId);
-        if ($amount > $bankBalance ) {
+        if ($amount > $bankBalance) {
             return print '0';
-        }else {
+        } else {
             return print '1';
         }
     }
 
-    public function product_create_action(){
+    /**
+     * @description This method store products
+     * @return RedirectResponse
+     */
+    public function product_create_action()
+    {
         $userId = $this->session->userId;
         $shopId = $this->session->shopId;
 
         $purchaseId = $this->request->getPost('purchase_id');
         $supplierId = $this->request->getPost('supplier_id');
 
-        $totalPrice = str_replace( ',', '', $this->request->getPost('totalPrice'));
-        $cashAmount = str_replace( ',', '', $this->request->getPost('cash'));
-        $bankAmount = str_replace( ',', '', $this->request->getPost('bank'));
-        $dueAmount = str_replace( ',', '', $this->request->getPost('due'));
+        $totalPrice = str_replace(',', '', $this->request->getPost('totalPrice'));
+        $cashAmount = str_replace(',', '', $this->request->getPost('cash'));
+        $bankAmount = str_replace(',', '', $this->request->getPost('bank'));
+        $dueAmount = str_replace(',', '', $this->request->getPost('due'));
         $bankId = $this->request->getPost('bank_id');
 
         $name = $this->request->getPost('name[]');
@@ -662,12 +706,12 @@ class Purchase extends BaseController
                 return redirect()->to(site_url('Admin/Purchase/new_product'));
             }
 
-            if (!empty($cashAmount) && $cashAmount < 0){
+            if (!empty($cashAmount) && $cashAmount < 0) {
                 $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">Please enter valid amount<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
                 return redirect()->to(site_url('Admin/Purchase/new_product'));
             }
 
-            if (!empty($bankAmount) && $bankAmount < 0){
+            if (!empty($bankAmount) && $bankAmount < 0) {
                 $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">Please enter valid amount<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
                 return redirect()->to(site_url('Admin/Purchase/new_product'));
             }
@@ -940,62 +984,49 @@ class Purchase extends BaseController
 
             $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
             return redirect()->to(site_url('Admin/Purchase'));
-        }else{
+        } else {
             $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">Your cart is empty! <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
             return redirect()->to(site_url('Admin/Purchase/new_product'));
         }
 
     }
 
-    public function view($id){
+    /**
+     * @description This method provides purchase view
+     * @param int $id
+     * @return RedirectResponse|void
+     */
+    public function view($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $purchaseTable = DB()->table('purchase');
-            $data['purchase'] = $purchaseTable->where('purchase_id',$id)->get()->getRow();
+            $data['purchase'] = $purchaseTable->where('purchase_id', $id)->get()->getRow();
 
             $purchase_itemTable = DB()->table('purchase_item');
-            $data['purchaseItame'] = $purchase_itemTable->where('purchase_id',$id)->get()->getResult();
+            $data['purchaseItame'] = $purchase_itemTable->where('purchase_id', $id)->get()->getResult();
             $data['purchaseId'] = $id;
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['read'] == 1) {
-                echo view('Admin/Purchase/view',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['read'] == 1) {
+                echo view('Admin/Purchase/view', $data);
+            } else {
                 echo view('no_permission');
             }
             echo view('Admin/footer');
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 }

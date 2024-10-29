@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\Customer_typeModel;
 use App\Models\CustomersModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Customers_ajax extends BaseController
@@ -27,38 +28,47 @@ class Customers_ajax extends BaseController
         $this->session = \Config\Services::session();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
-            $data['customer'] = $this->customersModel->where('sch_id',$shopId)->orderBy('customer_name','ASC')->findAll();
+            $data['customer'] = $this->customersModel->where('sch_id', $shopId)->orderBy('customer_name', 'ASC')->findAll();
 
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
 
-            if (isset($data['mod_access']) AND $data['create'] == 1)  {
-            echo view('Admin/Customers/list',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
+                echo view('Admin/Customers/list', $data);
+            } else {
                 echo view('no_permission');
             }
         }
     }
 
-    public function create(){
+    /**
+     * @description This method provides create view
+     * @return RedirectResponse|void
+     */
+    public function create()
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Customers/create_action');
             $data['action2'] = base_url('Admin/Customers/existing_create_action');
@@ -66,43 +76,53 @@ class Customers_ajax extends BaseController
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
-                echo view('Admin/Customers/create',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
+                echo view('Admin/Customers/create', $data);
+            } else {
                 echo view('no_permission');
             }
         }
     }
 
-    public function update($id){
+    /**
+     * @description This method provides update view
+     * @param $id
+     * @return RedirectResponse|void
+     */
+    public function update($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
-            $data['customer'] = $this->customersModel->where('customer_id',$id)->where('sch_id',$shopId)->first();
-
+            $data['customer'] = $this->customersModel->where('customer_id', $id)->where('sch_id', $shopId)->first();
 
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['update'] == 1) {
-                echo view('Admin/Customers/update',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['update'] == 1) {
+                echo view('Admin/Customers/update', $data);
+            } else {
                 echo view('no_permission');
             }
         }
     }
 
-    public function update_action(){
+    /**
+     * @description This method provides update action
+     * @return void
+     */
+    public function update_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -116,21 +136,27 @@ class Customers_ajax extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
-            if ($this->customer_typeModel->update($data['cus_type_id'],$data)){
+        } else {
+            if ($this->customer_typeModel->update($data['cus_type_id'], $data)) {
                 print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
     }
 
-    public function transaction($id){
+    /**
+     * @description This method provides transaction view
+     * @param $id
+     * @return RedirectResponse|void
+     */
+    public function transaction($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $data['id'] = $id;
 
@@ -140,22 +166,16 @@ class Customers_ajax extends BaseController
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
             if ($data['mod_access'] == 1) {
-                echo view('Admin/Customers/transaction',$data);
-            }else {
+                echo view('Admin/Customers/transaction', $data);
+            } else {
                 echo view('no_permission');
             }
         }
     }
-
-
-
-
-
-
 
 
 }
