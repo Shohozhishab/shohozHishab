@@ -131,6 +131,8 @@
                     Etsy doostang zoodles disqus groupon greplin oooj voxy zoodles, weebly ning heekya handango imeem plugg
                     dopplr jibjab, movity jajah plickers sifteo edmodo ifttt zimbra.
                 </p>
+                <?php $userId = get_data_by_id('createdBy','invoice','invoice_id',$invoiceId); ?>
+                <p>Created By: <?php echo get_data_by_id('name','users','user_id',$userId);?></p>
             </div>
             <!-- /.col -->
             <div class="col-xs-6">
