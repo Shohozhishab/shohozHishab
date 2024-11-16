@@ -79,7 +79,6 @@ class License extends BaseController
      */
     public function create_action()
     {
-        $supuserId = $this->session->userIdSuper;
         $licKey = uniqid();
 
         $data['sch_id'] = $this->request->getPost('sch_id');

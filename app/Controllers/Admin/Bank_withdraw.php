@@ -70,7 +70,6 @@ class Bank_withdraw extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Bank_withdraw/create_action');
 
             $data['menu'] = view('Admin/menu_bank');

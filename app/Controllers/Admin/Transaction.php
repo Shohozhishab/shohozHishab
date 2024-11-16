@@ -68,7 +68,6 @@ class Transaction extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
             $data['button'] = 'Process';
             $data['action'] = base_url('Admin/Transaction/customer_transaction_action');
@@ -478,8 +477,7 @@ class Transaction extends BaseController
             $particulars = ($row->particulars == NULL) ? "Pay due" : $row->particulars;
             $amountCr = ($row->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($row->amount);
             $amountDr = ($row->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($row->amount);
-            $trans_id = ($row->trans_id == NULL) ? "---" : $row->trans_id;
-            $invoice_id = ($row->invoice_id == NULL) ? "---" : $row->invoice_id;
+
             $view .= '<tr>
                                     <td>' . ++$i . '</td>
                                     <td>' . bdDateFormat($row->createdDtm) . '</td>
@@ -808,8 +806,7 @@ class Transaction extends BaseController
             $particulars = ($row->particulars == NULL) ? "Purchase" : $row->particulars;
             $amountCr = ($row->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($row->amount);
             $amountDr = ($row->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($row->amount);
-            $transId = ($row->trans_id == NULL) ? "---" : $row->trans_id;
-            $purchaseId = ($row->purchase_id == NULL) ? "---" : $row->purchase_id;
+
             $view .= '<tr>
                                     <td>' . ++$i . '</td>
                                     <td>' . bdDateFormat($row->createdDtm) . '</td>
@@ -1942,7 +1939,7 @@ class Transaction extends BaseController
                                 </tr>
                             </thead>
                             <tbody>';
-        $i = '';
+
         foreach ($data as $row) {
             $particulars = ($row->particulars == NULL) ? "Loan" : $row->particulars;
             $vat_register = get_data_by_id('name', 'vat_register', "vat_id", $row->vat_id);
@@ -1988,7 +1985,6 @@ class Transaction extends BaseController
             return redirect()->to(site_url('Admin/login'));
         } else {
             $shopId = $this->session->shopId;
-            $userId = $this->session->userId;
 
             $transactionTab = DB()->table('transaction');
             $data['money'] = $transactionTab->where('trans_id', $id)->get()->getResult();
@@ -2028,7 +2024,6 @@ class Transaction extends BaseController
             return redirect()->to(site_url('Admin/login'));
         } else {
             $shopId = $this->session->shopId;
-            $userId = $this->session->userId;
             $shopTab = DB()->table('shops');
             $data['shops'] = $shopTab->where('sch_id', $shopId)->get()->getResult();
             $data['transactionId'] = $id;
@@ -2063,8 +2058,6 @@ class Transaction extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
-            $userId = $this->session->userId;
 
             $transactionTab = DB()->table('transaction');
             $data['trans'] = $transactionTab->where('trans_id', $id)->get()->getRow();

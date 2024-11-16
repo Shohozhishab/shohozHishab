@@ -130,7 +130,7 @@ class Settings extends BaseController
             //old image unlink
             $old_img = get_data_by_id('pic', 'admin', 'user_id', $data['user_id']);
             if (!empty($old_img)) {
-                unlink($target_dir . '' . $old_img);
+                unlink($target_dir .  $old_img);
             }
 
             //new image uplode
@@ -138,8 +138,8 @@ class Settings extends BaseController
             $namePic = $pic->getRandomName();
             $pic->move($target_dir, $namePic);
             $pro_nameimg = 'profile_' . $pic->getName();
-            $this->crop->withFile($target_dir . '' . $namePic)->fit(160, 160, 'center')->save($target_dir . '' . $pro_nameimg);
-            unlink($target_dir . '' . $namePic);
+            $this->crop->withFile($target_dir .  $namePic)->fit(160, 160, 'center')->save($target_dir .  $pro_nameimg);
+            unlink($target_dir .  $namePic);
             $data['pic'] = $pro_nameimg;
         }
 

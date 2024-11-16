@@ -184,7 +184,6 @@ class Role extends BaseController
      */
     public function update_action()
     {
-        $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $data['role_id'] = $this->request->getPost('role_id');

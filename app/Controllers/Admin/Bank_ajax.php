@@ -67,7 +67,6 @@ class Bank_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Bank/create_action');
             $data['action2'] = base_url('Admin/Bank/existing_create_action');
 
@@ -99,7 +98,6 @@ class Bank_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Bank/update_action');
             $bankTable = DB()->table('bank');
             $data['bank'] = $bankTable->where('bank_id', $id)->get()->getRow();

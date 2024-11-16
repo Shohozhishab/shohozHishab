@@ -94,7 +94,7 @@ class Ledger_suppliers extends BaseController
             $particulars = ($data[$i]->particulars == NULL) ? "Pay due" : $data[$i]->particulars;
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
             $amountDr = ($data[$i]->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
-            $transId = ($data[$i]->trans_id == NULL) ? "---" : $data[$i]->trans_id;
+
             if (($data[$i]->purchase_id == NULL) && ($data[$i]->trans_id == NULL)) {
                 $purchaseId = '---';
             } else {
@@ -152,8 +152,6 @@ class Ledger_suppliers extends BaseController
         $data = $ledger_suppliersTab->where('supplier_id', $supplierId)->get()->getResult();
 
         $logo = (logo_image() == NULL) ? 'no_image.jpg' : logo_image();
-        $name = get_data_by_id('name', 'suppliers', 'supplier_id', $supplierId);
-        $balance = get_data_by_id('balance', 'suppliers', 'supplier_id', $supplierId);
 
         $view = '<div class="col-xs-12" style="text-transform: capitalize;" >
                             <div class="col-xs-12" style="margin-bottom: 20px;   ">
@@ -182,8 +180,7 @@ class Ledger_suppliers extends BaseController
             $particulars = ($data[$i]->particulars == NULL) ? "Pay due" : $data[$i]->particulars;
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
             $amountDr = ($data[$i]->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
-            $transId = ($data[$i]->trans_id == NULL) ? "---" : $data[$i]->trans_id;
-            $purchaseId = ($data[$i]->purchase_id == NULL) ? '<a href="' . site_url('transaction/read/' . $data[$i]->trans_id) . '">TRNS_' . $data[$i]->trans_id . '</a>' : '<a href="' . site_url('purchase/read/' . $data[$i]->purchase_id) . '">PURS_' . $data[$i]->purchase_id . '</a>';
+
             $view .= '<tr>
                                     <td>' . bdDateFormat($data[$i]->createdDtm) . '</td>
                                     <td>' . $particulars . '</td>
@@ -241,8 +238,6 @@ class Ledger_suppliers extends BaseController
             $particulars = ($data[$i]->particulars == NULL) ? "Pay due" : $data[$i]->particulars;
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
             $amountDr = ($data[$i]->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
-            $transId = ($data[$i]->trans_id == NULL) ? "---" : $data[$i]->trans_id;
-            // $purchaseId =($data[$i]->purchase_id == NULL)?"---":$data[$i]->purchase_id; 
 
             $purchaseId = ($data[$i]->purchase_id == NULL) ? '<a href="' . site_url('transaction/read/' . $data[$i]->trans_id) . '">TRNS_' . $data[$i]->trans_id . '</a>' : '<a href="' . site_url('purchase/read/' . $data[$i]->purchase_id) . '">PURS_' . $data[$i]->purchase_id . '</a>';
             $view .= '<tr>
@@ -300,7 +295,6 @@ class Ledger_suppliers extends BaseController
         $data = $ledger_suppliersTab->where('supplier_id', $supplierId)->where('createdDtm >=', $st_date . ' 00:00:00')->where('createdDtm <=', $en_date . ' 23:59:59')->orderBy('ledg_sup_id', "DESC")->get()->getResult();
 
         $logo = (logo_image() == NULL) ? 'no_image.jpg' : logo_image();
-        $name = get_data_by_id('name', 'suppliers', 'supplier_id', $supplierId);
         $balance = get_data_by_id('balance', 'suppliers', 'supplier_id', $supplierId);
 
         $view = '<div class="col-xs-12" style="text-transform: capitalize;" >
@@ -329,10 +323,7 @@ class Ledger_suppliers extends BaseController
             $particulars = ($data[$i]->particulars == NULL) ? "Pay due" : $data[$i]->particulars;
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
             $amountDr = ($data[$i]->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
-            $transId = ($data[$i]->trans_id == NULL) ? "---" : $data[$i]->trans_id;
-            // $purchaseId =($data[$i]->purchase_id == NULL)?"---":$data[$i]->purchase_id; 
 
-            $purchaseId = ($data[$i]->purchase_id == NULL) ? '<a href="' . site_url('transaction/read/' . $data[$i]->trans_id) . '">TRNS_' . $data[$i]->trans_id . '</a>' : '<a href="' . site_url('purchase/read/' . $data[$i]->purchase_id) . '">PURS_' . $data[$i]->purchase_id . '</a>';
             $view .= '<tr>
                                     <td>' . bdDateFormat($data[$i]->createdDtm) . '</td>
                                     <td>' . $particulars . '</td>

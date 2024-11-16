@@ -34,11 +34,9 @@ class Previous_data_show extends BaseController
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             echo view('Admin/header');
@@ -55,8 +53,6 @@ class Previous_data_show extends BaseController
     public function data()
     {
 
-
-        $sch_id = $this->session->shopId;
 
         $year = $this->request->getPost('year');
         $newDb = BACKUP_DB_PREFIX . $year;
@@ -297,7 +293,7 @@ class Previous_data_show extends BaseController
             $particulars = ($data[$i]->particulars == NULL) ? "Pay due" : $data[$i]->particulars;
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
             $amountDr = ($data[$i]->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
-            $trans_id = ($data[$i]->trans_id == NULL) ? "---" : $data[$i]->trans_id;
+
             $invoice_id = ($data[$i]->invoice_id == NULL) ? '<a href="' . site_url('transaction/moneyReceipt/' . $data[$i]->trans_id) . '">TRNS_' . $data[$i]->trans_id . '</a>' : '<a href="' . site_url('invoice/read/' . $data[$i]->invoice_id) . '">INV_' . $data[$i]->invoice_id . '</a>';
             $view .= '<tr>
                         <td>' . $data[$i]->ledg_id . '</td>
@@ -368,7 +364,6 @@ class Previous_data_show extends BaseController
     public function bank()
     {
 
-        $shopId = $this->session->shopId;
         $newDb = $this->session->newBD;
 
         DB()->query('use ' . $newDb);
@@ -478,7 +473,6 @@ class Previous_data_show extends BaseController
     public function loanProvider()
     {
 
-        $shopId = $this->session->shopId;
         $newDb = $this->session->newBD;
 
         DB()->query('use ' . $newDb);
@@ -656,7 +650,6 @@ class Previous_data_show extends BaseController
     public function suppliers()
     {
 
-        $shopId = $this->session->shopId;
         $newDb = $this->session->newBD;
 
         DB()->query('use ' . $newDb);
@@ -695,7 +688,7 @@ class Previous_data_show extends BaseController
             $particulars = ($data[$i]->particulars == NULL) ? "Pay due" : $data[$i]->particulars;
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
             $amountDr = ($data[$i]->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
-            $transId = ($data[$i]->trans_id == NULL) ? "---" : $data[$i]->trans_id;
+
             $purchaseId = ($data[$i]->purchase_id == NULL) ? '<a href="' . site_url('transaction/read/' . $data[$i]->trans_id) . '">TRNS_' . $data[$i]->trans_id . '</a>' : '<a href="' . site_url('purchase/read/' . $data[$i]->purchase_id) . '">PURS_' . $data[$i]->purchase_id . '</a>';
             $view .= '<tr>
                         <td>' . $data[$i]->ledg_sup_id . '</td>
@@ -1626,7 +1619,7 @@ class Previous_data_show extends BaseController
         foreach ($sale as $sale) {
 
             $view .= '<tr>
-                <td width="80px"><?php echo ++$i ?></td>
+                <td width="80px">'.++$i.'</td>
                 <td>' . get_data_by_id('name', 'products', 'prod_id', $sale->prod_id) . '</td>
                 <td>' . showWithCurrencySymbol($sale->price) . '</td>
                 <td>' . $sale->quantity . '</td>
@@ -1763,7 +1756,7 @@ class Previous_data_show extends BaseController
         foreach ($suppliers as $suppliers) {
 
             $view .= '<tr>
-                                  <td width="80px"><?php echo ++$start ?></td>
+                                  <td width="80px">'. ++$start .'</td>
                                   <td>' . $suppliers->name . '</td>
                                   <td>' . suppliersTotalPurchaseAmount($suppliers->supplier_id) . '</td>
                               </tr>';
@@ -1882,9 +1875,9 @@ class Previous_data_show extends BaseController
                     <div class="col-xs-12" style="margin-bottom: 20px;   ">
                         <div class="col-xs-6">';
         if (logo_image() == NULL) {
-            $view .= '<img src="<?php echo base_url() ?>/uploads/schools/no_image.jpg" alt="User Image" >';
+            $view .= '<img src="'.base_url().'/uploads/schools/no_image.jpg" alt="User Image" >';
         } else {
-            $view .= '<img src="<?php echo base_url(); ?>/uploads/schools/<?php echo logo_image(); ?>" class="" alt="User Image">';
+            $view .= '<img src="'.base_url().'/uploads/schools/'.logo_image().'" class="" alt="User Image">';
         }
         $view .= '</div>
                         <div class="col-xs-6">
@@ -1955,9 +1948,9 @@ class Previous_data_show extends BaseController
                     <div class="col-xs-12" style="margin-bottom: 20px;   ">
                         <div class="col-xs-6">';
         if (logo_image() == NULL) {
-            $view .= '<img src="<?php echo base_url() ?>/uploads/schools/no_image.jpg" alt="User Image" >';
+            $view .= '<img src="'.base_url().'/uploads/schools/no_image.jpg" alt="User Image" >';
         } else {
-            $view .= '<img src="<?php echo base_url(); ?>/uploads/schools/<?php echo logo_image(); ?>" class="" alt="User Image">';
+            $view .= '<img src="'. base_url().'/uploads/schools/'.logo_image().'" class="" alt="User Image">';
         }
         $view .= '</div>
                         <div class="col-xs-6">
@@ -1980,9 +1973,9 @@ class Previous_data_show extends BaseController
         foreach ($supplierData as $viewb) {
             if ($viewb->balance > 0) {
                 $view .= '<tr>
-                                    <td><?php echo $j++ ?></td>
-                                    <td><?php echo $view->name ?></td>
-                                    <td><?php echo showWithCurrencySymbol($view->balance) ?></td>
+                                    <td>'. $j++.'</td>
+                                    <td>'. $view->name .'</td>
+                                    <td>'. showWithCurrencySymbol($view->balance).'</td>
                                 </tr>';
             }
         }
@@ -2013,9 +2006,9 @@ class Previous_data_show extends BaseController
         foreach ($loanProData as $value) {
             if ($value->balance > 0) {
                 $view .= '<tr>
-                                <td><?php echo $l++ ?></td>
-                                <td><?php echo $value->name ?></td>
-                                <td><?php echo showWithCurrencySymbol($value->balance) ?></td>
+                                <td>'. $l++ .'</td>
+                                <td>'. $value->name .'</td>
+                                <td>'. showWithCurrencySymbol($value->balance) .'</td>
                             </tr>';
             }
         }
@@ -2034,9 +2027,9 @@ class Previous_data_show extends BaseController
                     <div class="col-xs-12" style="margin-bottom: 20px;   ">
                         <div class="col-xs-6">';
         if (logo_image() == NULL) {
-            $view .= '<img src="<?php echo base_url() ?>/uploads/schools/no_image.jpg" alt="User Image" >';
+            $view .= '<img src="'. base_url().'/uploads/schools/no_image.jpg" alt="User Image" >';
         } else {
-            $view .= '<img src="<?php echo base_url(); ?>/uploads/schools/<?php echo logo_image(); ?>" class="" alt="User Image">';
+            $view .= '<img src="'.base_url().'/uploads/schools/'.logo_image().'" class="" alt="User Image">';
         }
         $view .= '</div>
                         <div class="col-xs-6">

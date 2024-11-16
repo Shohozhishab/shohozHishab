@@ -65,7 +65,6 @@ class Transaction_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
             $data['button'] = 'Process';
             $data['action'] = base_url('Admin/Transaction/customer_transaction_action');
@@ -106,7 +105,6 @@ class Transaction_ajax extends BaseController
             return redirect()->to(site_url('Admin/login'));
         } else {
             $shopId = $this->session->shopId;
-            $userId = $this->session->userId;
 
             $transactionTab = DB()->table('transaction');
             $data['money'] = $transactionTab->where('trans_id', $id)->get()->getResult();
@@ -142,8 +140,6 @@ class Transaction_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
-            $userId = $this->session->userId;
 
             $transactionTab = DB()->table('transaction');
             $data['trans'] = $transactionTab->where('trans_id', $id)->get()->getRow();
@@ -177,7 +173,6 @@ class Transaction_ajax extends BaseController
             return redirect()->to(site_url('Admin/login'));
         } else {
             $shopId = $this->session->shopId;
-            $userId = $this->session->userId;
             $shopTab = DB()->table('shops');
             $data['shops'] = $shopTab->where('sch_id', $shopId)->get()->getResult();
             $data['transactionId'] = $id;
