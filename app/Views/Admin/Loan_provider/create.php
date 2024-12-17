@@ -72,8 +72,8 @@
                                         <label for="enum">Transaction Type </label>
                                         <select class="form-control input" name="transaction_type" id="transaction_type" required>
                                             <option value="">Please Select</option>
-                                            <option value="1">খরচ (Cr.)</option>
-                                            <option value="2">জমা (Dr.)</option>
+                                            <option value="1">খরচ (Cr.) /পাওনাদার</option>
+                                            <option value="2">জমা (Dr.) /দেনাদার</option>
                                         </select>
                                         <div class="error"></div>
                                     </div>

@@ -118,6 +118,10 @@
                                             <div class="col-xs-12" >
                                                 <input type="hidden" name="purchase_id" value="<?php echo $purchaseId?>">
                                                 <input type="hidden" name="supplier_id" value="<?php echo $supplierId?>">
+                                                <div class="form-group form-check">
+                                                    <input type="checkbox" class="form-check-input" name="sms" id="sms">
+                                                    <label class="form-check-label" for="sms">Send SMS</label>
+                                                </div>
                                                 <button type="submit" class="btn btn-primary" id="createBtn">Create
                                                 </button>
                                             </div>

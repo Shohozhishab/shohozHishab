@@ -167,83 +167,25 @@ class Customers extends BaseController
                 'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
                 'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
                 'transaction_type' => ['label' => 'transaction_type', 'rules' => 'required'],
-                'amount' => ['label' => 'Amount', 'rules' => 'required|is_natural_no_zero|alpha_numeric'],
+                'amount' => ['label' => 'Amount', 'rules' => 'required|alpha_numeric'],
             ]);
             if ($this->validation->run($data) == FALSE) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             } else {
-                DB()->transStart();
+                if ($amount !== '0') {
+                    DB()->transStart();
 
-                if ($transaction_type == '2') {
-                    $cusdata = array(
-                        'sch_id' => $shopId,
-                        'customer_name' => $this->request->getPost('customer_name'),
-                        'balance' => $amount,
-                        'mobile' => $this->request->getPost('mobile'),
-                        'cus_type_id' => $this->request->getPost('cus_type_id'),
-                        'createdBy' => $userId,
-                        'createdDtm' => date('Y-m-d h:i:s')
-                    );
-                    $this->customersModel->insert($cusdata);
-                    $customerId = $this->customersModel->getInsertID();
-
-
-                    //insert customer ledger table (start)
-                    $cusLedgdata = array(
-                        'sch_id' => $shopId,
-                        'customer_id' => $customerId,
-                        'particulars' => 'Customer last balance ',
-                        'trangaction_type' => 'Dr.',
-                        'amount' => $amount,
-                        'rest_balance' => $amount,
-                        'createdBy' => $userId,
-                        'createdDtm' => date('Y-m-d h:i:s')
-                    );
-                    $cusLedTable = DB()->table('ledger');
-                    $cusLedTable->insert($cusLedgdata);
-                    //insert customer ledger table (end)
-
-
-                    //update capital (start)
-                    $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
-                    $newcap = $oldCap - $amount;
-
-                    $capData = array(
-                        'capital' => $newcap
-                    );
-                    $shopTable = DB()->table('shops');
-                    $shopTable->where('sch_id', $shopId)->update($capData);
-
-                    $capLedgdata = array(
-                        'sch_id' => $shopId,
-                        'particulars' => 'Existing customer (' . $name . ') is added with existing balance',
-                        'trangaction_type' => 'Cr.',
-                        'amount' => $amount,
-                        'rest_balance' => $newcap,
-                        'createdBy' => $userId,
-                        'createdDtm' => date('Y-m-d h:i:s')
-                    );
-                    $ledger_capitalTable = DB()->table('ledger_capital');
-                    $ledger_capitalTable->insert($capLedgdata);
-                    //update capital (end)
-
-                    print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-
-                } else {
-                    //capital
-                    $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
-                    if (-$oldCap >= $amount) {
-
-                        $cusdata2 = array(
+                    if ($transaction_type == '2') {
+                        $cusdata = array(
                             'sch_id' => $shopId,
                             'customer_name' => $this->request->getPost('customer_name'),
-                            'balance' => -$amount,
+                            'balance' => $amount,
                             'mobile' => $this->request->getPost('mobile'),
                             'cus_type_id' => $this->request->getPost('cus_type_id'),
                             'createdBy' => $userId,
                             'createdDtm' => date('Y-m-d h:i:s')
                         );
-                        $this->customersModel->insert($cusdata2);
+                        $this->customersModel->insert($cusdata);
                         $customerId = $this->customersModel->getInsertID();
 
 
@@ -252,7 +194,7 @@ class Customers extends BaseController
                             'sch_id' => $shopId,
                             'customer_id' => $customerId,
                             'particulars' => 'Customer last balance ',
-                            'trangaction_type' => 'Cr.',
+                            'trangaction_type' => 'Dr.',
                             'amount' => $amount,
                             'rest_balance' => $amount,
                             'createdBy' => $userId,
@@ -264,7 +206,8 @@ class Customers extends BaseController
 
 
                         //update capital (start)
-                        $newcap = $oldCap + $amount;
+                        $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                        $newcap = $oldCap - $amount;
 
                         $capData = array(
                             'capital' => $newcap
@@ -275,7 +218,7 @@ class Customers extends BaseController
                         $capLedgdata = array(
                             'sch_id' => $shopId,
                             'particulars' => 'Existing customer (' . $name . ') is added with existing balance',
-                            'trangaction_type' => 'Dr.',
+                            'trangaction_type' => 'Cr.',
                             'amount' => $amount,
                             'rest_balance' => $newcap,
                             'createdBy' => $userId,
@@ -288,13 +231,73 @@ class Customers extends BaseController
                         print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
 
                     } else {
-                        print '<div class="alert alert-danger alert-dismissible" role="alert">Need to update capital for this transaction<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-                        die();
+                        //capital
+                        $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                        if (-$oldCap >= $amount) {
+
+                            $cusdata2 = array(
+                                'sch_id' => $shopId,
+                                'customer_name' => $this->request->getPost('customer_name'),
+                                'balance' => -$amount,
+                                'mobile' => $this->request->getPost('mobile'),
+                                'cus_type_id' => $this->request->getPost('cus_type_id'),
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $this->customersModel->insert($cusdata2);
+                            $customerId = $this->customersModel->getInsertID();
+
+
+                            //insert customer ledger table (start)
+                            $cusLedgdata = array(
+                                'sch_id' => $shopId,
+                                'customer_id' => $customerId,
+                                'particulars' => 'Customer last balance ',
+                                'trangaction_type' => 'Cr.',
+                                'amount' => $amount,
+                                'rest_balance' => $amount,
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $cusLedTable = DB()->table('ledger');
+                            $cusLedTable->insert($cusLedgdata);
+                            //insert customer ledger table (end)
+
+
+                            //update capital (start)
+                            $newcap = $oldCap + $amount;
+
+                            $capData = array(
+                                'capital' => $newcap
+                            );
+                            $shopTable = DB()->table('shops');
+                            $shopTable->where('sch_id', $shopId)->update($capData);
+
+                            $capLedgdata = array(
+                                'sch_id' => $shopId,
+                                'particulars' => 'Existing customer (' . $name . ') is added with existing balance',
+                                'trangaction_type' => 'Dr.',
+                                'amount' => $amount,
+                                'rest_balance' => $newcap,
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $ledger_capitalTable = DB()->table('ledger_capital');
+                            $ledger_capitalTable->insert($capLedgdata);
+                            //update capital (end)
+
+                            print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+                        } else {
+                            print '<div class="alert alert-danger alert-dismissible" role="alert">Need to update capital for this transaction<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                            die();
+                        }
                     }
+
+                    DB()->transComplete();
+                }else{
+                    print '<div class="alert alert-danger alert-dismissible" role="alert"> Invalid amount <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }
-
-                DB()->transComplete();
-
 
             }
         } else {

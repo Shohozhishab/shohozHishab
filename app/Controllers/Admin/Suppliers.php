@@ -168,75 +168,16 @@ class Suppliers extends BaseController
             if ($this->validation->run($data) == FALSE) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             } else {
+                if ($amount !== '0') {
+                    DB()->transStart();
 
-                DB()->transStart();
-
-                if ($transaction_type == '2') {
-                    $data = array(
-                        'sch_id' => $shopId,
-                        'name' => $this->request->getPost('name'),
-                        'balance' => $amount,
-                        'address' => $this->request->getPost('address'),
-                        'phone' => $this->request->getPost('name'),
-                        'createdBy' => $userId,
-                        'createdDtm' => date('Y-m-d h:i:s')
-                    );
-                    $this->suppliersModel->insert($data);
-                    $supplierId = $this->suppliersModel->getInsertID();
-
-
-                    //insert Supplier ledger table (start)
-                    $supLedgdata = array(
-                        'sch_id' => $shopId,
-                        'supplier_id' => $supplierId,
-                        'particulars' => 'Supplier last balance ',
-                        'trangaction_type' => 'Dr.',
-                        'amount' => $amount,
-                        'rest_balance' => $amount,
-                        'createdBy' => $userId,
-                        'createdDtm' => date('Y-m-d h:i:s')
-                    );
-                    $ledSup = DB()->table('ledger_suppliers');
-                    $ledSup->insert($supLedgdata);
-                    //insert Supplier ledger table (end)
-
-
-                    //update capital (start)
-                    $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
-                    $newcap = $oldCap - $amount;
-
-                    $capData = array(
-                        'capital' => $newcap
-                    );
-                    $shopTab = DB()->table('shops');
-                    $shopTab->where('sch_id', $shopId)->update($capData);
-
-                    $capLedgdata = array(
-                        'sch_id' => $shopId,
-                        'particulars' => 'Existing supplier (' . $name . ') is added with existing balance',
-                        'trangaction_type' => 'Cr.',
-                        'amount' => $amount,
-                        'rest_balance' => $newcap,
-                        'createdBy' => $userId,
-                        'createdDtm' => date('Y-m-d h:i:s')
-                    );
-                    $ledCapTab = DB()->table('ledger_capital');
-                    $ledCapTab->insert($capLedgdata);
-                    //update capital (end)
-
-                    print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-
-                } else {
-                    //capital
-                    $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
-                    if (-$oldCap >= $amount) {
-
+                    if ($transaction_type == '2') {
                         $data = array(
                             'sch_id' => $shopId,
                             'name' => $this->request->getPost('name'),
-                            'balance' => -$amount,
+                            'balance' => $amount,
                             'address' => $this->request->getPost('address'),
-                            'phone' => $this->request->getPost('phone'),
+                            'phone' => $this->request->getPost('name'),
                             'createdBy' => $userId,
                             'createdDtm' => date('Y-m-d h:i:s')
                         );
@@ -249,49 +190,111 @@ class Suppliers extends BaseController
                             'sch_id' => $shopId,
                             'supplier_id' => $supplierId,
                             'particulars' => 'Supplier last balance ',
-                            'trangaction_type' => 'Cr.',
+                            'trangaction_type' => 'Dr.',
                             'amount' => $amount,
                             'rest_balance' => $amount,
                             'createdBy' => $userId,
                             'createdDtm' => date('Y-m-d h:i:s')
                         );
-                        $ledSupTable = DB()->table('ledger_suppliers');
-                        $ledSupTable->insert($supLedgdata);
+                        $ledSup = DB()->table('ledger_suppliers');
+                        $ledSup->insert($supLedgdata);
                         //insert Supplier ledger table (end)
 
 
                         //update capital (start)
                         $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
-                        $newcap = $oldCap + $amount;
+                        $newcap = $oldCap - $amount;
 
                         $capData = array(
                             'capital' => $newcap
                         );
-                        $shopTable = DB()->table('shops');
-                        $shopTable->where('sch_id', $shopId)->update($capData);
+                        $shopTab = DB()->table('shops');
+                        $shopTab->where('sch_id', $shopId)->update($capData);
 
                         $capLedgdata = array(
                             'sch_id' => $shopId,
                             'particulars' => 'Existing supplier (' . $name . ') is added with existing balance',
-                            'trangaction_type' => 'Dr.',
+                            'trangaction_type' => 'Cr.',
                             'amount' => $amount,
                             'rest_balance' => $newcap,
                             'createdBy' => $userId,
                             'createdDtm' => date('Y-m-d h:i:s')
                         );
-                        $ledCapTable = DB()->table('ledger_capital');
-                        $ledCapTable->insert($capLedgdata);
+                        $ledCapTab = DB()->table('ledger_capital');
+                        $ledCapTab->insert($capLedgdata);
                         //update capital (end)
 
                         print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
 
                     } else {
-                        print '<div class="alert alert-danger alert-dismissible" role="alert">Need to update capital for this transaction<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-                        die();
-                    }
-                }
+                        //capital
+                        $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                        if (-$oldCap >= $amount) {
 
-                DB()->transComplete();
+                            $data = array(
+                                'sch_id' => $shopId,
+                                'name' => $this->request->getPost('name'),
+                                'balance' => -$amount,
+                                'address' => $this->request->getPost('address'),
+                                'phone' => $this->request->getPost('phone'),
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $this->suppliersModel->insert($data);
+                            $supplierId = $this->suppliersModel->getInsertID();
+
+
+                            //insert Supplier ledger table (start)
+                            $supLedgdata = array(
+                                'sch_id' => $shopId,
+                                'supplier_id' => $supplierId,
+                                'particulars' => 'Supplier last balance ',
+                                'trangaction_type' => 'Cr.',
+                                'amount' => $amount,
+                                'rest_balance' => $amount,
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $ledSupTable = DB()->table('ledger_suppliers');
+                            $ledSupTable->insert($supLedgdata);
+                            //insert Supplier ledger table (end)
+
+
+                            //update capital (start)
+                            $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                            $newcap = $oldCap + $amount;
+
+                            $capData = array(
+                                'capital' => $newcap
+                            );
+                            $shopTable = DB()->table('shops');
+                            $shopTable->where('sch_id', $shopId)->update($capData);
+
+                            $capLedgdata = array(
+                                'sch_id' => $shopId,
+                                'particulars' => 'Existing supplier (' . $name . ') is added with existing balance',
+                                'trangaction_type' => 'Dr.',
+                                'amount' => $amount,
+                                'rest_balance' => $newcap,
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $ledCapTable = DB()->table('ledger_capital');
+                            $ledCapTable->insert($capLedgdata);
+                            //update capital (end)
+
+                            print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+                        } else {
+                            print '<div class="alert alert-danger alert-dismissible" role="alert">Need to update capital for this transaction<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                            die();
+                        }
+                    }
+
+                    DB()->transComplete();
+                }else{
+                    print '<div class="alert alert-danger alert-dismissible" role="alert"> Invalid amount <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                }
 
             }
         } else {

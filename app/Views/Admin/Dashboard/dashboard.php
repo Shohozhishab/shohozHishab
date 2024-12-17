@@ -134,7 +134,7 @@
                         <div class="small-box bg-green">
                             <div class="inner">
                                 <h2></h2>
-                                <p id="dashp">Loan Ledger</p>
+                                <p id="dashp">Account Head Ledger</p>
                             </div>
                             <div class="icon">
                                 <i class="fa fa-book"></i>

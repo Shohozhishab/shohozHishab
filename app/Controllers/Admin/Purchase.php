@@ -265,6 +265,7 @@ class Purchase extends BaseController
 
         $purchaseId = $this->request->getPost('purchase_id');
         $supplierId = $this->request->getPost('supplier_id');
+        $sms = $this->request->getPost('sms');
 
         $returnchecked = $this->request->getPost('returnchecked[]');
         $products = $this->request->getPost('prod_id[]');
@@ -526,6 +527,11 @@ class Purchase extends BaseController
             $tabpurchase = DB()->table('purchase');
             $tabpurchase->where('purchase_id', $purchaseId)->update($parsData);
             //purchase all pay amount detail Update in purchase table(end)
+            if (!empty($sms)) {
+                $message = 'Thank you for your purchase.Your purchase amount is-' . $totalPrice;
+                $phone = get_data_by_id('phone', 'suppliers', 'supplier_id', $supplierId);
+                send_sms($phone, $message);
+            }
         } else {
             $this->session->setFlashdata('message', '<div style="margin-top: 12px" class="alert alert-danger" id="message">Invalid Quantity</div>');
             redirect(site_url('purchase'));
@@ -675,6 +681,7 @@ class Purchase extends BaseController
 
         $purchaseId = $this->request->getPost('purchase_id');
         $supplierId = $this->request->getPost('supplier_id');
+        $sms = $this->request->getPost('sms');
 
         $totalPrice = str_replace(',', '', $this->request->getPost('totalPrice'));
         $cashAmount = str_replace(',', '', $this->request->getPost('cash'));
@@ -971,6 +978,11 @@ class Purchase extends BaseController
             //purchase all pay amount detail Update in purchase table(end)
 
             DB()->transComplete();
+            if(!empty($sms)) {
+                $message = 'Thank you for your purchase.Your purchase amount is-' . $totalPrice;
+                $phone = get_data_by_id('phone', 'suppliers', 'supplier_id', $supplierId);
+                send_sms($phone, $message);
+            }
 
             $this->cart->destroy();
             unset($_SESSION['supplier_id']);
