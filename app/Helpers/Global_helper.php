@@ -2,20 +2,29 @@
 
 use App\Libraries\Permission;
 
+/**
+ * @description This function provides database connection
+ * @return \CodeIgniter\Database\BaseConnection
+ */
 function DB()
 {
     $db = \Config\Database::connect();
     return $db;
 }
+
+/**
+ * @description This function provides cart
+ * @return mixed
+ */
 function Cart(){
     $ca = \Config\Services::cart();
     return $ca;
 }
-function test(){
-    $ca = "ok";
-    return $ca;
-}
 
+/**
+ * @description This function provides session
+ * @return \CodeIgniter\Session\Session
+ */
 function newSession()
 {
     $session = \Config\Services::session();
@@ -23,7 +32,12 @@ function newSession()
 }
 
 
-
+/**
+ * @description This function provides get short content
+ * @param string $long_text
+ * @param int $show
+ * @return string
+ */
 function getShortContent($long_text = '', $show = 100) {
 
     $filtered_text = strip_tags($long_text);
@@ -34,7 +48,11 @@ function getShortContent($long_text = '', $show = 100) {
     }
 }
 
-
+/**
+ * @description This function provides that likely displays or processes a status based on the selected value
+ * @param $selected
+ * @return string
+ */
 function statusView($selected = '1') {
     $status = [
         '0' => 'Inactive',
@@ -48,6 +66,11 @@ function statusView($selected = '1') {
     return $row;
 }
 
+/**
+ * @description This function provides that likely displays or processes a status based on the selected value
+ * @param $selected
+ * @return string
+ */
 function globalStatus($selected = 'sel') {
     $status = [
         '1' => 'Active',
@@ -63,6 +86,11 @@ function globalStatus($selected = 'sel') {
     return $row;
 }
 
+/**
+ * @description This function provides get login user data
+ * @param string $key
+ * @return null
+ */
 function getLoginUserData($key = '') {
     //key: user_id, user_mail, role_id, name, photo
     $data = DB();
@@ -70,6 +98,14 @@ function getLoginUserData($key = '') {
     return isset($global->$key) ? $global->$key : null;
 }
 
+/**
+ * @description This function provides numeric drop down
+ * @param $i
+ * @param $end
+ * @param $incr
+ * @param $selected
+ * @return string
+ */
 function numericDropDown($i = 0, $end = 12, $incr = 1, $selected = 0) {
     $option = '';
     for ($i; $i <= $end; $i+=$incr) {
@@ -80,6 +116,13 @@ function numericDropDown($i = 0, $end = 12, $incr = 1, $selected = 0) {
     return $option;
 }
 
+/**
+ * @description This function provides html radio
+ * @param string $name
+ * @param string $selected
+ * @param array $array
+ * @return string
+ */
 function htmlRadio($name = 'input_radio', $selected = '', $array = ['Male' => 'Male', 'Female' => 'Female']) {
     $radio = '';
     $id = 0;
@@ -97,7 +140,14 @@ function htmlRadio($name = 'input_radio', $selected = '', $array = ['Male' => 'M
     return $radio;
 }
 
-
+/**
+ * @description This function provides fetch the required column from the specified table.
+ * @param int|float|string|double $selected
+ * @param string $tblId
+ * @param int|float|string|double $needCol
+ * @param string $table
+ * @return string
+ */
 function getListInOption($selected, $tblId, $needCol, $table)
 {
     $table = DB()->table($table);
@@ -111,9 +161,14 @@ function getListInOption($selected, $tblId, $needCol, $table)
     return $options;
 }
 
-
-
-
+/**
+ * @description This function provides license check.
+ * @param int|float|string $selected
+ * @param string $tblId
+ * @param int|float|string|double $needCol
+ * @param string $table
+ * @return string
+ */
 function getListInOptionCheckLicens($selected, $tblId, $needCol, $table)
 {
     $table = DB()->table($table);
@@ -129,6 +184,14 @@ function getListInOptionCheckLicens($selected, $tblId, $needCol, $table)
     return $options;
 }
 
+/**
+ * @description This function provides license check.
+ * @param int|float|string $selected
+ * @param string $tblId
+ * @param int|float|string|double $needCol
+ * @param string $table
+ * @return string
+ */
 function getListInOptionCheckLicens2($selected, $tblId, $needCol, $table)
 {
     $table = DB()->table($table);
@@ -142,7 +205,14 @@ function getListInOptionCheckLicens2($selected, $tblId, $needCol, $table)
     return $options;
 }
 
-
+/**
+ * @description This function provides fetch the required column from the specified table.
+ * @param $selected
+ * @param $tblId
+ * @param $table
+ * @param $class
+ * @return string
+ */
 function getSectionListByClass($selected, $tblId, $table, $class)
 {
     $CI =DB();
@@ -156,8 +226,14 @@ function getSectionListByClass($selected, $tblId, $table, $class)
     return $options;
 }
 
-
-
+/**
+ * @description This function provides all list option
+ * @param $selected
+ * @param $tblId
+ * @param $needCol
+ * @param $table
+ * @return string
+ */
 function getAllListInOption($selected, $tblId, $needCol, $table)
 {
     $table = DB()->table($table);
@@ -171,10 +247,18 @@ function getAllListInOption($selected, $tblId, $needCol, $table)
     return $options;
 }
 
+/**
+ * @description This function provides all list option with status
+ * @param string $selected
+ * @param string $tblId
+ * @param int $needCol
+ * @param string $table
+ * @param int $orderBy
+ * @return string
+ */
 function getAllListInOptionWithStatus($selected, $tblId, $needCol, $table,$orderBy)
 {
     $table = DB()->table($table);
-//    $orderWhere = "orderBy('customer_name','ASC')";
 
     $query = $table->where('sch_id',$_SESSION['shopId'])->where('status','1')->where('deleted IS NULL')->orderBy($orderBy,'ASC')->get();
     $options = '';
@@ -186,6 +270,15 @@ function getAllListInOptionWithStatus($selected, $tblId, $needCol, $table,$order
     return $options;
 }
 
+/**
+ * @description This function provides all list two option with status
+ * @param $selected
+ * @param $tblId
+ * @param $needCol
+ * @param $needCol2
+ * @param $table
+ * @return string
+ */
 function getTwoValueInOptionWithStatus($selected, $tblId,$needCol,$needCol2, $table)
 {
     $table = DB()->table($table);
@@ -199,7 +292,15 @@ function getTwoValueInOptionWithStatus($selected, $tblId,$needCol,$needCol2, $ta
     return $options;
 }
 
-
+/**
+ * @description This function provides all list two option
+ * @param int $selected
+ * @param string|int $tblId
+ * @param string $needCol
+ * @param string $needCol2
+ * @param string $table
+ * @return string
+ */
 function getTwoValueInOption($selected, $tblId,$needCol,$needCol2, $table)
 {
     $table = DB()->table($table);
@@ -213,12 +314,18 @@ function getTwoValueInOption($selected, $tblId,$needCol,$needCol2, $table)
     return $options;
 }
 
-
+/**
+ * @description This function provides all list option with selected
+ * @param int $selected
+ * @param string|int $tblId
+ * @param string $needCol
+ * @param string $table
+ * @return string
+ */
 function getCatListInOption($selected, $tblId, $needCol, $table)
 {
     $table = DB()->table($table);
     $query = $table->where('parent_pro_cat',0)->where('sch_id',$_SESSION['shopId'])->where("status !=", 1)->where("deleted IS NULL")->get();
-//    $query = $CI->db->get_where($table, array('parent_pro_cat' => 0, 'sch_id'=> $_SESSION['shopId'], "status !=" => 1, "deleted" => null));
     $options = '';
     foreach ($query->getResult() as $value) {
         $options .= '<option value="' . $value->$tblId . '" ';
@@ -228,13 +335,15 @@ function getCatListInOption($selected, $tblId, $needCol, $table)
     return $options;
 }
 
-
+/**
+ * @description This function provides all sub category list option with selected
+ * @param int $selected
+ * @return string
+ */
 function subCategoryListOption($selected)
 {
     $table = DB()->table('product_category');
     $query = $table->where('parent_pro_cat',0)->where('sch_id',$_SESSION['shopId'])->where('status !=',1)->where('deleted IS NULL')->get()->getResult();
-//    $query = $CI->db->get_where('product_category', array('parent_pro_cat' => 0, 'sch_id'=> $_SESSION['shopId'],"status !=" => 1, "deleted" => null));
-
     $options = '';
     foreach ($query as $value) {
         $options .= '<option value="' . $value->prod_cat_id . '" ';
@@ -244,6 +353,11 @@ function subCategoryListOption($selected)
     return $options;
 }
 
+/**
+ * @description This function provides all category list option with selected
+ * @param int $categoryId
+ * @return string
+ */
 function categoryListInOption($categoryId)
 {
     $table  = DB()->table('product_category');
@@ -269,6 +383,12 @@ function categoryListInOption($categoryId)
     return $options;
 
 }
+
+/**
+ * @description This function provides all sub category list option with selected
+ * @param int $categoryId
+ * @return string
+ */
 function subCatListInOption($categoryId)
 {
     $table  = DB()->table('product_category');
@@ -289,6 +409,13 @@ function subCatListInOption($categoryId)
 
 }
 
+/**
+ * @description This function provides all sub category list option by class section  with selected
+ * @param int $selected
+ * @param int $classId
+ * @param int $sectionId
+ * @return string
+ */
 function getSubjectListByClassSection($selected, $classId, $sectionId)
 {
     $CI =DB();
@@ -302,9 +429,12 @@ function getSubjectListByClassSection($selected, $classId, $sectionId)
     return $options;
 }
 
-
-
-
+/**
+ * @description This function provides show data from array with selected
+ * @param int $selected
+ * @param $array
+ * @return string
+ */
 function showDataFromArray($selected = '', $array = null) {
 
     $result = '';
@@ -320,7 +450,13 @@ function showDataFromArray($selected = '', $array = null) {
  * We will use it into header.php or footer.php or any view page
  * to load module wise css or js file
  */
-
+/**
+ * @description This function provides load module asset
+ * @param string $module
+ * @param string $type
+ * @param string $script
+ * @return void
+ */
 function load_module_asset($module = null, $type = 'css', $script = null) {
 
     $file = ($type == 'css') ? 'style.css.php' : 'script.js.php';
@@ -334,7 +470,12 @@ function load_module_asset($module = null, $type = 'css', $script = null) {
     }
 }
 
-
+/**
+ * @description This function provides age calculator.
+ * @param string $date
+ * @return string
+ * @throws Exception
+ */
 function ageCalculator($date = null) {
     if ($date) {
         $tz = new DateTimeZone('Europe/London');
@@ -347,6 +488,12 @@ function ageCalculator($date = null) {
     }
 }
 
+/**
+ * @description This function provides since calculator.
+ * @param $date
+ * @return string
+ * @throws Exception
+ */
 function sinceCalculator($date = null) {
 
     if ($date) {
@@ -367,21 +514,39 @@ function sinceCalculator($date = null) {
     }
 }
 
+/**
+ * @description This function provides password encryption.
+ * @param string $string
+ * @return false|string|null
+ */
 function password_encription($string = '') {
     return password_hash($string, PASSWORD_BCRYPT);
 }
 
-
+/**
+ * @description This function provides get admin email.
+ * @return false
+ */
 function get_admin_email() {
     return getSettingItem('IncomingEmail');
 }
 
+/**
+ * @description This function provides get setting item by key.
+ * @param string $setting_key
+ * @return false
+ */
 function getSettingItem($setting_key = null) {
     $ci = DB();
     $setting = $ci->db->get_where('settings', ['label' => $setting_key])->row();
     return isset($setting->value) ? $setting->value : false;
 }
 
+/**
+ * @description This function provides user status.
+ * @param string $selected
+ * @return string
+ */
 function userStatus($selected = null) {
     $status = ['Pending', 'Active', 'Inactive'];
     $options = '';
@@ -393,18 +558,31 @@ function userStatus($selected = null) {
     return $options;
 }
 
-
-
-
+/**
+ * @description This function provides bd date format .
+ * @param string $data
+ * @return false|string
+ */
 function bdDateFormat($data = '0000-00-00') {
     return ($data == '0000-00-00') ? 'Unknown' : date('d/m/y', strtotime($data));
 }
 
+/**
+ * @description This function provides is checked
+ * @param string|int|float $checked
+ * @param string|int|float $match
+ * @return string
+ */
 function isCheck($checked = 0, $match = 1) {
     $checked = ($checked);
     return ($checked == $match) ? 'checked="checked"' : '';
 }
 
+/**
+ * @description This function provides currency show option with selected
+ * @param string $selected
+ * @return string
+ */
 function getCurrency($selected = '&pound') {
     $codes = [
         '&pound' => "&pound; GBP",
@@ -422,7 +600,11 @@ function getCurrency($selected = '&pound') {
     return $row;
 }
 
-
+/**
+ * @description This function provides show currency symbol
+ * @param int|float $money
+ * @return string
+ */
 function showWithCurrencySymbol($money) {
     $table = DB()->table('gen_settings');
     $currency_before_symbol = $table->where('sch_id',$_SESSION['shopId'])->where('label','currency_before_symbol')->get()->getRow();
@@ -432,6 +614,12 @@ function showWithCurrencySymbol($money) {
     //number_format($money, 2, '.', ',')
 }
 
+/**
+ * @description This function provides show currency symbol super.
+ * @param int $shopId
+ * @param int|float $money
+ * @return string
+ */
 function showWithCurrencySymbolSuper($shopId,$money) {
     $table = DB()->table('gen_settings');
     $currency_before_symbol = $table->where('sch_id',$shopId)->where('label','currency_before_symbol')->get()->getRow();
@@ -441,6 +629,11 @@ function showWithCurrencySymbolSuper($shopId,$money) {
     //number_format($money, 2, '.', ',')
 }
 
+/**
+ * @description This function provides show phone number with country code.
+ * @param int|float $number
+ * @return string
+ */
 function showWithPhoneNummberCountryCode($number) {
     $table = DB()->table('gen_settings');
     $phoneCode = $table->where('label' , "phone_code")->get()->getRow();
@@ -448,7 +641,11 @@ function showWithPhoneNummberCountryCode($number) {
     return $result;
 }
 
-
+/**
+ * @description This function provides date global date time format.
+ * @param string $datetime
+ * @return false|string
+ */
 function globalDateTimeFormat($datetime = '0000-00-00 00:00:00') {
 
     if ($datetime == '0000-00-00 00:00:00' or $datetime == '0000-00-00' or $datetime == '') {
@@ -457,6 +654,11 @@ function globalDateTimeFormat($datetime = '0000-00-00 00:00:00') {
     return date('h:i A d/m/y', strtotime($datetime));
 }
 
+/**
+ * @description This function provides date invoice date time format.
+ * @param string $datetime
+ * @return false|string
+ */
 function invoiceDateFormat($datetime = '0000-00-00 00:00:00') {
 
     if ($datetime == '0000-00-00 00:00:00' or $datetime == '0000-00-00' or $datetime == '') {
@@ -465,6 +667,11 @@ function invoiceDateFormat($datetime = '0000-00-00 00:00:00') {
     return date('d M Y h:i A ', strtotime($datetime));
 }
 
+/**
+ * @description This function provides date sale date time format.
+ * @param string $datetime
+ * @return string
+ */
 function saleDate($datetime = '0000-00-00 00:00:00') {
 
     if ($datetime == '0000-00-00 00:00:00' or $datetime == '0000-00-00' or $datetime == '') {
@@ -477,10 +684,20 @@ function saleDate($datetime = '0000-00-00 00:00:00') {
     return $date . '<br/>' . $time;
 }
 
+/**
+ * @description This function provides date global date time format.
+ * @param string $datetime
+ * @return false|string
+ */
 function globalTimeStamp($datetime = '0000-00-00 00:00:00') {
     return date('d-M-y - h:i A ', strtotime($datetime));
 }
 
+/**
+ * @description This function provides date global date format.
+ * @param string $datetime
+ * @return false|string
+ */
 function globalDateFormat($datetime = '0000-00-00 00:00:00') {
 
     if ($datetime == '0000-00-00 00:00:00' or $datetime == '0000-00-00' or $datetime == null) {
@@ -489,6 +706,11 @@ function globalDateFormat($datetime = '0000-00-00 00:00:00') {
     return date('d M y', strtotime($datetime));
 }
 
+/**
+ * @description This function provides date global time format.
+ * @param string $datetime
+ * @return false|string
+ */
 function globalTimeOnly($datetime = '0000-00-00 00:00:00') {
 
     if ($datetime == '0000-00-00 00:00:00' or $datetime == '0000-00-00' or $datetime == null) {
@@ -497,14 +719,29 @@ function globalTimeOnly($datetime = '0000-00-00 00:00:00') {
     return date('h:i A', strtotime($datetime));
 }
 
+/**
+ * @description This function provides data make json.
+ * @param array $array
+ * @return false|string
+ */
 function returnJSON($array = []) {
     return json_encode($array);
 }
 
+/**
+ * @description This function provides ajax respond.
+ * @param int|string $status
+ * @param string $msg
+ * @return false|string
+ */
 function ajaxRespond($status = 'FAIL', $msg = 'Fail! Something went wrong') {
     return returnJSON([ 'Status' => strtoupper($status), 'Msg' => $msg]);
 }
 
+/**
+ * @description This function provides ajax authorized.
+ * @return true|void
+ */
 function ajaxAuthorized() {
     if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
         return true;
@@ -522,6 +759,13 @@ function ajaxAuthorized() {
     }
 }
 
+/**
+ * @description This function provides global currency format.
+ * @param string $string
+ * @param string $prefix
+ * @param string $sufix
+ * @return string
+ */
 function globalCurrencyFormat($string = 0, $prefix = '৳ ', $sufix = '') {
 
     if (is_null($string) or empty($string)) {
@@ -532,6 +776,11 @@ function globalCurrencyFormat($string = 0, $prefix = '৳ ', $sufix = '') {
     }
 }
 
+/**
+ * @description This function provides bd contact number.
+ * @param int $contact
+ * @return mixed|string|null
+ */
 function bdContactNumber($contact = null) {
 
     if ($contact && strlen($contact) == 11) {
@@ -541,6 +790,11 @@ function bdContactNumber($contact = null) {
     }
 }
 
+/**
+ * @description This function provides get paginator limiter.
+ * @param string $selected
+ * @return string
+ */
 function getPaginatorLimiter($selected = 100) {
     $range = [100, 500, 1000, 2000, 5000];
     $option = '';
@@ -552,21 +806,36 @@ function getPaginatorLimiter($selected = 100) {
     return $option;
 }
 
-
-
+/**
+ * @description This function provides format number to text.
+ * @param int|float $tk
+ * @param string $extension
+ * @return string
+ */
 function formatNumberToText($tk = 0, $extension = 'BDT') {
     $f = new NumberFormatter("en", NumberFormatter::SPELLOUT);
     return $f->format($tk) . $extension;
 }
 
+/**
+ * @description This function provides convert number to word.
+ * @param int|float $num
+ * @return mixed
+ */
 function convertNumberToWord($num = false) {
     //$price = new NumbersToWords();
     //return  $price->convert( $num );
     return convert_number($num);
 }
 
-
-
+/**
+ * @description This function provides Retrieve specific data from a table based on a condition.
+ * @param int|float|string|double $needCol
+ * @param string $table
+ * @param string $whereCol
+ * @param int|float|string|double $whereInfo
+ * @return false|null
+ */
 function get_data_by_id($needCol, $table, $whereCol, $whereInfo)
 {
     $table = DB()->table($table);
@@ -581,7 +850,13 @@ function get_data_by_id($needCol, $table, $whereCol, $whereInfo)
     return $col;
 }
 
-
+/**
+ * @description This function provides Retrieve specific data from a table based on a condition.
+ * @param int|float|string|double $needCol
+ * @param string $table
+ * @param string $whereArray
+ * @return false|null
+ */
 function get_data_by_columns($needCol, $table, $whereArray)
 {
     $CI =DB();
@@ -598,7 +873,11 @@ function get_data_by_columns($needCol, $table, $whereArray)
     return $col;
 }
 
-
+/**
+ * @description This function provides  total student count
+ * @param int $parentID
+ * @return mixed
+ */
 function get_total_student_count_by_parentID($parentID)
 {
     $CI =DB();
@@ -607,7 +886,10 @@ function get_total_student_count_by_parentID($parentID)
 
 }
 
-
+/**
+ * @description This function provides  profile image show
+ * @return string
+ */
 function profile_image(){
     $table = DB()->table('shops');
 
@@ -622,8 +904,10 @@ function profile_image(){
     return $result;
 }
 
-
-
+/**
+ * @description This function provides  profile name show
+ * @return string
+ */
 function profile_name(){
     $table = DB()->table('shops');
 
@@ -640,6 +924,10 @@ function profile_name(){
     return $result;
 }
 
+/**
+ * @description This function provides  super admin profile name show
+ * @return string
+ */
 function super_profile_name(){
     $table = DB()->table('admin');
 
@@ -649,7 +937,10 @@ function super_profile_name(){
     return $result;
 }
 
-
+/**
+ * @description This function provides  logo image show
+ * @return string
+ */
 function logo_image(){
     $table = DB()->table('shops');
 
@@ -663,7 +954,10 @@ function logo_image(){
     }
     return $result;
 }
-
+/**
+ * @description This function provides  address show
+ * @return string
+ */
 function address(){
     $table = DB()->table('shops');
 
@@ -682,6 +976,11 @@ function address(){
     return $result;
 }
 
+/**
+ * @description This function provides  parents name by userID
+ * @param string $name
+ * @return mixed
+ */
 function parents_name_by_userID($name)
 {
     $CI =DB();
@@ -692,6 +991,11 @@ function parents_name_by_userID($name)
 
 }
 
+/**
+ * @description This function provides  parents name by userID
+ * @param $parent_id
+ * @return string
+ */
 function parents_userID_by_name($parent_id)
 {
     $CI =DB();
@@ -710,6 +1014,10 @@ function parents_userID_by_name($parent_id)
 
 }
 
+/**
+ * @description This function provides  admin cash
+ * @return string
+ */
 function admin_cash()
 {
     $shopTable = DB()->table('shops');
@@ -729,7 +1037,11 @@ function admin_cash()
     return $data;
 }
 
-
+/**
+ * @description This function provides  bank balance
+ * @param int $bankID
+ * @return string
+ */
 function getBankBalance($bankID)
 {
     $CI =DB();
@@ -744,7 +1056,11 @@ function getBankBalance($bankID)
     return $data;
 }
 
-
+/**
+ * @description This function provides  check data exist
+ * @param string $data
+ * @return mixed|string
+ */
 function data_exist($data)
 {
     $view = $data ? $data: '<span style="color: #999; "><i>Not Set</i></span>';
@@ -752,7 +1068,12 @@ function data_exist($data)
     return $view;
 }
 
-
+/**
+ * @description This function provides  check bank balance
+ * @param int $bankID
+ * @param int $requiredBalance
+ * @return bool
+ */
 function checkBankBalance($bankID, $requiredBalance){
     $table  = DB()->table('bank');
     $result = $table->where("bank_id", $bankID)->where("sch_id" , $_SESSION['shopId'])->countAllResults();
@@ -772,6 +1093,11 @@ function checkBankBalance($bankID, $requiredBalance){
     return $data;
 }
 
+/**
+ * @description This function provides  check nagad balance
+ * @param int $requiredBalance
+ * @return bool
+ */
 function checkNagadBalance($requiredBalance){
     $table = DB()->table('shops');
     $result = $table->where('sch_id',$_SESSION['shopId'])->countAllResults();
@@ -790,6 +1116,11 @@ function checkNagadBalance($requiredBalance){
     return $data;
 }
 
+/**
+ * @description This function provides  number to words convert
+ * @param float $number
+ * @return string
+ */
 function numberTowords(float $number)
 {
     $decimal = round($number - ($no = floor($number)), 2) * 100;
@@ -822,65 +1153,13 @@ function numberTowords(float $number)
     $paise = ($decimal > 0) ? "(point)." . ($words[$decimal / 10] . " " . $words[$decimal % 10]) : '';
     return ($Rupees ? $Rupees : '') . $paise;
 }
-//function numberTowords($number)
-//{
-//    $words = array(
-//        '0'=> '' ,'1'=> 'one' ,'2'=> 'two' ,'3' => 'three','4' => 'four','5' => 'five',
-//        '6' => 'six','7' => 'seven','8' => 'eight','9' => 'nine','10' => 'ten',
-//        '11' => 'eleven','12' => 'twelve','13' => 'thirteen','14' => 'fouteen','15' => 'fifteen',
-//        '16' => 'sixteen','17' => 'seventeen','18' => 'eighteen','19' => 'nineteen','20' => 'twenty',
-//        '30' => 'thirty','40' => 'fourty','50' => 'fifty','60' => 'sixty','70' => 'seventy',
-//        '80' => 'eighty','90' => 'ninty');
-//
-//    //First find the length of the number
-//    $number_length = strlen($number);
-//    //Initialize an empty array
-//    $number_array = array(0,0,0,0,0,0,0,0,0);
-//    $received_number_array = array();
-//
-//    //Store all received numbers into an array
-//    for($i=0;$i<$number_length;$i++){
-//        $received_number_array[$i] = substr($number,$i,1);
-//    }
-//
-//    //Populate the empty array with the numbers received - most critical operation
-//    for($i=9-$number_length,$j=0;$i<9;$i++,$j++){
-//        $number_array[$i] = $received_number_array[$j];
-//    }
-//
-//    $number_to_words_string = "";
-//
-//    for($i=0,$j=1;$i<9;$i++,$j++){
-//        if($i==0 || $i==2 || $i==4 || $i==7){
-//            if($number_array[$j]==0 || $number_array[$i] == "1"){
-//                $number_array[$j] = intval($number_array[$i])*10+$number_array[$j];
-//                $number_array[$i] = 0;
-//            }
-//
-//        }
-//    }
-//
-//    $value = "";
-//    for($i=0;$i<9;$i++){
-//        if($i==0 || $i==2 || $i==4 || $i==7){
-//            $value = $number_array[$i]*10;
-//        }
-//        else{
-//            $value = $number_array[$i];
-//        }
-//        if($value!=0)         {    $number_to_words_string.= $words["$value"]." "; }
-//        if($i==1 && $value!=0){    $number_to_words_string.= "Crores "; }
-//        if($i==3 && $value!=0){    $number_to_words_string.= "Lakhs ";    }
-//        if($i==5 && $value!=0){    $number_to_words_string.= "Thousand "; }
-//        if($i==6 && $value!=0){    $number_to_words_string.= "Hundred "; }
-//
-//    }
-//    if($number_length>9){ $number_to_words_string = "Sorry This does not support more than 99 Crores"; }
-//    return ucwords(strtolower($number_to_words_string));
-//}
 
 
-// suppliers Total Purchase Amount
+/**
+ * @description This function provides  suppliers Total Purchase Amount
+ * @param int $supplierId
+ * @return string
+ */
 function suppliersTotalPurchaseAmount($supplierId){
     $table = DB()->table('ledger_suppliers');
     $result = $table->selectSum("amount")->where("supplier_id", $supplierId)->where("sch_id", $_SESSION['shopId'])->where("trangaction_type", 'Cr.')->get()->getRow();
@@ -892,7 +1171,12 @@ function suppliersTotalPurchaseAmount($supplierId){
     }
     return $balance;
 }
-//Customer Total Sale Amount
+
+/**
+ * @description This function provides  Customer Total Sale Amount
+ * @param int $customerId
+ * @return string
+ */
 function CustomerTotalSaleAmount($customerId){
     $table = DB()->table('ledger');
     $result = $table->selectSum('amount')->where("customer_id", $customerId)->where("sch_id", $_SESSION['shopId'])->where("trangaction_type", 'Cr.')->get()->getRow();
@@ -905,6 +1189,11 @@ function CustomerTotalSaleAmount($customerId){
     return $balance;
 }
 
+/**
+ * @description This function provides  transaction type message
+ * @param string $type
+ * @return string
+ */
 function transaction_type_message($type) {
     if ($type == 'Cr.') {
         $row = 'খরচ (Cr.)';
@@ -914,8 +1203,13 @@ function transaction_type_message($type) {
     return $row;
 }
 
-
-
+/**
+ * @description This function provides  check unique field
+ * @param string $value
+ * @param string $colam
+ * @param string $table
+ * @return bool
+ */
 function checkUniqueField($value, $colam, $table)
 {
     $CI =DB();
@@ -934,6 +1228,14 @@ function checkUniqueField($value, $colam, $table)
     return $data;
 }
 
+/**
+ * @description This function provides getRoleIdListInOption
+ * @param string|int $selected
+ * @param int|string $tblId
+ * @param string $needCol
+ * @param string $table
+ * @return string
+ */
 function getRoleIdListInOption($selected, $tblId, $needCol, $table)
 {
     $table = DB()->table($table);
@@ -952,6 +1254,13 @@ function getRoleIdListInOption($selected, $tblId, $needCol, $table)
     return $options;
 }
 
+/**
+ * @description This function provides default check
+ * @param int $Id
+ * @param string $col
+ * @param string $table
+ * @return mixed
+ */
 function is_default($Id, $col, $table)
 {
     $table = DB()->table($table);
@@ -959,6 +1268,15 @@ function is_default($Id, $col, $table)
     return $query->getRow()->is_default;
 }
 
+/**
+ * @description This function provides total nogod balance
+ * @param string $tbl
+ * @param int $sumRow
+ * @param string $trnsType
+ * @param string $start_date
+ * @param string $end_date
+ * @return mixed
+ */
 function get_total_nogodBalance($tbl,$sumRow,$trnsType,$start_date=0, $end_date=0)
 {
     $table = DB()->table($tbl);
@@ -974,6 +1292,17 @@ function get_total_nogodBalance($tbl,$sumRow,$trnsType,$start_date=0, $end_date=
 
 }
 
+/**
+ * @description This function provides get total
+ * @param int $tbl
+ * @param int|float $sumRow
+ * @param string $trnsType
+ * @param string|int $wherId
+ * @param string $byId
+ * @param string $start_date
+ * @param string $end_date
+ * @return mixed
+ */
 function get_total($tbl,$sumRow,$trnsType,$wherId,$byId, $start_date=0, $end_date=0)
 {
     $shopId = $_SESSION['shopId'];
@@ -988,7 +1317,10 @@ function get_total($tbl,$sumRow,$trnsType,$wherId,$byId, $start_date=0, $end_dat
     return $query;
 }
 
-//unite Function (start)
+/**
+ * @description This function provides unit array
+ * @return string[]
+ */
 function unitArray() {
     $status = [
         '1' => 'Piece',
@@ -999,13 +1331,23 @@ function unitArray() {
     return $status;
 }
 
+/**
+ * @description This function provides unit name show
+ * @param string $selected
+ * @return string
+ */
 function showUnitName($selected = '1') {
     $status = unitArray();
     $row =  $status[$selected];
     return $row;
 }
-//unite Function (end)
 
+/**
+ * @description This function provides select options
+ * @param $selected
+ * @param $array
+ * @return string
+ */
 function selectOptions($selected = '', $array = null) {
 
     $options = '';
@@ -1019,7 +1361,11 @@ function selectOptions($selected = '', $array = null) {
     return $options;
 }
 
-
+/**
+ * @description This function provides profile image super
+ * @param int $Id
+ * @return string
+ */
 function profile_image_super($Id){
     $table = DB()->table('admin');
 
@@ -1034,7 +1380,12 @@ function profile_image_super($Id){
     return $result;
 }
 
-
+/**
+ * @description This function provides check user two condition
+ * @param string $table
+ * @param array $whereArray
+ * @return bool
+ */
 function check_user_two_condition($table, $whereArray)
 {
     $CI =DB();
@@ -1050,6 +1401,10 @@ function check_user_two_condition($table, $whereArray)
     return $col;
 }
 
+/**
+ * @description This function provides shop opening status
+ * @return mixed
+ */
 function shop_opening_status(){
     $table = DB()->table('shops');
     $shopId = $_SESSION['shopId'];
@@ -1059,6 +1414,13 @@ function shop_opening_status(){
     return $col;
 }
 
+/**
+ * @description This function provides check ledger exists
+ * @param string $table
+ * @param string $whereCol
+ * @param string $whereInfo
+ * @return bool
+ */
 function ledger_exists($table, $whereCol, $whereInfo){
     $table  = DB()->table($table);
     $shopId = $_SESSION['shopId'];
@@ -1072,6 +1434,13 @@ function ledger_exists($table, $whereCol, $whereInfo){
     return $col;
 }
 
+/**
+ * @description This function provides image view with no image
+ * @param string $image_path
+ * @param string $no_image_path
+ * @param string $imageName
+ * @return string
+ */
 function no_image_view($image_path,$no_image_path,$imageName = '1'){
     $imgPathcheck = FCPATH.$image_path;
     if ((empty($imageName))||(!file_exists($imgPathcheck))){
@@ -1081,55 +1450,67 @@ function no_image_view($image_path,$no_image_path,$imageName = '1'){
     }
 }
 
+/**
+ * @description This function provides check shop exists
+ * @param string $table
+ * @param string $whereID
+ * @param string|int $id
+ * @return int
+ */
 function check_shop($table,$whereID,$id){
     $table = DB()->table($table);
     $shopId = $_SESSION['shopId'];
     $query = $table->where($whereID, $id)->where( 'sch_id', $shopId)->countAllResults();
-
-    if (!empty($query)){
-        $row = 1;
-    }else{
-        $row = 0;
-    }
-
-    return $row;
+    return !empty($query)?1:0;
 }
 
+/**
+ * @description This function provides check unique
+ * @param string $table
+ * @param string $whereField
+ * @param string|int $field
+ * @return bool
+ */
 function is_unique($table,$whereField,$field){
     $table = DB()->table($table);
     $shopId = $_SESSION['shopId'];
     $query = $table->where($whereField , $field)->where('sch_id' , $shopId)->countAllResults();
-    if (!empty($query)){
-        $row = false;
-    }else{
-        $row = true;
-    }
-    return $row;
+    return !empty($query)?false:true;
 }
 
+/**
+ * @description This function provides check unique when update
+ * @param string $table
+ * @param string $whereField
+ * @param string|int $field
+ * @param string $whereClause
+ * @param int $id
+ * @return bool
+ */
 function is_unique_update($table,$whereField,$field,$whereClause,$id){
     $table = DB()->table($table);
     $shopId = $_SESSION['shopId'];
     $query = $table->where($whereField , $field)->where($whereClause.'!=' , $id)->where('sch_id' , $shopId)->countAllResults();
-    if (!empty($query)){
-        $row = false;
-    }else{
-        $row = true;
-    }
-    return $row;
+    return !empty($query)?false:true;
 }
 
+/**
+ * @description This function provides settings value by label
+ * @param string $lavel
+ * @return string
+ */
 function get_sup_settings_by_lavel($lavel){
     $table = DB()->table('gen_settings_super');
     $query = $table->where('label',$lavel)->get()->getRow();
-    if (!empty($query)){
-        $row = $query->value;
-    }else{
-        $row = 'no data available';
-    }
-    return $row;
+    return !empty($query)?$query->value:'no data available';
 }
 
+/**
+ * @description This function provides bank ledger data
+ * @param int $bankId
+ * @param string $date
+ * @return array
+ */
 function bank_ledger($bankId,$date){
     $searchDate = (empty($date))? date('Y-m-d') :$date;
 
@@ -1139,70 +1520,85 @@ function bank_ledger($bankId,$date){
     return $data;
 }
 
+/**
+ * @description This function provides bank ledger previse rest balance
+ * @param int $bankId
+ * @param string $date
+ * @return int
+ */
 function bank_ledger_prev_restBalance($bankId,$date){
     $searchDate = (empty($date))? date('Y-m-d') :$date;
 
     $ledger_bankTab = DB()->table('ledger_bank');
     $balance = $ledger_bankTab->where("bank_id",$bankId)->where('createdDtm <',$searchDate)->limit(1)->orderBy("createdDtm","DESC")->get()->getRow();
 
-    $pre_restBalance = empty($balance)? 0 : $balance->rest_balance;
-    return $pre_restBalance;
+    return empty($balance)? 0 : $balance->rest_balance;
 }
+
+/**
+ * @description This function provides bank ledger rest balance
+ * @param int $bankId
+ * @param string $date
+ * @return int
+ */
 function bank_ledger_restBalance($bankId,$date){
     $searchDate = (empty($date))? date('Y-m-d') :$date;
 
     $ledger_bankTab = DB()->table('ledger_bank');
     $balance = $ledger_bankTab->where("bank_id",$bankId)->like('createdDtm',$searchDate)->limit(1)->orderBy("createdDtm","DESC")->get()->getRow();
-
-    $restBalance = empty($balance)? 0 : $balance->rest_balance;
-    return $restBalance;
+    return empty($balance)? 0 : $balance->rest_balance;
 }
 
-
+/**
+ * @description This function provides menu with permission
+ * @param string $title
+ * @param string $url
+ * @param int $roleId
+ * @param string $icon
+ * @param string $ajaxUrl
+ * @param string $module_name
+ * @return string|void
+ */
 function add_main_ajax_based_menu_with_permission($title, $url, $roleId, $icon, $ajaxUrl, $module_name){
 
     $active_url  = current_url(true);
-
     $permission = new Permission();
-
-    // $module_name = ucfirst($url);
     $menu       = '';
 
     $access = $permission->have_access($roleId, $module_name, 'mod_access');
     if ($access == 1) {
-
         $class_active   = ($active_url === $url ) ? ' class="active"' : '';
-
         $menu .= '<li '.$class_active.'><a href="#" onclick="showData(\''.site_url($ajaxUrl).'\', \''.$url.'\'),activeTab(this)">';
         $menu .= '<i class="fa '. $icon .'"></i>';
         $menu .= '<span>'.$title .'</span>';
         $menu .= '</a><li>';
 
         return $menu;
-
     }
-
-
-
-
 }
 
+/**
+ * @description This function provides menu with all permission
+ * @param array $module_name_array
+ * @param int $role_id
+ * @return bool
+ */
 function all_menu_permission_check($module_name_array,$role_id){
     $permission = new Permission();
-
     foreach ($module_name_array as $module_name){
         $access[] = $permission->have_access($role_id, $module_name, 'mod_access');
     }
-
-    if (empty(array_filter($access))){
-        $result = false;
-    }else{
-        $result = true;
-    }
-
-    return $result;
+    return empty(array_filter($access))?false:true;
 }
 
+/**
+ * @description This function provides main menu
+ * @param string $title
+ * @param string $url
+ * @param string $access
+ * @param string $icon
+ * @return string
+ */
 function add_main_menu($title, $url, $access, $icon){
     // $title, $url, $icon, $access.
     $active_url  = current_url();
@@ -1219,36 +1615,46 @@ function add_main_menu($title, $url, $access, $icon){
 
 }
 
+/**
+ * @description This function provides check unique super
+ * @param string $table
+ * @param string $whereField
+ * @param int $field
+ * @return bool
+ */
 function is_unique_super($table,$whereField,$field){
     $table = DB()->table($table);
     $query = $table->where($whereField , $field)->countAllResults();
-    if (!empty($query)){
-        $row = false;
-    }else{
-        $row = true;
-    }
-    return $row;
+    return !empty($query)?false:true;
 }
 
+/**
+ * @description This function provides check unique super when update
+ * @param $table
+ * @param $whereField
+ * @param $field
+ * @param $whereClause
+ * @param $id
+ * @return bool
+ */
 function is_unique_super_update($table,$whereField,$field,$whereClause,$id){
     $table = DB()->table($table);
     $query = $table->where($whereField , $field)->where($whereClause.'!=' , $id)->countAllResults();
-    if (!empty($query)){
-        $row = false;
-    }else{
-        $row = true;
-    }
-    return $row;
+    return !empty($query)?false:true;
 }
 
+/**
+ * @description This function provides check unique bank
+ * @param $table
+ * @param $whereField
+ * @param $field
+ * @param $orWhereField
+ * @param $orField
+ * @return bool
+ */
 function is_unique_bank($table,$whereField,$field,$orWhereField,$orField){
     $table = DB()->table($table);
     $shopId = $_SESSION['shopId'];
     $query = $table->where($whereField , $field)->where($orWhereField , $orField)->where('sch_id' , $shopId)->countAllResults();
-    if (!empty($query)){
-        $row = false;
-    }else{
-        $row = true;
-    }
-    return $row;
+    return !empty($query)?false:true;
 }

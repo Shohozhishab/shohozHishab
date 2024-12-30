@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Bank_deposit_ajax extends BaseController
@@ -23,6 +24,10 @@ class Bank_deposit_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -32,10 +37,10 @@ class Bank_deposit_ajax extends BaseController
         } else {
             $shopId = $this->session->shopId;
             $bank_depositTable = DB()->table('bank_deposit');
-            $data['bank_deposit'] = $bank_depositTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['bank_deposit'] = $bank_depositTable->where('sch_id', $shopId)->where('deleted IS NULL')->get()->getResult();
 
             $bank = DB()->table('bank');
-            $data['bank'] = $bank->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['bank'] = $bank->where('sch_id', $shopId)->where('deleted IS NULL')->get()->getResult();
             $data['menu'] = view('Admin/menu_bank');
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
@@ -43,7 +48,7 @@ class Bank_deposit_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Bank_deposit/list', $data);
             } else {
                 echo view('no_permission');
@@ -51,6 +56,10 @@ class Bank_deposit_ajax extends BaseController
         }
     }
 
+    /**
+     * @description This method provides create view
+     * @return RedirectResponse|void
+     */
     public function create()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -68,18 +77,13 @@ class Bank_deposit_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
                 echo view('Admin/Bank_deposit/create', $data);
             } else {
                 echo view('no_permission');
             }
         }
     }
-
-
-
-
-
 
 
 }

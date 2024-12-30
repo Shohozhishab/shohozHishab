@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Ledger extends BaseController
@@ -24,6 +25,10 @@ class Ledger extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -42,7 +47,7 @@ class Ledger extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Ledger/list', $data);
             } else {
                 echo view('no_permission');
@@ -51,21 +56,25 @@ class Ledger extends BaseController
         }
     }
 
+    /**
+     * @description This method search customer ledger
+     * @return void
+     */
     public function search_customerLedg()
     {
         $customerId = $this->request->getPost('id');
 
         $ledgerTab = DB()->table('ledger');
-        $data = $ledgerTab->where('customer_id',$customerId)->get()->getResult();
+        $data = $ledgerTab->where('customer_id', $customerId)->get()->getResult();
 
-        $name = get_data_by_id('customer_name','customers','customer_id',$customerId);
-        $balance = get_data_by_id('balance','customers','customer_id',$customerId);
+        $name = get_data_by_id('customer_name', 'customers', 'customer_id', $customerId);
+        $balance = get_data_by_id('balance', 'customers', 'customer_id', $customerId);
 
-        $view =' <div class="box" >
+        $view = ' <div class="box" >
                         <div class="box-header">
-                            <h3 class="box-title">Customer: '.$name.'</h3>
-                            <span class="pull-right"><table class="table table-bordered table-striped" id="TFtable"><tr><td> Total Buy:</td><td>'.showWithCurrencySymbol(get_total('ledger','amount','Cr.','customer_id',$customerId)).'</td></tr><tr><td>Total Pay:</td><td>'.showWithCurrencySymbol(get_total('ledger','amount','Dr.','customer_id',$customerId)).
-            '</td></tr><tr><td>Due Balance:</td><td>'.showWithCurrencySymbol($balance).'</td></tr></table></span>
+                            <h3 class="box-title">Customer: ' . $name . '</h3>
+                            <span class="pull-right"><table class="table table-bordered table-striped" id="TFtable"><tr><td> Total Buy:</td><td>' . showWithCurrencySymbol(get_total('ledger', 'amount', 'Cr.', 'customer_id', $customerId)) . '</td></tr><tr><td>Total Pay:</td><td>' . showWithCurrencySymbol(get_total('ledger', 'amount', 'Dr.', 'customer_id', $customerId)) .
+            '</td></tr><tr><td>Due Balance:</td><td>' . showWithCurrencySymbol($balance) . '</td></tr></table></span>
                         </div>
                     <div class="box-body">
                         <table class="table table-bordered table-striped" id="example1">
@@ -82,32 +91,32 @@ class Ledger extends BaseController
                             </thead>
                             <tbody>';
 
-        $totalRows = count($data)-1;
-        for($i = $totalRows; $i >= 0; $i--) {
+        $totalRows = count($data) - 1;
+        for ($i = $totalRows; $i >= 0; $i--) {
             // foreach ($data as $row) {
 
             $particulars = ($data[$i]->particulars == NULL) ? "Pay due" : $data[$i]->particulars;
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
-            $amountDr =($data[$i]->trangaction_type != "Dr.")?"---":showWithCurrencySymbol($data[$i]->amount);
-            $trans_id = ($data[$i]->trans_id == NULL)?"---":$data[$i]->trans_id;
-            if (($data[$i]->invoice_id == NULL ) && ($data[$i]->trans_id == NULL )){
+            $amountDr = ($data[$i]->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
+            $trans_id = ($data[$i]->trans_id == NULL) ? "---" : $data[$i]->trans_id;
+            if (($data[$i]->invoice_id == NULL) && ($data[$i]->trans_id == NULL)) {
                 $invoice_id = '---';
-            }else {
+            } else {
                 $invoice_id = ($data[$i]->invoice_id == NULL) ? '<a href="' . site_url('Admin/Transaction/moneyReceipt/' . $data[$i]->trans_id) . '">TRNS_' . $data[$i]->trans_id . '</a>' : '<a href="' . site_url('Admin/Invoice/view/' . $data[$i]->invoice_id) . '">INV_' . $data[$i]->invoice_id . '</a>';
             }
 
-            $view.='<tr>
-                                    <td>'.$data[$i]->ledg_id.'</td>
-                                    <td>'.$data[$i]->createdDtm.'</td>
-                                    <td>'.$particulars.'</td>
-                                    <td>'.$invoice_id.'</td>
-                                    <td>'.$amountDr.'</td>
-                                    <td>'.$amountCr.'</td>
-                                    <td>'.showWithCurrencySymbol($data[$i]->rest_balance).'</td>
+            $view .= '<tr>
+                                    <td>' . $data[$i]->ledg_id . '</td>
+                                    <td>' . $data[$i]->createdDtm . '</td>
+                                    <td>' . $particulars . '</td>
+                                    <td>' . $invoice_id . '</td>
+                                    <td>' . $amountDr . '</td>
+                                    <td>' . $amountCr . '</td>
+                                    <td>' . showWithCurrencySymbol($data[$i]->rest_balance) . '</td>
                                 </tr>';
         }
 
-        $view.='</tbody>
+        $view .= '</tbody>
                             <tfoot>
                                 <tr>
                                 <th>Id</th>
@@ -123,9 +132,9 @@ class Ledger extends BaseController
                                     <th></th>
                                     <th></th>
                                     <th>Total</th>
-                                    <th>= '.showWithCurrencySymbol(get_total('ledger','amount','Dr.','customer_id',$customerId)).'</th>
-                                    <th>= '.showWithCurrencySymbol(get_total('ledger','amount','Cr.','customer_id',$customerId)).'</th>
-                                    <th>= '.showWithCurrencySymbol($balance).'</th>
+                                    <th>= ' . showWithCurrencySymbol(get_total('ledger', 'amount', 'Dr.', 'customer_id', $customerId)) . '</th>
+                                    <th>= ' . showWithCurrencySymbol(get_total('ledger', 'amount', 'Cr.', 'customer_id', $customerId)) . '</th>
+                                    <th>= ' . showWithCurrencySymbol($balance) . '</th>
                                 </tr>
                             </tfoot>
                         </table>
@@ -135,24 +144,28 @@ class Ledger extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method search customer ledger print
+     * @return void
+     */
     public function search_customerLedgPrint()
     {
         $customerId = $this->request->getPost('id');
 
         $ledgerTab = DB()->table('ledger');
-        $data = $ledgerTab->where('customer_id',$customerId)->get()->getResult();
+        $data = $ledgerTab->where('customer_id', $customerId)->get()->getResult();
 
-        $logo = (logo_image() == NULL)?'no_image.jpg': logo_image();
-        $name = get_data_by_id('customer_name','customers','customer_id',$customerId);
-        $balance = get_data_by_id('balance','customers','customer_id',$customerId);
+        $logo = (logo_image() == NULL) ? 'no_image.jpg' : logo_image();
+        $name = get_data_by_id('customer_name', 'customers', 'customer_id', $customerId);
+        $balance = get_data_by_id('balance', 'customers', 'customer_id', $customerId);
 
-        $view ='<div class="col-xs-12" style="text-transform: capitalize;" >
+        $view = '<div class="col-xs-12" style="text-transform: capitalize;" >
                             <div class="col-xs-12" style="margin-bottom: 20px;   ">
                                 <div class="col-xs-6">
-                                    <img src="'.base_url().'/uploads/schools/'.$logo.'" alt="User Image" >
+                                    <img src="' . base_url() . '/uploads/schools/' . $logo . '" alt="User Image" >
                                 </div>
                                 <div class="col-xs-6">
-                                    '.address().'
+                                    ' . address() . '
                                 </div>
                             </div>
                     <div class="col-xs-12">
@@ -168,25 +181,25 @@ class Ledger extends BaseController
                             </thead>
                             <tbody>';
 
-        $totalRows = count($data)-1;
-        for($i = $totalRows; $i >= 0; $i--) {
+        $totalRows = count($data) - 1;
+        for ($i = $totalRows; $i >= 0; $i--) {
             // foreach ($data as $row) {
 
             $particulars = ($data[$i]->particulars == NULL) ? "Pay due" : $data[$i]->particulars;
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
-            $amountDr =($data[$i]->trangaction_type != "Dr.")?"---":showWithCurrencySymbol($data[$i]->amount);
-            $trans_id = ($data[$i]->trans_id == NULL)?"---":$data[$i]->trans_id;
-            $invoice_id = ($data[$i]->invoice_id == NULL )?'<a href="'.site_url('transaction/moneyReceipt/'.$data[$i]->trans_id).'">TRNS_'.$data[$i]->trans_id.'</a>': '<a href="'.site_url('invoice/read/'.$data[$i]->invoice_id).'">INV_'.$data[$i]->invoice_id.'</a>';
-            $view.='<tr>
-                                    <td>'.bdDateFormat($data[$i]->createdDtm).'</td>
-                                    <td>'.$particulars.'</td>
-                                    <td>'.$amountDr.'</td>
-                                    <td>'.$amountCr.'</td>
-                                    <td>'.showWithCurrencySymbol($data[$i]->rest_balance).'</td>
+            $amountDr = ($data[$i]->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
+            $trans_id = ($data[$i]->trans_id == NULL) ? "---" : $data[$i]->trans_id;
+            $invoice_id = ($data[$i]->invoice_id == NULL) ? '<a href="' . site_url('transaction/moneyReceipt/' . $data[$i]->trans_id) . '">TRNS_' . $data[$i]->trans_id . '</a>' : '<a href="' . site_url('invoice/read/' . $data[$i]->invoice_id) . '">INV_' . $data[$i]->invoice_id . '</a>';
+            $view .= '<tr>
+                                    <td>' . bdDateFormat($data[$i]->createdDtm) . '</td>
+                                    <td>' . $particulars . '</td>
+                                    <td>' . $amountDr . '</td>
+                                    <td>' . $amountCr . '</td>
+                                    <td>' . showWithCurrencySymbol($data[$i]->rest_balance) . '</td>
                                 </tr>';
         }
 
-        $view.='</tbody>
+        $view .= '</tbody>
                         </table>
                         </div>
                     </div>';
@@ -194,6 +207,10 @@ class Ledger extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method search customer ledger date to date
+     * @return void
+     */
     public function search_dateTodate()
     {
         $customerId = $this->request->getPost('customerId');
@@ -201,16 +218,16 @@ class Ledger extends BaseController
         $en_date = $this->request->getPost('en_date');
 
         $ledgerTab = DB()->table('ledger');
-        $data = $ledgerTab->where('customer_id',$customerId)->where('createdDtm >=', $st_date.' 00:00:00')->where('createdDtm <=', $en_date.' 23:59:59')->orderBy('ledg_id',"DESC")->get()->getResult();
+        $data = $ledgerTab->where('customer_id', $customerId)->where('createdDtm >=', $st_date . ' 00:00:00')->where('createdDtm <=', $en_date . ' 23:59:59')->orderBy('ledg_id', "DESC")->get()->getResult();
 
-        $name = get_data_by_id('customer_name','customers','customer_id',$customerId);
-        $balance = get_data_by_id('balance','customers','customer_id',$customerId);
+        $name = get_data_by_id('customer_name', 'customers', 'customer_id', $customerId);
+        $balance = get_data_by_id('balance', 'customers', 'customer_id', $customerId);
 
-        $view =' <div class="box" >
+        $view = ' <div class="box" >
                         <div class="box-header">
-                            <h3 class="box-title">Customer: '.$name.'</h3>
-                            <span class="pull-right"><table class="table table-bordered table-striped" id="TFtable"><tr><td> Total Buy:</td><td>'.showWithCurrencySymbol(get_total('ledger','amount','Cr.','customer_id',$customerId,$st_date,$en_date)).'</td></tr><tr><td>Total Pay:</td><td>'.showWithCurrencySymbol(get_total('ledger','amount','Dr.','customer_id',$customerId,$st_date,$en_date)).
-            '</td></tr><tr><td>Due Balance:</td><td>'.showWithCurrencySymbol($balance).'</td></tr></table></span>
+                            <h3 class="box-title">Customer: ' . $name . '</h3>
+                            <span class="pull-right"><table class="table table-bordered table-striped" id="TFtable"><tr><td> Total Buy:</td><td>' . showWithCurrencySymbol(get_total('ledger', 'amount', 'Cr.', 'customer_id', $customerId, $st_date, $en_date)) . '</td></tr><tr><td>Total Pay:</td><td>' . showWithCurrencySymbol(get_total('ledger', 'amount', 'Dr.', 'customer_id', $customerId, $st_date, $en_date)) .
+            '</td></tr><tr><td>Due Balance:</td><td>' . showWithCurrencySymbol($balance) . '</td></tr></table></span>
                         </div>
                     <div class="box-body">
                         <table class="table table-bordered table-striped" id="example1">
@@ -227,25 +244,25 @@ class Ledger extends BaseController
                             </thead>
                             <tbody>';
 
-        $totalRows = count($data)-1;
-        for($i = $totalRows; $i >= 0; $i--) {
+        $totalRows = count($data) - 1;
+        for ($i = $totalRows; $i >= 0; $i--) {
             $particulars = ($data[$i]->particulars == NULL) ? "Pay due" : $data[$i]->particulars;
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
-            $amountDr =($data[$i]->trangaction_type != "Dr.")?"---":showWithCurrencySymbol($data[$i]->amount);
-            $trans_id = ($data[$i]->trans_id == NULL)?"---":$data[$i]->trans_id;
-            $invoice_id = ($data[$i]->invoice_id == NULL )?'<a href="'.site_url('transaction/moneyReceipt/'.$data[$i]->trans_id).'">TRNS_'.$data[$i]->trans_id.'</a>': '<a href="'.site_url('invoice/read/'.$data[$i]->invoice_id).'">INV_'.$data[$i]->invoice_id.'</a>';
-            $view.='<tr>
-                                    <td>'.$data[$i]->ledg_id.'</td>
-                                    <td>'.$data[$i]->createdDtm.'</td>
-                                    <td>'.$particulars.'</td>
-                                    <td>'.$invoice_id.'</td>
-                                    <td>'.$amountDr.'</td>
-                                    <td>'.$amountCr.'</td>
-                                    <td>'.showWithCurrencySymbol($data[$i]->rest_balance).'</td>
+            $amountDr = ($data[$i]->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
+            $trans_id = ($data[$i]->trans_id == NULL) ? "---" : $data[$i]->trans_id;
+            $invoice_id = ($data[$i]->invoice_id == NULL) ? '<a href="' . site_url('transaction/moneyReceipt/' . $data[$i]->trans_id) . '">TRNS_' . $data[$i]->trans_id . '</a>' : '<a href="' . site_url('invoice/read/' . $data[$i]->invoice_id) . '">INV_' . $data[$i]->invoice_id . '</a>';
+            $view .= '<tr>
+                                    <td>' . $data[$i]->ledg_id . '</td>
+                                    <td>' . $data[$i]->createdDtm . '</td>
+                                    <td>' . $particulars . '</td>
+                                    <td>' . $invoice_id . '</td>
+                                    <td>' . $amountDr . '</td>
+                                    <td>' . $amountCr . '</td>
+                                    <td>' . showWithCurrencySymbol($data[$i]->rest_balance) . '</td>
                                 </tr>';
         }
 
-        $view.='</tbody>
+        $view .= '</tbody>
                             <tfoot>
                                 <tr>
                                     <th>Id</th>
@@ -261,9 +278,9 @@ class Ledger extends BaseController
                                     <th></th>
                                     <th></th>
                                     <th>Total</th>
-                                    <th>= '.showWithCurrencySymbol(get_total('ledger','amount','Dr.','customer_id',$customerId,$st_date,$en_date)).'</th>
-                                    <th>= '.showWithCurrencySymbol(get_total('ledger','amount','Cr.','customer_id',$customerId,$st_date,$en_date)).'</th>
-                                    <th>= '.showWithCurrencySymbol($balance).'</th>
+                                    <th>= ' . showWithCurrencySymbol(get_total('ledger', 'amount', 'Dr.', 'customer_id', $customerId, $st_date, $en_date)) . '</th>
+                                    <th>= ' . showWithCurrencySymbol(get_total('ledger', 'amount', 'Cr.', 'customer_id', $customerId, $st_date, $en_date)) . '</th>
+                                    <th>= ' . showWithCurrencySymbol($balance) . '</th>
                                 </tr>
                             </tfoot>
                         </table>
@@ -273,6 +290,10 @@ class Ledger extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method search customer ledger print
+     * @return void
+     */
     public function search_dateTodatePrint()
     {
         $customerId = $this->request->getPost('customerId');
@@ -280,19 +301,19 @@ class Ledger extends BaseController
         $en_date = $this->request->getPost('en_date');
 
         $ledgerTab = DB()->table('ledger');
-        $data = $ledgerTab->where('customer_id',$customerId)->where('createdDtm >=', $st_date.' 00:00:00')->where('createdDtm <=', $en_date.' 23:59:59')->orderBy('ledg_id',"DESC")->get()->getResult();
+        $data = $ledgerTab->where('customer_id', $customerId)->where('createdDtm >=', $st_date . ' 00:00:00')->where('createdDtm <=', $en_date . ' 23:59:59')->orderBy('ledg_id', "DESC")->get()->getResult();
 
-        $logo = (logo_image() == NULL)?'no_image.jpg': logo_image();
-        $name = get_data_by_id('customer_name','customers','customer_id',$customerId);
-        $balance = get_data_by_id('balance','customers','customer_id',$customerId);
+        $logo = (logo_image() == NULL) ? 'no_image.jpg' : logo_image();
+        $name = get_data_by_id('customer_name', 'customers', 'customer_id', $customerId);
+        $balance = get_data_by_id('balance', 'customers', 'customer_id', $customerId);
 
-        $view ='<div class="col-xs-12" style="text-transform: capitalize;" >
+        $view = '<div class="col-xs-12" style="text-transform: capitalize;" >
                             <div class="col-xs-12" style="margin-bottom: 20px;   ">
                                 <div class="col-xs-6">
-                                    <img src="'.base_url().'/uploads/schools/'.$logo.'" alt="User Image" >
+                                    <img src="' . base_url() . '/uploads/schools/' . $logo . '" alt="User Image" >
                                 </div>
                                 <div class="col-xs-6">
-                                    '.address().'
+                                    ' . address() . '
                                 </div>
                             </div>
                     <div class="col-xs-12">
@@ -308,34 +329,29 @@ class Ledger extends BaseController
                             </thead>
                             <tbody>';
 
-        $totalRows = count($data)-1;
-        for($i = $totalRows; $i >= 0; $i--) {
+        $totalRows = count($data) - 1;
+        for ($i = $totalRows; $i >= 0; $i--) {
             $particulars = ($data[$i]->particulars == NULL) ? "Pay due" : $data[$i]->particulars;
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
-            $amountDr =($data[$i]->trangaction_type != "Dr.")?"---":showWithCurrencySymbol($data[$i]->amount);
-            $trans_id = ($data[$i]->trans_id == NULL)?"---":$data[$i]->trans_id;
-            $invoice_id = ($data[$i]->invoice_id == NULL )?'<a href="'.site_url('transaction/moneyReceipt/'.$data[$i]->trans_id).'">TRNS_'.$data[$i]->trans_id.'</a>': '<a href="'.site_url('invoice/read/'.$data[$i]->invoice_id).'">INV_'.$data[$i]->invoice_id.'</a>';
-            $view.='<tr>
-                                    <td>'.bdDateFormat($data[$i]->createdDtm).'</td>
-                                    <td>'.$particulars.'</td>
-                                    <td>'.$amountDr.'</td>
-                                    <td>'.$amountCr.'</td>
-                                    <td>'.showWithCurrencySymbol($data[$i]->rest_balance).'</td>
+            $amountDr = ($data[$i]->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
+            $trans_id = ($data[$i]->trans_id == NULL) ? "---" : $data[$i]->trans_id;
+            $invoice_id = ($data[$i]->invoice_id == NULL) ? '<a href="' . site_url('transaction/moneyReceipt/' . $data[$i]->trans_id) . '">TRNS_' . $data[$i]->trans_id . '</a>' : '<a href="' . site_url('invoice/read/' . $data[$i]->invoice_id) . '">INV_' . $data[$i]->invoice_id . '</a>';
+            $view .= '<tr>
+                                    <td>' . bdDateFormat($data[$i]->createdDtm) . '</td>
+                                    <td>' . $particulars . '</td>
+                                    <td>' . $amountDr . '</td>
+                                    <td>' . $amountCr . '</td>
+                                    <td>' . showWithCurrencySymbol($data[$i]->rest_balance) . '</td>
                                 </tr>';
         }
 
-        $view.='</tbody>
+        $view .= '</tbody>
                         </table>
                         </div>
                     </div>';
 
         print $view;
     }
-
-
-
-
-
 
 
 }

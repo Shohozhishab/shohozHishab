@@ -4,6 +4,7 @@ namespace App\Controllers\Super_admin;
 
 use App\Controllers\BaseController;
 use App\Models\AdminModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 class Dashboard extends BaseController
 {
@@ -14,9 +15,14 @@ class Dashboard extends BaseController
     public function __construct()
     {
         $this->adminModel = new AdminModel();
-        $this->validation =  \Config\Services::validation();
+        $this->validation = \Config\Services::validation();
         $this->session = \Config\Services::session();
     }
+
+    /**
+     * @description This method provides dashboard view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedInSuperAdmin = $this->session->isLoggedInSuperAdmin;
@@ -25,16 +31,12 @@ class Dashboard extends BaseController
         } else {
 
 
-
-
             echo view('Super_admin/header');
             echo view('Super_admin/sidebar');
             echo view('Super_admin/dashboard');
             echo view('Super_admin/footer');
         }
     }
-
-
 
 
 }

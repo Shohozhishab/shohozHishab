@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Owe_amount extends BaseController
@@ -24,6 +25,10 @@ class Owe_amount extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -36,7 +41,7 @@ class Owe_amount extends BaseController
 
             //total customer balance calculet (start)
             $customersTab = DB()->table('customers');
-            $cusCash = $customersTab->selectSum('balance')->where('sch_id',$shopId)->get()->getRow()->balance;
+            $cusCash = $customersTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
             $customerCash = 0;
             if ($cusCash < 0) {
                 $customerCash = $cusCash;
@@ -47,10 +52,9 @@ class Owe_amount extends BaseController
             //total customer balance calculet (end)
 
 
-
             //total Lone provider balance calculet(start)
             $loan_providerTab = DB()->table('loan_provider');
-            $loanProCash = $loan_providerTab->selectSum('balance')->where('sch_id',$shopId)->get()->getRow()->balance;
+            $loanProCash = $loan_providerTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
             $loanCash = 0;
             if ($loanProCash < 0) {
                 $loanCash = $loanProCash;
@@ -61,10 +65,9 @@ class Owe_amount extends BaseController
             //total Lone provider balance calculet(end)
 
 
-
             //total supplier due balance calculet (start)
             $suppliersTab = DB()->table('suppliers');
-            $supCash = $suppliersTab->selectSum('balance')->where('sch_id',$shopId)->get()->getRow()->balance;
+            $supCash = $suppliersTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
             $supplierCash = 0;
             if ($supCash < 0) {
                 $supplierCash = $supCash;
@@ -79,10 +82,10 @@ class Owe_amount extends BaseController
             $data = array(
                 'customer' => $customerCash,
                 'customerData' => $cusData,
-                'loanProvider' =>$loanCash,
-                'loanProData' =>$loanPro,
-                'supplier' =>$supplierCash,
-                'supplierData' =>$suppl,
+                'loanProvider' => $loanCash,
+                'loanProData' => $loanPro,
+                'supplier' => $supplierCash,
+                'supplierData' => $suppl,
                 'totalAcquisitionDue' => $totalDue
             );
             $data['menu'] = view('Admin/menu_report');
@@ -94,7 +97,7 @@ class Owe_amount extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Owe_amount/list', $data);
             } else {
                 echo view('no_permission');
@@ -103,6 +106,10 @@ class Owe_amount extends BaseController
         }
     }
 
+    /**
+     * @description This method print customer
+     * @return RedirectResponse|void
+     */
     public function print_customer()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -115,7 +122,7 @@ class Owe_amount extends BaseController
 
             //total customer balance calculet (start)
             $customersTab = DB()->table('customers');
-            $cusCash = $customersTab->selectSum('balance')->where('sch_id',$shopId)->get()->getRow()->balance;
+            $cusCash = $customersTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
             $customerCash = 0;
             if ($cusCash < 0) {
                 $customerCash = $cusCash;
@@ -124,9 +131,6 @@ class Owe_amount extends BaseController
             $custTab = DB()->table('customers');
             $cusData = $custTab->where('sch_id', $shopId)->get()->getResult();
             //total customer balance calculet (end)
-
-
-
 
 
             $data = array(
@@ -151,6 +155,10 @@ class Owe_amount extends BaseController
         }
     }
 
+    /**
+     * @description This method print supplier
+     * @return RedirectResponse|void
+     */
     public function print_supplier()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -163,7 +171,7 @@ class Owe_amount extends BaseController
 
             //total supplier due balance calculet (start)
             $suppliersTab = DB()->table('suppliers');
-            $supCash = $suppliersTab->selectSum('balance')->where('sch_id',$shopId)->get()->getRow()->balance;
+            $supCash = $suppliersTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
             $supplierCash = 0;
             if ($supCash < 0) {
                 $supplierCash = $supCash;
@@ -174,12 +182,9 @@ class Owe_amount extends BaseController
             //total supplier due balance calculet (end)
 
 
-
-
-
             $data = array(
-                'supplier' =>$supplierCash,
-                'supplierData' =>$suppl,
+                'supplier' => $supplierCash,
+                'supplierData' => $suppl,
             );
 
             // All Permissions
@@ -199,6 +204,10 @@ class Owe_amount extends BaseController
         }
     }
 
+    /**
+     * @description This method print account holder
+     * @return RedirectResponse|void
+     */
     public function print_account_holder()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -211,7 +220,7 @@ class Owe_amount extends BaseController
 
             //total Lone provider balance calculet(start)
             $loan_providerTab = DB()->table('loan_provider');
-            $loanProCash = $loan_providerTab->selectSum('balance')->where('sch_id',$shopId)->get()->getRow()->balance;
+            $loanProCash = $loan_providerTab->selectSum('balance')->where('sch_id', $shopId)->get()->getRow()->balance;
 
             $loanCash = 0;
             if ($loanProCash < 0) {
@@ -223,12 +232,9 @@ class Owe_amount extends BaseController
             //total Lone provider balance calculet(end)
 
 
-
-
-
             $data = array(
-                'loanProvider' =>$loanCash,
-                'loanProData' =>$loanPro,
+                'loanProvider' => $loanCash,
+                'loanProData' => $loanPro,
             );
 
             // All Permissions
@@ -247,13 +253,6 @@ class Owe_amount extends BaseController
             echo view('Admin/footer');
         }
     }
-
-
-
-
-
-
-
 
 
 }

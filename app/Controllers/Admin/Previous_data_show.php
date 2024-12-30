@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Previous_data_show extends BaseController
@@ -26,6 +27,10 @@ class Previous_data_show extends BaseController
         $this->forge = \Config\Database::forge();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -43,6 +48,10 @@ class Previous_data_show extends BaseController
         }
     }
 
+    /**
+     * @description This method provides data view
+     * @return RedirectResponse|void
+     */
     public function data()
     {
 
@@ -52,12 +61,12 @@ class Previous_data_show extends BaseController
         $year = $this->request->getPost('year');
         $newDb = BACKUP_DB_PREFIX . $year;
 
-        $newdbExist = DB()->query("SHOW DATABASES LIKE '".$newDb."'")->getNumRows();
+        $newdbExist = DB()->query("SHOW DATABASES LIKE '" . $newDb . "'")->getNumRows();
 
-        if (empty($newdbExist)){
-            $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert"> You did not generate yearly closing in the year '.$year.' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+        if (empty($newdbExist)) {
+            $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert"> You did not generate yearly closing in the year ' . $year . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
             return redirect()->to(site_url('Admin/Previous_data_show'));
-        }else {
+        } else {
 
             $this->session->set(['newBD' => $newDb]);
 
@@ -66,7 +75,7 @@ class Previous_data_show extends BaseController
             $shopId = $this->session->shopId;
             $tableExists = DB()->query("SHOW TABLES LIKE '%shops%'")->getNumRows();
 
-            if(!empty($tableExists)) {
+            if (!empty($tableExists)) {
                 $shopsCount = DB()->table('shops');
                 $shopExist = $shopsCount->where('sch_id', $shopId)->countAllResults();
 
@@ -206,17 +215,21 @@ class Previous_data_show extends BaseController
                     echo view('Admin/Previous_data_show/show', $data);
                     echo view('Admin/footer');
                 } else {
-                    $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert"> You did not generate yearly closing in the year '.$year.' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+                    $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert"> You did not generate yearly closing in the year ' . $year . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
                     return redirect()->to(site_url('Admin/Previous_data_show'));
                 }
-            }else {
-                $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert"> You did not generate yearly closing in the year '.$year.' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+            } else {
+                $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert"> You did not generate yearly closing in the year ' . $year . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
                 return redirect()->to(site_url('Admin/Previous_data_show'));
             }
         }
 
     }
 
+    /**
+     * @description This method customer ledger
+     * @return void
+     */
     public function customer_ledger()
     {
         $shopId = $this->session->shopId;
@@ -237,6 +250,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method provides customer view
+     * @return void
+     */
     public function customer()
     {
 
@@ -321,8 +338,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
-
-
+    /**
+     * @description This method bank ledger
+     * @return void
+     */
     public function bank_ledger()
     {
 
@@ -342,6 +361,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method provides bank view
+     * @return void
+     */
     public function bank()
     {
 
@@ -424,6 +447,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method loan ledger
+     * @return void
+     */
     public function loan_ledger()
     {
 
@@ -444,6 +471,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method loan provider
+     * @return void
+     */
     public function loanProvider()
     {
 
@@ -517,6 +548,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method cash view
+     * @return void
+     */
     public function cash()
     {
 
@@ -590,6 +625,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method suppliers ledger
+     * @return void
+     */
     public function suppliers_ledger()
     {
 
@@ -610,6 +649,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method provides suppliers
+     * @return void
+     */
     public function suppliers()
     {
 
@@ -686,7 +729,10 @@ class Previous_data_show extends BaseController
 
     }
 
-
+    /**
+     * @description This method  purchase ledger
+     * @return void
+     */
     public function purchase_ledger()
     {
 
@@ -754,7 +800,12 @@ class Previous_data_show extends BaseController
 
     }
 
-    public function sale_ledger(){
+    /**
+     * @description This method sale ledger
+     * @return void
+     */
+    public function sale_ledger()
+    {
 
         $shopId = $this->session->shopId;
         $newDb = $this->session->newBD;
@@ -818,7 +869,12 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
-    public function stock_ledger(){
+    /**
+     * @description This method stock ledger
+     * @return void
+     */
+    public function stock_ledger()
+    {
 
         $shopId = $this->session->shopId;
         $newDb = $this->session->newBD;
@@ -881,7 +937,12 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
-    public function expense_ledger(){
+    /**
+     * @description This method expense ledger
+     * @return void
+     */
+    public function expense_ledger()
+    {
 
         $shopId = $this->session->shopId;
         $newDb = $this->session->newBD;
@@ -945,7 +1006,12 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
-    public function profit_ledger(){
+    /**
+     * @description This method profit ledger
+     * @return void
+     */
+    public function profit_ledger()
+    {
 
         $shopId = $this->session->shopId;
         $newDb = $this->session->newBD;
@@ -1010,7 +1076,12 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
-    public function capital_ledger(){
+    /**
+     * @description This method capital ledger
+     * @return void
+     */
+    public function capital_ledger()
+    {
 
         $shopId = $this->session->shopId;
         $newDb = $this->session->newBD;
@@ -1075,6 +1146,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method vat ledger
+     * @return void
+     */
     public function vat_ledger()
     {
 
@@ -1139,6 +1214,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method balance
+     * @return void
+     */
     public function balance()
     {
 
@@ -1322,7 +1401,10 @@ class Previous_data_show extends BaseController
 
     }
 
-
+    /**
+     * @description This method provides invoice
+     * @return void
+     */
     public function invoice()
     {
 
@@ -1374,6 +1456,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method provides stock report
+     * @return void
+     */
     public function stockReport()
     {
 
@@ -1410,6 +1496,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method provides store
+     * @return void
+     */
     public function store()
     {
 
@@ -1479,6 +1569,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method provides sale
+     * @return void
+     */
     public function sale()
     {
 
@@ -1583,6 +1677,10 @@ class Previous_data_show extends BaseController
 
     }
 
+    /**
+     * @description This method provides purchase
+     * @return void
+     */
     public function purchase()
     {
 
@@ -1679,6 +1777,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method provides acquisition due
+     * @return void
+     */
     public function acquisitionDue()
     {
 
@@ -1979,6 +2081,10 @@ class Previous_data_show extends BaseController
         print $view;
     }
 
+    /**
+     * @description This method provides owe amount
+     * @return void
+     */
     public function oweAmount()
     {
 
@@ -2143,13 +2249,6 @@ class Previous_data_show extends BaseController
 
         print $view;
     }
-
-
-
-
-
-
-
 
 
 }

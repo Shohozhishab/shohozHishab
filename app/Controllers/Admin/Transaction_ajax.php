@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Transaction_ajax extends BaseController
@@ -23,38 +24,47 @@ class Transaction_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides transaction view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
             $transactionTable = DB()->table('transaction');
-            $data['transaction_data'] = $transactionTable->where('sch_id',$shopId)->get()->getResult();
+            $data['transaction_data'] = $transactionTable->where('sch_id', $shopId)->get()->getResult();
 
 
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
-            echo view('Admin/Transaction/list',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
+                echo view('Admin/Transaction/list', $data);
+            } else {
                 echo view('no_permission');
             }
         }
     }
 
-    public function create(){
+    /**
+     * @description This method provides transaction create view
+     * @return RedirectResponse|void
+     */
+    public function create()
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
-        }else {
+        } else {
             $shopId = $this->session->shopId;
 
             $data['button'] = 'Process';
@@ -72,17 +82,22 @@ class Transaction_ajax extends BaseController
             // All Permissions
             //$perm = array('create','read','update','delete','mod_access');
             $perm = $this->permission->module_permission_list($role_id, $this->module_name);
-            foreach($perm as $key=>$val){
+            foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
-                echo view('Admin/Transaction/create',$data);
-            }else {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
+                echo view('Admin/Transaction/create', $data);
+            } else {
                 echo view('no_permission');
             }
         }
     }
 
+    /**
+     * @description This method store money receipt transaction
+     * @param int $id
+     * @return RedirectResponse|void
+     */
     public function moneyReceipt($id)
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -97,7 +112,7 @@ class Transaction_ajax extends BaseController
             $data['money'] = $transactionTab->where('trans_id', $id)->get()->getResult();
 
             $shopsTab = DB()->table('shops');
-            $data['shops'] =$shopsTab->where('sch_id', $shopId)->get()->getResult();
+            $data['shops'] = $shopsTab->where('sch_id', $shopId)->get()->getResult();
             $data['transactionId'] = $id;
 
 
@@ -115,7 +130,13 @@ class Transaction_ajax extends BaseController
         }
     }
 
-    public function read($id){
+    /**
+     * @description This method transaction view
+     * @param int $id
+     * @return RedirectResponse|void
+     */
+    public function read($id)
+    {
         $isLoggedIn = $this->session->isLoggedIn;
         $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
@@ -135,7 +156,7 @@ class Transaction_ajax extends BaseController
             foreach ($perm as $key => $val) {
                 $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
             }
-            if (isset($data['mod_access']) AND $data['read'] == 1) {
+            if (isset($data['mod_access']) and $data['read'] == 1) {
                 echo view('Admin/Transaction/read', $data);
             } else {
                 echo view('no_permission');
@@ -143,6 +164,11 @@ class Transaction_ajax extends BaseController
         }
     }
 
+    /**
+     * @description This method store salary receipt transaction
+     * @param int $id
+     * @return RedirectResponse|void
+     */
     public function salaryreceipt($id)
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -170,12 +196,6 @@ class Transaction_ajax extends BaseController
             }
         }
     }
-
-
-
-
-
-
 
 
 }

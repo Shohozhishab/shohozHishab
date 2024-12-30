@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\Loan_providerModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Loan_provider extends BaseController
@@ -27,6 +28,10 @@ class Loan_provider extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -35,7 +40,7 @@ class Loan_provider extends BaseController
             return redirect()->to(site_url('Admin/login'));
         } else {
             $shopId = $this->session->shopId;
-            $data['loan_provider'] = $this->loan_providerModel->where('sch_id', $shopId)->orderBy('name','ASC')->findAll();
+            $data['loan_provider'] = $this->loan_providerModel->where('sch_id', $shopId)->orderBy('name', 'ASC')->findAll();
 
 
             // All Permissions
@@ -46,7 +51,7 @@ class Loan_provider extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Loan_provider/list', $data);
             } else {
                 echo view('no_permission');
@@ -55,6 +60,10 @@ class Loan_provider extends BaseController
         }
     }
 
+    /**
+     * @description This method provides create view
+     * @return RedirectResponse|void
+     */
     public function create()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -84,6 +93,10 @@ class Loan_provider extends BaseController
         }
     }
 
+    /**
+     * @description This method store loan provider
+     * @return void
+     */
     public function create_action()
     {
         $shopId = $this->session->shopId;
@@ -106,14 +119,14 @@ class Loan_provider extends BaseController
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
-            $phoneUnique = is_unique('loan_provider','phone',$data['phone']);
+            $phoneUnique = is_unique('loan_provider', 'phone', $data['phone']);
             if ($phoneUnique == true) {
                 if ($this->loan_providerModel->insert($data)) {
                     print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 } else {
                     print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">Phone number already in use  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
@@ -121,13 +134,17 @@ class Loan_provider extends BaseController
 
     }
 
+    /**
+     * @description This method store existing loan provider
+     * @return void
+     */
     public function existing_create_action()
     {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $mobile = $this->request->getPost('mobile');
-        $is_unique = is_unique('loan_provider','phone',$mobile);
+        $is_unique = is_unique('loan_provider', 'phone', $mobile);
 
         if ($is_unique == true) {
             $amount = $this->request->getPost('amount');
@@ -169,7 +186,6 @@ class Loan_provider extends BaseController
                     $loanproviderId = $this->loan_providerModel->getInsertID();
 
 
-
                     //insert loanprovider ledger table (start)
                     $lonLedgdata = array(
                         'sch_id' => $shopId,
@@ -187,18 +203,18 @@ class Loan_provider extends BaseController
 
 
                     //update capital (start)
-                    $oldCap = get_data_by_id('capital','shops','sch_id',$shopId);
+                    $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
                     $newcap = $oldCap - $amount;
 
                     $capData = array(
                         'capital' => $newcap
                     );
                     $shopTab = DB()->table('shops');
-                    $shopTab->where('sch_id',$shopId)->update($capData);
+                    $shopTab->where('sch_id', $shopId)->update($capData);
 
                     $capLedgdata = array(
                         'sch_id' => $shopId,
-                        'particulars' => 'Existing Account Head ('.$name.') is added with existing balance',
+                        'particulars' => 'Existing Account Head (' . $name . ') is added with existing balance',
                         'trangaction_type' => 'Cr.',
                         'amount' => $amount,
                         'rest_balance' => $newcap,
@@ -213,8 +229,8 @@ class Loan_provider extends BaseController
 
                 } else {
                     //capital
-                    $oldCap = get_data_by_id('capital','shops','sch_id',$shopId);
-                    if (-$oldCap >= $amount){
+                    $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                    if (-$oldCap >= $amount) {
 
                         $data = array(
                             'sch_id' => $shopId,
@@ -228,7 +244,6 @@ class Loan_provider extends BaseController
 
                         $this->loan_providerModel->insert($data);
                         $loanproviderId = $this->loan_providerModel->getInsertID();
-
 
 
                         //insert loan provider ledger table (start)
@@ -248,18 +263,18 @@ class Loan_provider extends BaseController
 
 
                         //update capital (start)
-                        $oldCap = get_data_by_id('capital','shops','sch_id',$shopId);
+                        $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
                         $newcap = $oldCap + $amount;
 
                         $capData = array(
                             'capital' => $newcap
                         );
                         $shopTab = DB()->table('shops');
-                        $shopTab->where('sch_id',$shopId)->update($capData);
+                        $shopTab->where('sch_id', $shopId)->update($capData);
 
                         $capLedgdata = array(
                             'sch_id' => $shopId,
-                            'particulars' => 'Existing Account head ('.$name.') is added with existing balance',
+                            'particulars' => 'Existing Account head (' . $name . ') is added with existing balance',
                             'trangaction_type' => 'Dr.',
                             'amount' => $amount,
                             'rest_balance' => $newcap,
@@ -287,7 +302,11 @@ class Loan_provider extends BaseController
 
     }
 
-
+    /**
+     * @description This method provides update view
+     * @param int $id
+     * @return RedirectResponse|void
+     */
     public function update($id)
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -317,6 +336,10 @@ class Loan_provider extends BaseController
         }
     }
 
+    /**
+     * @description This method update loan provider
+     * @return void
+     */
     public function update_action()
     {
         $shopId = $this->session->shopId;
@@ -338,21 +361,24 @@ class Loan_provider extends BaseController
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
-            $phoneUnique = is_unique_update('loan_provider','phone',$data['phone'],'loan_pro_id',$data['loan_pro_id']);
+            $phoneUnique = is_unique_update('loan_provider', 'phone', $data['phone'], 'loan_pro_id', $data['loan_pro_id']);
             if ($phoneUnique == true) {
                 if ($this->loan_providerModel->update($data['loan_pro_id'], $data)) {
                     print '<div class="alert alert-success alert-dismissible" role="alert"> Update data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 } else {
                     print '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">Phone number already in use  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
         }
     }
 
-
-
+    /**
+     * @description This method provides transaction view
+     * @param int $id
+     * @return RedirectResponse|void
+     */
     public function transaction($id)
     {
         $isLoggedIn = $this->session->isLoggedIn;

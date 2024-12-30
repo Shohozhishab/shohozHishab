@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Bank_deposit extends BaseController
@@ -23,6 +24,10 @@ class Bank_deposit extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -32,10 +37,10 @@ class Bank_deposit extends BaseController
         } else {
             $shopId = $this->session->shopId;
             $bank_depositTable = DB()->table('bank_deposit');
-            $data['bank_deposit'] = $bank_depositTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['bank_deposit'] = $bank_depositTable->where('sch_id', $shopId)->where('deleted IS NULL')->get()->getResult();
 
             $bank = DB()->table('bank');
-            $data['bank'] = $bank->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['bank'] = $bank->where('sch_id', $shopId)->where('deleted IS NULL')->get()->getResult();
 
             $data['menu'] = view('Admin/menu_bank');
             // All Permissions
@@ -46,7 +51,7 @@ class Bank_deposit extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Bank_deposit/list', $data);
             } else {
                 echo view('no_permission');
@@ -55,6 +60,10 @@ class Bank_deposit extends BaseController
         }
     }
 
+    /**
+     * @description This method provides create view
+     * @return RedirectResponse|void
+     */
     public function create()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -74,7 +83,7 @@ class Bank_deposit extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['create'] == 1) {
+            if (isset($data['mod_access']) and $data['create'] == 1) {
                 echo view('Admin/Bank_deposit/create', $data);
             } else {
                 echo view('no_permission');
@@ -83,7 +92,12 @@ class Bank_deposit extends BaseController
         }
     }
 
-    public function create_action(){
+    /**
+     * @description This method create bank deposit
+     * @return void
+     */
+    public function create_action()
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
@@ -101,9 +115,9 @@ class Bank_deposit extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-        }else{
-            $shopsBalance = get_data_by_id('cash', 'shops','sch_id',$shopId);
-            $shopCheck = check_shop('bank','bank_id',$data['bank_id']);
+        } else {
+            $shopsBalance = get_data_by_id('cash', 'shops', 'sch_id', $shopId);
+            $shopCheck = check_shop('bank', 'bank_id', $data['bank_id']);
 
             if ($shopCheck == 1) {
                 if ($shopsBalance >= $data['amount']) {
@@ -172,27 +186,21 @@ class Bank_deposit extends BaseController
                         print '<div class="alert alert-success alert-dismissible" role="alert"> Deposit data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
 
                         DB()->transComplete();
-                    }else{
+                    } else {
                         print '<div class="alert alert-danger alert-dismissible" role="alert"> Enter a valid amount  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                     }
 
 
-                }else{
+                } else {
                     print '<div class="alert alert-danger alert-dismissible" role="alert"> Shop balance is too low for this Deposit  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }
-            }else{
+            } else {
                 print '<div class="alert alert-danger alert-dismissible" role="alert"> Please input valid bank  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
 
 
-
         }
     }
-
-
-
-
-
 
 
 }

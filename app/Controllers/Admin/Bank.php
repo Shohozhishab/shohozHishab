@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Bank extends BaseController
@@ -23,6 +24,10 @@ class Bank extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides bank view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -54,6 +59,10 @@ class Bank extends BaseController
         }
     }
 
+    /**
+     * @description This method provides bank create view
+     * @return RedirectResponse|void
+     */
     public function create()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -84,6 +93,10 @@ class Bank extends BaseController
         }
     }
 
+    /**
+     * @description This method store bank
+     * @return void
+     */
     public function create_action()
     {
         $shopId = $this->session->shopId;
@@ -103,7 +116,7 @@ class Bank extends BaseController
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
-            $accCheck = is_unique_bank('bank', 'account_no', $data['account_no'],'name',$data['name']);
+            $accCheck = is_unique_bank('bank', 'account_no', $data['account_no'], 'name', $data['name']);
             if ($accCheck == true) {
                 $bankTable = DB()->table('bank');
                 if ($bankTable->insert($data)) {
@@ -119,6 +132,11 @@ class Bank extends BaseController
         }
     }
 
+    /**
+     * @description This method provides bank update view
+     * @param int $id
+     * @return RedirectResponse|void
+     */
     public function update($id)
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -126,7 +144,6 @@ class Bank extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Bank/update_action');
             $bankTable = DB()->table('bank');
             $data['bank'] = $bankTable->where('bank_id', $id)->get()->getRow();
@@ -150,9 +167,12 @@ class Bank extends BaseController
         }
     }
 
+    /**
+     * @description This method update bank
+     * @return void
+     */
     public function update_action()
     {
-        $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $bank_id = $this->request->getPost('bank_id');
@@ -169,7 +189,7 @@ class Bank extends BaseController
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
-            $accCheck = is_unique_update('bank', 'account_no', $data['account_no'],'name',$data['name']);
+            $accCheck = is_unique_update('bank', 'account_no', $data['account_no'], 'name', $data['name']);
             if ($accCheck == true) {
                 $bankTable = DB()->table('bank');
                 if ($bankTable->where('bank_id', $bank_id)->update($data)) {
@@ -185,6 +205,10 @@ class Bank extends BaseController
         }
     }
 
+    /**
+     * @description This method store existing bank
+     * @return void
+     */
     public function existing_create_action()
     {
         $shopId = $this->session->shopId;
@@ -210,7 +234,7 @@ class Bank extends BaseController
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
 
-            $accCheck = is_unique_bank('bank', 'account_no', $data['account_no'],'name',$data['name']);
+            $accCheck = is_unique_bank('bank', 'account_no', $data['account_no'], 'name', $data['name']);
             if ($accCheck == true) {
                 DB()->transStart();
 

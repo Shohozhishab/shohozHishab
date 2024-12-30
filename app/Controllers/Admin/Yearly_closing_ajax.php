@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Yearly_closing_ajax extends BaseController
@@ -24,6 +25,10 @@ class Yearly_closing_ajax extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides yearly closing view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -34,17 +39,9 @@ class Yearly_closing_ajax extends BaseController
             $shopId = $this->session->shopId;
 
 
-
             echo view('Admin/Yearly_closing/list');
         }
     }
-
-
-
-
-
-
-
 
 
 }

@@ -8,6 +8,7 @@ use App\Models\PackageModel;
 use App\Models\RoleModel;
 use App\Models\ShopsModel;
 use App\Models\UsersModel;
+use CodeIgniter\HTTP\RedirectResponse;
 
 class Package extends BaseController
 {
@@ -25,10 +26,15 @@ class Package extends BaseController
         $this->permission = new Permission();
         $this->shopsModel = new ShopsModel();
         $this->roleModel = new RoleModel();
-        $this->validation =  \Config\Services::validation();
+        $this->validation = \Config\Services::validation();
         $this->session = \Config\Services::session();
         $this->crop = \Config\Services::image();
     }
+
+    /**
+     * @description This method provides package view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedInSuperAdmin = $this->session->isLoggedInSuperAdmin;
@@ -41,12 +47,17 @@ class Package extends BaseController
 
             echo view('Super_admin/header');
             echo view('Super_admin/sidebar');
-            echo view('Super_admin/Package/list',$data);
+            echo view('Super_admin/Package/list', $data);
             echo view('Super_admin/footer');
         }
     }
 
-    public function create(){
+    /**
+     * @description This method provides package create view
+     * @return RedirectResponse|void
+     */
+    public function create()
+    {
         $isLoggedInSuperAdmin = $this->session->isLoggedInSuperAdmin;
         if (!isset($isLoggedInSuperAdmin) || $isLoggedInSuperAdmin != TRUE) {
             return redirect()->to(site_url("/Super_admin/Login"));
@@ -57,12 +68,18 @@ class Package extends BaseController
 
             echo view('Super_admin/header');
             echo view('Super_admin/sidebar');
-            echo view('Super_admin/Package/create',$data);
+            echo view('Super_admin/Package/create', $data);
             echo view('Super_admin/footer');
         }
     }
 
-    public function create_action(){
+    /**
+     * @description This method store package
+     * @return RedirectResponse
+     * @throws \ReflectionException
+     */
+    public function create_action()
+    {
         $data['package_name'] = $this->request->getPost('package_name');
         $data['package_admin_permission'] = json_encode($this->request->getPost('package_admin_permission[][]'));
 
@@ -73,7 +90,7 @@ class Package extends BaseController
         if ($this->validation->run($data) == FALSE) {
             $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
             return redirect()->to('/Super_admin/Package/create');
-        }else{
+        } else {
             $this->packageModel->insert($data);
 
             $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert"> Create successfully <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
@@ -81,25 +98,36 @@ class Package extends BaseController
         }
     }
 
-    public function update($package_id){
+    /**
+     * @description This method update package view
+     * @param int $package_id
+     * @return RedirectResponse|void
+     */
+    public function update($package_id)
+    {
         $isLoggedInSuperAdmin = $this->session->isLoggedInSuperAdmin;
         if (!isset($isLoggedInSuperAdmin) || $isLoggedInSuperAdmin != TRUE) {
             return redirect()->to(site_url("/Super_admin/Login"));
         } else {
             $data['action'] = base_url('Super_admin/Package/update_action');
-            $data['package'] = $this->packageModel->where('package_id',$package_id)->first();
+            $data['package'] = $this->packageModel->where('package_id', $package_id)->first();
             $data['permission'] = json_decode($this->permission->all_permissions);
-
 
 
             echo view('Super_admin/header');
             echo view('Super_admin/sidebar');
-            echo view('Super_admin/Package/update',$data);
+            echo view('Super_admin/Package/update', $data);
             echo view('Super_admin/footer');
         }
     }
 
-    public function update_action(){
+    /**
+     * @description This method update package
+     * @return RedirectResponse
+     * @throws \ReflectionException
+     */
+    public function update_action()
+    {
 
         $data['package_id'] = $this->request->getPost('package_id');
         $data['package_name'] = $this->request->getPost('package_name');
@@ -111,11 +139,11 @@ class Package extends BaseController
 
         if ($this->validation->run($data) == FALSE) {
             $this->session->setFlashdata('message', '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-            return redirect()->to('/Super_admin/Package/update/'.$data['package_id']);
-        }else{
-            $this->packageModel->update($data['package_id'],$data);
+            return redirect()->to('/Super_admin/Package/update/' . $data['package_id']);
+        } else {
+            $this->packageModel->update($data['package_id'], $data);
 
-            $allshop = $this->shopsModel->where('package_id',$data['package_id'])->findAll();
+            $allshop = $this->shopsModel->where('package_id', $data['package_id'])->findAll();
             if (!empty($allshop)) {
                 foreach ($allshop as $val) {
                     $roleupdate = [
@@ -128,18 +156,21 @@ class Package extends BaseController
 
 
             $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Update Record Success <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
-            return redirect()->to('/Super_admin/Package/update/'.$data['package_id']);
+            return redirect()->to('/Super_admin/Package/update/' . $data['package_id']);
 
         }
     }
 
-
-    private function check_uniq_by_id($sch_id){
+    /**
+     * @description This method check uniq package
+     * @param int $sch_id
+     * @return mixed
+     */
+    private function check_uniq_by_id($sch_id)
+    {
         $query = $this->licenseModel->where('sch_id', $sch_id)->first();
         return $query;
     }
-
-
 
 
 }

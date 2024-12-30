@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use CodeIgniter\HTTP\RedirectResponse;
 
 
 class Chaque extends BaseController
@@ -24,6 +25,10 @@ class Chaque extends BaseController
         $this->crop = \Config\Services::image();
     }
 
+    /**
+     * @description This method provides view
+     * @return RedirectResponse|void
+     */
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
@@ -34,7 +39,7 @@ class Chaque extends BaseController
             $shopId = $this->session->shopId;
 
             $chaqueTable = DB()->table('chaque');
-            $data['chaque'] = $chaqueTable->where('sch_id',$shopId)->where('deleted IS NULL')->get()->getResult();
+            $data['chaque'] = $chaqueTable->where('sch_id', $shopId)->where('deleted IS NULL')->get()->getResult();
 
 
             $data['menu'] = view('Admin/menu_bank');
@@ -46,7 +51,7 @@ class Chaque extends BaseController
             }
             echo view('Admin/header');
             echo view('Admin/sidebar');
-            if (isset($data['mod_access']) AND $data['mod_access'] == 1) {
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
                 echo view('Admin/Chaque/list', $data);
             } else {
                 echo view('no_permission');
@@ -55,16 +60,22 @@ class Chaque extends BaseController
         }
     }
 
-    public function paid($id){
+    /**
+     * @description This method store paid
+     * @param int $id
+     * @return RedirectResponse
+     */
+    public function paid($id)
+    {
         $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
-        $customerId = get_data_by_id('customer_id','invoice','chaque_id',$id);
-        $loneProviderId = get_data_by_id('from_loan_provider','chaque','chaque_id',$id);
+        $customerId = get_data_by_id('customer_id', 'invoice', 'chaque_id', $id);
+        $loneProviderId = get_data_by_id('from_loan_provider', 'chaque', 'chaque_id', $id);
 
         //shops cash calculet(start)
-        $chaqueBalance = get_data_by_id('amount','chaque','chaque_id',$id);
-        $shopBalance = get_data_by_id('cash','shops','sch_id',$shopId);
+        $chaqueBalance = get_data_by_id('amount', 'chaque', 'chaque_id', $id);
+        $shopBalance = get_data_by_id('cash', 'shops', 'sch_id', $shopId);
         $totalBalance = $shopBalance + $chaqueBalance;
         //shops cash calculet(end)
 
@@ -73,16 +84,15 @@ class Chaque extends BaseController
 
         if ($customerId > 0) {
             //chaque amount calculet and update customer Balance (start)
-            $customerBalance = get_data_by_id('balance','customers','customer_id',$customerId);
+            $customerBalance = get_data_by_id('balance', 'customers', 'customer_id', $customerId);
             $customerBalanceUpdate = $customerBalance - $chaqueBalance;
             $cusUpData = array(
                 'balance' => $customerBalanceUpdate,
                 'updatedBy' => $userId,
             );
             $customersTab = DB()->table('customers');
-            $customersTab->where('customer_id',$customerId)->update($cusUpData);
+            $customersTab->where('customer_id', $customerId)->update($cusUpData);
             //chaque amount calculet and update customer Balance (end)
-
 
 
             //chaque amount insert in ledger table (start)
@@ -104,7 +114,7 @@ class Chaque extends BaseController
         if ($loneProviderId > 0) {
 
             //update loneprovider balance in loan_provider table(start)
-            $loneProviderBalance = get_data_by_id('balance','loan_provider','loan_pro_id',$loneProviderId);
+            $loneProviderBalance = get_data_by_id('balance', 'loan_provider', 'loan_pro_id', $loneProviderId);
             $loneProviderBalanceUpdate = $loneProviderBalance - $chaqueBalance;
 
             $loneProUpData = array(
@@ -112,7 +122,7 @@ class Chaque extends BaseController
                 'updatedBy' => $userId,
             );
             $loan_providerTab = DB()->table('loan_provider');
-            $loan_providerTab->where('loan_pro_id',$loneProviderId)->update($loneProUpData);
+            $loan_providerTab->where('loan_pro_id', $loneProviderId)->update($loneProUpData);
             //update loneprovider balance in loan_provider table(end)
 
 
@@ -132,17 +142,14 @@ class Chaque extends BaseController
         }
 
 
-
-
         //chaque amount calculet and shops balance update (start)
         $shopBalUpData = array(
             'cash' => $totalBalance,
             'updatedBy' => $userId,
         );
         $shopsTab = DB()->table('shops');
-        $shopsTab->where('sch_id',$shopId)->update($shopBalUpData);
+        $shopsTab->where('sch_id', $shopId)->update($shopBalUpData);
         //chaque amount calculet and shops balance update (end)
-
 
 
         //chaque amount insert in ledger_nagodan table (start)
@@ -159,14 +166,13 @@ class Chaque extends BaseController
         //chaque amount insert in ledger_nagodan table (end)
 
 
-
         //update chaque status in chaque table (start)
         $chaqueUpdata = array(
             'status' => 'Approved',
             'updatedBy' => $userId,
         );
         $chaqueTab = DB()->table('chaque');
-        $chaqueTab->where('chaque_id',$id)->update($chaqueUpdata);
+        $chaqueTab->where('chaque_id', $id)->update($chaqueUpdata);
         //update chaque status in chaque table (end)
 
         DB()->transComplete();
@@ -174,13 +180,6 @@ class Chaque extends BaseController
         $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert">Update Record Success! <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
         return redirect()->to(site_url('Admin/Chaque'));
     }
-
-
-
-
-
-
-
 
 
 }
