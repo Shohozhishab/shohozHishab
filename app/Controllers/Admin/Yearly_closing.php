@@ -34,11 +34,9 @@ class Yearly_closing extends BaseController
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             echo view('Admin/header');
@@ -316,7 +314,6 @@ class Yearly_closing extends BaseController
      */
     private function create_admin_table_backup($newDb)
     {
-        $shopId = $this->session->shopId;
         $database = DB()->database;
         $tableMain = DB()->table($database . '.admin');
         $data = $tableMain->get()->getResult();
@@ -587,7 +584,6 @@ class Yearly_closing extends BaseController
      */
     private function create_gen_settings_super_table_backup($newDb)
     {
-        $shopId = $this->session->shopId;
         $database = DB()->database;
         $tableMain = DB()->table($database . '.gen_settings_super');
         $data = $tableMain->get()->getResult();
@@ -1199,7 +1195,6 @@ class Yearly_closing extends BaseController
      */
     private function create_purchase_item_table_backup($newDb)
     {
-        $shopId = $this->session->shopId;
         $database = DB()->database;
         $tableMain = DB()->table($database . '.purchase_item');
         $data = $tableMain->get()->getResult();
@@ -1879,7 +1874,6 @@ class Yearly_closing extends BaseController
      */
     private function create_package_table_backup($newDb)
     {
-        $shopId = $this->session->shopId;
         $database = DB()->database;
         $tableMain = DB()->table($database . '.package');
         $data = $tableMain->get()->getResult();

@@ -36,7 +36,6 @@ class Ledger_employee extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             // All Permissions
@@ -86,7 +85,6 @@ class Ledger_employee extends BaseController
         $i = '';
         foreach ($data as $row) {
             $particulars = ($row->particulars == NULL) ? "Transaction" : $row->particulars;
-            $employeeId = get_data_by_id('name', 'employee', "employee_id", $row->employee_id);
             $amountCr = ($row->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($row->amount);
             $amountDr = ($row->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($row->amount);
             $view .= '<tr>
@@ -157,7 +155,6 @@ class Ledger_employee extends BaseController
         $i = '';
         foreach ($data as $row) {
             $particulars = ($row->particulars == NULL) ? "Transaction" : $row->particulars;
-            $employeeId = get_data_by_id('name', 'employee', "employee_id", $row->employee_id);
             $amountCr = ($row->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($row->amount);
             $amountDr = ($row->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($row->amount);
             $view .= '<tr>

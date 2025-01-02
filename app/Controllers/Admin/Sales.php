@@ -101,7 +101,6 @@ class Sales extends BaseController
     public function search_prod()
     {
         $shopId = $this->session->shopId;
-        $userId = $this->session->userId;
 
         $keyWord = $this->request->getPost("keyWord");
 
@@ -241,6 +240,7 @@ class Sales extends BaseController
         $bankId = $this->request->getPost('bank_id');
         $chequeNo = $this->request->getPost('chequeNo');
         $chequeAmount = $this->request->getPost('chequeAmount');
+        $sms = $this->request->getPost('sms');
 
         $dueAmount = $this->request->getPost('grandtotaldue');
         $singDiscount = empty($this->request->getPost('granddiscountlast')) ? 0 : $this->request->getPost('granddiscountlast');
@@ -583,6 +583,11 @@ class Sales extends BaseController
             $ledgerTab = DB()->table('ledger');
             $ledgerTab->insert($ledgerData);
             //insert customer ledger in ledger(end)
+            if(!empty($sms)) {
+                $message = 'Thank you for your order.Your order amount is-' . $finalAmount;
+                $phone = get_data_by_id('mobile', 'customers', 'customer_id', $customerId);
+                send_sms($phone, $message);
+            }
 
         }
         //existing customer balance update and customer ledger create (end)

@@ -68,7 +68,6 @@ class Customer_type extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Customer_type/create_action');
 
 
@@ -160,7 +159,6 @@ class Customer_type extends BaseController
      */
     public function update_action()
     {
-        $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $data['cus_type_id'] = $this->request->getPost('cus_type_id');

@@ -50,7 +50,7 @@
                 <div class="col-xs-8">
                     <div class="checkbox icheck">
                         <label>
-                            <input type="checkbox" name="remember" > Remember Me
+                            <input type="checkbox" name="remember" <?php if(isset($_COOKIE['login_email'])){ echo 'checked';} ?>> Remember Me
                         </label>
                     </div>
                 </div>

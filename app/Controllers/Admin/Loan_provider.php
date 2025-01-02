@@ -71,7 +71,7 @@ class Loan_provider extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
+
             $data['action'] = base_url('Admin/Loan_provider/create_action');
             $data['action2'] = base_url('Admin/Loan_provider/existing_create_action');
 
@@ -168,74 +168,14 @@ class Loan_provider extends BaseController
             if ($this->validation->run($data) == FALSE) {
                 print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             } else {
+                if ($amount !== '0') {
+                    DB()->transStart();
 
-                DB()->transStart();
-
-                if ($transaction_type == '2') {
-                    $data = array(
-                        'sch_id' => $shopId,
-                        'name' => $this->request->getPost('name'),
-                        'balance' => $amount,
-                        'phone' => $this->request->getPost('phone'),
-                        'address' => $this->request->getPost('address'),
-                        'createdBy' => $userId,
-                        'createdDtm' => date('Y-m-d h:i:s')
-                    );
-
-                    $this->loan_providerModel->insert($data);
-                    $loanproviderId = $this->loan_providerModel->getInsertID();
-
-
-                    //insert loanprovider ledger table (start)
-                    $lonLedgdata = array(
-                        'sch_id' => $shopId,
-                        'loan_pro_id' => $loanproviderId,
-                        'particulars' => 'Account Head last balance ',
-                        'trangaction_type' => 'Dr.',
-                        'amount' => $amount,
-                        'rest_balance' => $amount,
-                        'createdBy' => $userId,
-                        'createdDtm' => date('Y-m-d h:i:s')
-                    );
-                    $ledLoneTable = DB()->table('ledger_loan');
-                    $ledLoneTable->insert($lonLedgdata);
-                    //insert loanprovider ledger table (end)
-
-
-                    //update capital (start)
-                    $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
-                    $newcap = $oldCap - $amount;
-
-                    $capData = array(
-                        'capital' => $newcap
-                    );
-                    $shopTab = DB()->table('shops');
-                    $shopTab->where('sch_id', $shopId)->update($capData);
-
-                    $capLedgdata = array(
-                        'sch_id' => $shopId,
-                        'particulars' => 'Existing Account Head (' . $name . ') is added with existing balance',
-                        'trangaction_type' => 'Cr.',
-                        'amount' => $amount,
-                        'rest_balance' => $newcap,
-                        'createdBy' => $userId,
-                        'createdDtm' => date('Y-m-d h:i:s')
-                    );
-                    $ledCapTable = DB()->table('ledger_capital');
-                    $ledCapTable->insert($capLedgdata);
-                    //update capital (end)
-
-                    print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-
-                } else {
-                    //capital
-                    $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
-                    if (-$oldCap >= $amount) {
-
+                    if ($transaction_type == '2') {
                         $data = array(
                             'sch_id' => $shopId,
                             'name' => $this->request->getPost('name'),
-                            'balance' => -$amount,
+                            'balance' => $amount,
                             'phone' => $this->request->getPost('phone'),
                             'address' => $this->request->getPost('address'),
                             'createdBy' => $userId,
@@ -246,12 +186,12 @@ class Loan_provider extends BaseController
                         $loanproviderId = $this->loan_providerModel->getInsertID();
 
 
-                        //insert loan provider ledger table (start)
+                        //insert loanprovider ledger table (start)
                         $lonLedgdata = array(
                             'sch_id' => $shopId,
                             'loan_pro_id' => $loanproviderId,
-                            'particulars' => 'Account head last balance ',
-                            'trangaction_type' => 'Cr.',
+                            'particulars' => 'Account Head last balance ',
+                            'trangaction_type' => 'Dr.',
                             'amount' => $amount,
                             'rest_balance' => $amount,
                             'createdBy' => $userId,
@@ -259,12 +199,12 @@ class Loan_provider extends BaseController
                         );
                         $ledLoneTable = DB()->table('ledger_loan');
                         $ledLoneTable->insert($lonLedgdata);
-                        //insert loan provider ledger table (end)
+                        //insert loanprovider ledger table (end)
 
 
                         //update capital (start)
                         $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
-                        $newcap = $oldCap + $amount;
+                        $newcap = $oldCap - $amount;
 
                         $capData = array(
                             'capital' => $newcap
@@ -274,8 +214,8 @@ class Loan_provider extends BaseController
 
                         $capLedgdata = array(
                             'sch_id' => $shopId,
-                            'particulars' => 'Existing Account head (' . $name . ') is added with existing balance',
-                            'trangaction_type' => 'Dr.',
+                            'particulars' => 'Existing Account Head (' . $name . ') is added with existing balance',
+                            'trangaction_type' => 'Cr.',
                             'amount' => $amount,
                             'rest_balance' => $newcap,
                             'createdBy' => $userId,
@@ -288,12 +228,75 @@ class Loan_provider extends BaseController
                         print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
 
                     } else {
-                        print '<div class="alert alert-danger alert-dismissible" role="alert">Need to update capital for this transaction<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-                        die();
-                    }
-                }
+                        //capital
+                        $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                        if (-$oldCap >= $amount) {
 
-                DB()->transComplete();
+                            $data = array(
+                                'sch_id' => $shopId,
+                                'name' => $this->request->getPost('name'),
+                                'balance' => -$amount,
+                                'phone' => $this->request->getPost('phone'),
+                                'address' => $this->request->getPost('address'),
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+
+                            $this->loan_providerModel->insert($data);
+                            $loanproviderId = $this->loan_providerModel->getInsertID();
+
+
+                            //insert loan provider ledger table (start)
+                            $lonLedgdata = array(
+                                'sch_id' => $shopId,
+                                'loan_pro_id' => $loanproviderId,
+                                'particulars' => 'Account head last balance ',
+                                'trangaction_type' => 'Cr.',
+                                'amount' => $amount,
+                                'rest_balance' => $amount,
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $ledLoneTable = DB()->table('ledger_loan');
+                            $ledLoneTable->insert($lonLedgdata);
+                            //insert loan provider ledger table (end)
+
+
+                            //update capital (start)
+                            $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                            $newcap = $oldCap + $amount;
+
+                            $capData = array(
+                                'capital' => $newcap
+                            );
+                            $shopTab = DB()->table('shops');
+                            $shopTab->where('sch_id', $shopId)->update($capData);
+
+                            $capLedgdata = array(
+                                'sch_id' => $shopId,
+                                'particulars' => 'Existing Account head (' . $name . ') is added with existing balance',
+                                'trangaction_type' => 'Dr.',
+                                'amount' => $amount,
+                                'rest_balance' => $newcap,
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $ledCapTable = DB()->table('ledger_capital');
+                            $ledCapTable->insert($capLedgdata);
+                            //update capital (end)
+
+                            print '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+                        } else {
+                            print '<div class="alert alert-danger alert-dismissible" role="alert">Need to update capital for this transaction<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                            die();
+                        }
+                    }
+
+                    DB()->transComplete();
+                }else{
+                    print '<div class="alert alert-danger alert-dismissible" role="alert"> Invalid amount <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                }
 
             }
         } else {
@@ -342,7 +345,6 @@ class Loan_provider extends BaseController
      */
     public function update_action()
     {
-        $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $data['loan_pro_id'] = $this->request->getPost('loan_pro_id');
@@ -386,7 +388,6 @@ class Loan_provider extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
             $data['id'] = $id;
 

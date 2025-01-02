@@ -84,7 +84,6 @@ class Purchase_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Purchase/create_action');
 
 
@@ -140,8 +139,8 @@ class Purchase_ajax extends BaseController
                 $namePic = $pic->getRandomName();
                 $pic->move($target_dir, $namePic);
                 $pro_nameimg = 'brand_' . $pic->getName();
-                $this->crop->withFile($target_dir . '' . $namePic)->fit(300, 300, 'center')->save($target_dir . '' . $pro_nameimg);
-                unlink($target_dir . '' . $namePic);
+                $this->crop->withFile($target_dir .  $namePic)->fit(300, 300, 'center')->save($target_dir . $pro_nameimg);
+                unlink($target_dir .  $namePic);
                 $data['image'] = $pro_nameimg;
             }
 
@@ -166,7 +165,6 @@ class Purchase_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $purchaseTable = DB()->table('purchase');
             $data['purchase'] = $purchaseTable->where('purchase_id', $id)->get()->getRow();
 

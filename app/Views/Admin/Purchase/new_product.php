@@ -242,6 +242,11 @@
                                             </div>
 
                                             <div class="col-xs-12">
+                                                <div class="form-group form-check">
+                                                    <input type="checkbox" class="form-check-input" name="sms" id="sms">
+                                                    <label class="form-check-label" for="sms">Send SMS</label>
+                                                </div>
+
                                                 <button type="submit" class="btn btn-primary" id="createBtn">Create
                                                 </button>
                                             </div>

@@ -97,7 +97,6 @@ class Products extends BaseController
      */
     public function general_update()
     {
-        $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $data['prod_id'] = $this->request->getPost('prod_id');
@@ -131,7 +130,6 @@ class Products extends BaseController
      */
     public function personal_update()
     {
-        $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $data['prod_id'] = $this->request->getPost('prod_id');
@@ -165,8 +163,6 @@ class Products extends BaseController
      */
     public function photo_update()
     {
-        $shopId = $this->session->shopId;
-        $userId = $this->session->userId;
 
         $data['prod_id'] = $this->request->getPost('prod_id');
 
@@ -179,7 +175,7 @@ class Products extends BaseController
             //old image unlink
             $old_img = get_data_by_id('picture', 'products', 'prod_id', $data['prod_id']);
             if (!empty($old_img)) {
-                unlink($target_dir . '' . $old_img);
+                unlink($target_dir . $old_img);
             }
 
             //new image uplode
@@ -187,8 +183,8 @@ class Products extends BaseController
             $namePic = $pic->getRandomName();
             $pic->move($target_dir, $namePic);
             $pro_nameimg = 'product_' . $pic->getName();
-            $this->crop->withFile($target_dir . '' . $namePic)->fit(300, 300, 'center')->save($target_dir . '' . $pro_nameimg);
-            unlink($target_dir . '' . $namePic);
+            $this->crop->withFile($target_dir .  $namePic)->fit(300, 300, 'center')->save($target_dir .  $pro_nameimg);
+            unlink($target_dir .  $namePic);
             $data['picture'] = $pro_nameimg;
 
 

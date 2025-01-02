@@ -36,7 +36,6 @@ class Stock_report extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/menu_report');
@@ -83,7 +82,7 @@ class Stock_report extends BaseController
 
         $purchasePrice = 0;
 
-        foreach ($purchasePricequery as $key => $pur) {
+        foreach ($purchasePricequery as  $pur) {
             $purchasePrice += $pur->quantity * $pur->purchase_price;
         }
 

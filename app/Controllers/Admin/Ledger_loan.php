@@ -147,8 +147,6 @@ class Ledger_loan extends BaseController
         $data = $ledger_loanTb->where('loan_pro_id', $lonproviId)->orderBy('ledg_loan_id', "DESC")->get()->getResult();
 
         $logo = (logo_image() == NULL) ? 'no_image.jpg' : logo_image();
-        $name = get_data_by_id('name', 'loan_provider', 'loan_pro_id', $lonproviId);
-        $balance = get_data_by_id('balance', 'loan_provider', 'loan_pro_id', $lonproviId);
 
         $view = '<div class="col-xs-12" style="text-transform: capitalize;" >
                             <div class="col-xs-12" style="margin-bottom: 20px;   ">
@@ -296,8 +294,6 @@ class Ledger_loan extends BaseController
         $data = $ledger_loanTb->where('loan_pro_id', $lonproviId)->where('createdDtm >=', $st_date . ' 00:00:00')->where('createdDtm <=', $en_date . ' 23:59:59')->orderBy('ledg_loan_id', "DESC")->get()->getResult();
 
         $logo = (logo_image() == NULL) ? 'no_image.jpg' : logo_image();
-        $name = get_data_by_id('name', 'loan_provider', 'loan_pro_id', $lonproviId);
-        $balance = get_data_by_id('balance', 'loan_provider', 'loan_pro_id', $lonproviId);
 
         $view = '<div class="col-xs-12" style="text-transform: capitalize;" >
                             <div class="col-xs-12" style="margin-bottom: 20px;   ">

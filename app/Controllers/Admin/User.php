@@ -71,7 +71,6 @@ class User extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/User/create_action');
 
 
@@ -148,7 +147,6 @@ class User extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['user'] = $this->usersModel->where('user_id', $id)->first();
 
 
@@ -176,7 +174,7 @@ class User extends BaseController
      */
     public function register_update()
     {
-        $shopId = $this->session->shopId;
+
         $userId = $this->session->userId;
 
         $data['user_id'] = $this->request->getPost('user_id');
@@ -217,7 +215,6 @@ class User extends BaseController
      */
     public function personal_update()
     {
-        $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $data['user_id'] = $this->request->getPost('user_id');
@@ -250,7 +247,6 @@ class User extends BaseController
     public function photo_update()
     {
 
-        $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $data['user_id'] = $this->request->getPost('user_id');
@@ -266,7 +262,7 @@ class User extends BaseController
             //old image unlink
             $old_img = get_data_by_id('pic', 'users', 'user_id', $data['user_id']);
             if (!empty($old_img)) {
-                unlink($target_dir . '' . $old_img);
+                unlink($target_dir . $old_img);
             }
 
             //new image uplode
@@ -274,8 +270,8 @@ class User extends BaseController
             $namePic = $pic->getRandomName();
             $pic->move($target_dir, $namePic);
             $pro_nameimg = 'users_' . $pic->getName();
-            $this->crop->withFile($target_dir . '' . $namePic)->fit(300, 300, 'center')->save($target_dir . '' . $pro_nameimg);
-            unlink($target_dir . '' . $namePic);
+            $this->crop->withFile($target_dir . $namePic)->fit(300, 300, 'center')->save($target_dir .  $pro_nameimg);
+            unlink($target_dir .  $namePic);
             $data['pic'] = $pro_nameimg;
         }
 
@@ -309,7 +305,7 @@ class User extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
+
             $data['user'] = $this->usersModel->where('user_id', $id)->first();
 
 
