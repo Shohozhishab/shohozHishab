@@ -1658,3 +1658,41 @@ function is_unique_bank($table,$whereField,$field,$orWhereField,$orField){
     $query = $table->where($whereField , $field)->where($orWhereField , $orField)->where('sch_id' , $shopId)->countAllResults();
     return !empty($query)?false:true;
 }
+
+function send_sms($phone,$message){
+    $url = "https://bulksmsbd.net/api/smsapi";
+    $api_key = "Hn7xRTUtKvj5nCU1KShg";
+    $senderid = "8809617622673";
+
+    $data = array(
+        "api_key" => $api_key,
+        "senderid" => $senderid,
+        "number" => $phone,
+        "message" => $message
+    );
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $url);
+    curl_setopt($ch, CURLOPT_POST, 1);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    $response = curl_exec($ch);
+    curl_close($ch);
+}
+function led_id_by_bank_name($invoice_id) {
+    $name = '';
+    if(!empty($invoice_id)){
+        $bank_id = get_data_by_id('bank_id','invoice','invoice_id',$invoice_id);
+        $name = !empty($bank_id)?get_data_by_id('name','bank','bank_id',$bank_id).'<br>('.get_data_by_id('account_no','bank','bank_id',$bank_id).')':'';
+    }
+    return $name;
+}
+
+function led_id_by_chaque_number($invoice_id) {
+    $number = '';
+    if(!empty($invoice_id)){
+        $chaque_id = get_data_by_id('chaque_id','invoice','invoice_id',$invoice_id);
+        $number = !empty($chaque_id)?'Chaque No: '.get_data_by_id('chaque_number','chaque','chaque_id',$chaque_id):'';
+    }
+    return $number;
+}

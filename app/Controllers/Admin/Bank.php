@@ -226,74 +226,78 @@ class Bank extends BaseController
         $this->validation->setRules([
             'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'account_no' => ['label' => 'account_no', 'rules' => 'required|is_natural_no_zero|max_length[32]|alpha_numeric_space'],
-            'amount' => ['label' => 'amount', 'rules' => 'required|is_natural_no_zero|max_length[32]'],
+            'amount' => ['label' => 'amount', 'rules' => 'required|max_length[32]'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
+            if ($amount !== '0') {
+                $accCheck = is_unique_bank('bank', 'account_no', $data['account_no'], 'name', $data['name']);
+                if ($accCheck == true) {
+                    DB()->transStart();
 
-            $accCheck = is_unique_bank('bank', 'account_no', $data['account_no'], 'name', $data['name']);
-            if ($accCheck == true) {
-                DB()->transStart();
-
-                $data = array(
-                    'sch_id' => $shopId,
-                    'name' => $this->request->getPost('name'),
-                    'account_no' => $this->request->getPost('account_no'),
-                    'balance' => $amount,
-                    'createdBy' => $userId,
-                    'createdDtm' => date('Y-m-d h:i:s')
-                );
-                $bankTable = DB()->table('bank');
-                $bankTable->insert($data);
-                $bankId = DB()->insertID();
-
-
-                //insert Bank ledger table (start)
-                $bankLedgdata = array(
-                    'sch_id' => $shopId,
-                    'bank_id' => $bankId,
-                    'particulars' => 'Bank last balance ',
-                    'trangaction_type' => 'Dr.',
-                    'amount' => $amount,
-                    'rest_balance' => $amount,
-                    'createdBy' => $userId,
-                    'createdDtm' => date('Y-m-d h:i:s')
-                );
-                $ledger_bankTable = DB()->table('ledger_bank');
-                $ledger_bankTable->insert($bankLedgdata);
-                //insert Bank ledger table (end)
+                    $data = array(
+                        'sch_id' => $shopId,
+                        'name' => $this->request->getPost('name'),
+                        'account_no' => $this->request->getPost('account_no'),
+                        'balance' => $amount,
+                        'createdBy' => $userId,
+                        'createdDtm' => date('Y-m-d h:i:s')
+                    );
+                    $bankTable = DB()->table('bank');
+                    $bankTable->insert($data);
+                    $bankId = DB()->insertID();
 
 
-                //update capital (start)
-                $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
-                $newcap = $oldCap - $amount;
+                    //insert Bank ledger table (start)
+                    $bankLedgdata = array(
+                        'sch_id' => $shopId,
+                        'bank_id' => $bankId,
+                        'particulars' => 'Bank last balance ',
+                        'trangaction_type' => 'Dr.',
+                        'amount' => $amount,
+                        'rest_balance' => $amount,
+                        'createdBy' => $userId,
+                        'createdDtm' => date('Y-m-d h:i:s')
+                    );
+                    $ledger_bankTable = DB()->table('ledger_bank');
+                    $ledger_bankTable->insert($bankLedgdata);
+                    //insert Bank ledger table (end)
 
-                $capData = array(
-                    'capital' => $newcap
-                );
-                $shopsTable = DB()->table('shops');
-                $shopsTable->where('sch_id', $shopId)->update($capData);
 
-                $capLedgdata = array(
-                    'sch_id' => $shopId,
-                    'particulars' => 'Existing Bank (' . $name . ') is added with existing balance',
-                    'trangaction_type' => 'Cr.',
-                    'amount' => $amount,
-                    'rest_balance' => $newcap,
-                    'createdBy' => $userId,
-                    'createdDtm' => date('Y-m-d h:i:s')
-                );
-                $ledger_capitalTable = DB()->table('ledger_capital');
-                $ledger_capitalTable->insert($capLedgdata);
-                //update capital (end)
+                    //update capital (start)
+                    $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                    $newcap = $oldCap - $amount;
 
-                print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                    $capData = array(
+                        'capital' => $newcap
+                    );
+                    $shopsTable = DB()->table('shops');
+                    $shopsTable->where('sch_id', $shopId)->update($capData);
 
-                DB()->transComplete();
-            } else {
-                print '<div class="alert alert-danger alert-dismissible" role="alert"> Account on already exists <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                    $capLedgdata = array(
+                        'sch_id' => $shopId,
+                        'particulars' => 'Existing Bank (' . $name . ') is added with existing balance',
+                        'trangaction_type' => 'Cr.',
+                        'amount' => $amount,
+                        'rest_balance' => $newcap,
+                        'createdBy' => $userId,
+                        'createdDtm' => date('Y-m-d h:i:s')
+                    );
+                    $ledger_capitalTable = DB()->table('ledger_capital');
+                    $ledger_capitalTable->insert($capLedgdata);
+                    //update capital (end)
+
+                    print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+                    DB()->transComplete();
+
+                } else {
+                    print '<div class="alert alert-danger alert-dismissible" role="alert"> Account on already exists <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                }
+            }else{
+                print '<div class="alert alert-danger alert-dismissible" role="alert"> Invalid amount <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
             }
 
         }

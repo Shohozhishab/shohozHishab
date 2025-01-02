@@ -104,11 +104,12 @@ class Ledger extends BaseController
             } else {
                 $invoice_id = ($data[$i]->invoice_id == NULL) ? '<a href="' . site_url('Admin/Transaction/moneyReceipt/' . $data[$i]->trans_id) . '">TRNS_' . $data[$i]->trans_id . '</a>' : '<a href="' . site_url('Admin/Invoice/view/' . $data[$i]->invoice_id) . '">INV_' . $data[$i]->invoice_id . '</a>';
             }
-
+            $bankName = led_id_by_bank_name($data[$i]->invoice_id);
+            $checkNumber = led_id_by_chaque_number($data[$i]->invoice_id);
             $view .= '<tr>
                                     <td>' . $data[$i]->ledg_id . '</td>
                                     <td>' . $data[$i]->createdDtm . '</td>
-                                    <td>' . $particulars . '</td>
+                                    <td>' . $particulars . '<br><small>'.$bankName. $checkNumber.'</small></td>
                                     <td>' . $invoice_id . '</td>
                                     <td>' . $amountDr . '</td>
                                     <td>' . $amountCr . '</td>
@@ -246,10 +247,12 @@ class Ledger extends BaseController
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
             $amountDr = ($data[$i]->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
             $invoice_id = ($data[$i]->invoice_id == NULL) ? '<a href="' . site_url('transaction/moneyReceipt/' . $data[$i]->trans_id) . '">TRNS_' . $data[$i]->trans_id . '</a>' : '<a href="' . site_url('invoice/read/' . $data[$i]->invoice_id) . '">INV_' . $data[$i]->invoice_id . '</a>';
+            $bankName = led_id_by_bank_name($data[$i]->invoice_id);
+            $checkNumber = led_id_by_chaque_number($data[$i]->invoice_id);
             $view .= '<tr>
                                     <td>' . $data[$i]->ledg_id . '</td>
                                     <td>' . $data[$i]->createdDtm . '</td>
-                                    <td>' . $particulars . '</td>
+                                    <td>' . $particulars . '<br><small>'.$bankName. $checkNumber.'</small></td>
                                     <td>' . $invoice_id . '</td>
                                     <td>' . $amountDr . '</td>
                                     <td>' . $amountCr . '</td>
