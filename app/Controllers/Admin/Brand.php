@@ -68,7 +68,6 @@ class Brand extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Brand/create_action');
 
             $data['menu'] = view('Admin/menu_stock');
@@ -122,8 +121,8 @@ class Brand extends BaseController
                 $namePic = $pic->getRandomName();
                 $pic->move($target_dir, $namePic);
                 $pro_nameimg = 'brand_' . $pic->getName();
-                $this->crop->withFile($target_dir . '' . $namePic)->fit(300, 300, 'center')->save($target_dir . '' . $pro_nameimg);
-                unlink($target_dir . '' . $namePic);
+                $this->crop->withFile($target_dir . $namePic)->fit(300, 300, 'center')->save($target_dir . $pro_nameimg);
+                unlink($target_dir .  $namePic);
                 $data['image'] = $pro_nameimg;
             }
 
@@ -148,7 +147,6 @@ class Brand extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $brandTable = DB()->table('brand');
             $data['brand'] = $brandTable->where('brand_id', $id)->get()->getRow();
             $data['action'] = base_url('Admin/Brand/update_action');
@@ -177,7 +175,7 @@ class Brand extends BaseController
      */
     public function update_action()
     {
-        $shopId = $this->session->shopId;
+
         $userId = $this->session->userId;
 
         $data['brand_id'] = $this->request->getPost('brand_id');
@@ -200,7 +198,7 @@ class Brand extends BaseController
                 //old image unlink
                 $old_img = get_data_by_id('image', 'brand', 'brand_id', $data['brand_id']);
                 if (!empty($old_img)) {
-                    unlink($target_dir . '' . $old_img);
+                    unlink($target_dir .  $old_img);
                 }
 
                 //new image uplode
@@ -208,8 +206,8 @@ class Brand extends BaseController
                 $namePic = $pic->getRandomName();
                 $pic->move($target_dir, $namePic);
                 $pro_nameimg = 'brand_' . $pic->getName();
-                $this->crop->withFile($target_dir . '' . $namePic)->fit(300, 300, 'center')->save($target_dir . '' . $pro_nameimg);
-                unlink($target_dir . '' . $namePic);
+                $this->crop->withFile($target_dir .  $namePic)->fit(300, 300, 'center')->save($target_dir . $pro_nameimg);
+                unlink($target_dir . $namePic);
                 $data['image'] = $pro_nameimg;
             }
 

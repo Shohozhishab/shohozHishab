@@ -162,9 +162,6 @@ class Ledger_bank extends BaseController
 
         $logo = (logo_image() == NULL) ? 'no_image.jpg' : logo_image();
 
-        $name = get_data_by_id('name', 'bank', 'bank_id', $bankId);
-        $account = get_data_by_id('account_no', 'bank', 'bank_id', $bankId);
-        $balance = get_data_by_id('balance', 'bank', 'bank_id', $bankId);
 
         $view = '<div class="col-xs-12" style="text-transform: capitalize;" >
                             <div class="col-xs-12" style="margin-bottom: 20px;   ">
@@ -192,9 +189,7 @@ class Ledger_bank extends BaseController
             $particulars = ($row->particulars == NULL) ? "Pay due" : $row->particulars;
             $amountCr = ($row->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($row->amount);
             $amountDr = ($row->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($row->amount);
-            $transId = ($row->trans_id == NULL) ? "---" : $row->trans_id;
-            $purchaseId = ($row->purchase_id == NULL) ? "---" : $row->purchase_id;
-            $invoiceId = ($row->invoice_id == 0) ? "---" : $row->invoice_id;
+
             $view .= '<tr>
                                     <td>' . bdDateFormat($row->createdDtm) . '</td>
                                     <td>' . $particulars . '</td>
@@ -319,9 +314,6 @@ class Ledger_bank extends BaseController
         $data = $ledger_bankTab->where("bank_id", $bankId)->where('createdDtm >=', $st_date . ' 00:00:00')->where('createdDtm <=', $en_date . ' 23:59:59')->orderBy("ledgBank_id", "DESC")->get()->getResult();
 
         $logo = (logo_image() == NULL) ? 'no_image.jpg' : logo_image();
-        $name = get_data_by_id('name', 'bank', 'bank_id', $bankId);
-        $account = get_data_by_id('account_no', 'bank', 'bank_id', $bankId);
-        $balance = get_data_by_id('balance', 'bank', 'bank_id', $bankId);
 
         $view = '<div class="col-xs-12" style="text-transform: capitalize;" >
                             <div class="col-xs-12" style="margin-bottom: 20px;   ">
@@ -349,9 +341,6 @@ class Ledger_bank extends BaseController
             $particulars = ($data[$i]->particulars == NULL) ? "Pay due" : $data[$i]->particulars;
             $amountCr = ($data[$i]->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
             $amountDr = ($data[$i]->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($data[$i]->amount);
-            $transId = ($data[$i]->trans_id == NULL) ? "---" : $data[$i]->trans_id;
-            $purchaseId = ($data[$i]->purchase_id == NULL) ? "---" : $data[$i]->purchase_id;
-            $invoiceId = ($data[$i]->invoice_id == 0) ? "---" : $data[$i]->invoice_id;
             $view .= '<tr>
                                     <td>' . bdDateFormat($data[$i]->createdDtm) . '</td>
                                     <td>' . $particulars . '</td>

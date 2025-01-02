@@ -69,7 +69,6 @@ class Customers_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Customers/create_action');
             $data['action2'] = base_url('Admin/Customers/existing_create_action');
 
@@ -123,7 +122,6 @@ class Customers_ajax extends BaseController
      */
     public function update_action()
     {
-        $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $data['cus_type_id'] = $this->request->getPost('cus_type_id');
@@ -157,7 +155,6 @@ class Customers_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['id'] = $id;
 
             $table = DB()->table('ledger');

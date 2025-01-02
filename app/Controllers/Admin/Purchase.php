@@ -90,7 +90,6 @@ class Purchase extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Purchase/create_action');
 
 
@@ -177,7 +176,6 @@ class Purchase extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Purchase/product_create_action');
             if (empty($this->session->purchaseId)) {
                 return redirect()->to(site_url('Admin/Purchase/create'));
@@ -220,7 +218,6 @@ class Purchase extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Purchase/existing_create_action');
             if (empty($this->session->purchaseId)) {
                 return redirect()->to(site_url('Admin/Purchase/create'));
@@ -530,7 +527,7 @@ class Purchase extends BaseController
             $tabpurchase->where('purchase_id', $purchaseId)->update($parsData);
             //purchase all pay amount detail Update in purchase table(end)
         } else {
-            $this->session->set_flashdata('message', '<div style="margin-top: 12px" class="alert alert-danger" id="message">Invalid Quantity</div>');
+            $this->session->setFlashdata('message', '<div style="margin-top: 12px" class="alert alert-danger" id="message">Invalid Quantity</div>');
             redirect(site_url('purchase'));
         }
         DB()->transComplete();
@@ -566,9 +563,6 @@ class Purchase extends BaseController
      */
     public function addCart()
     {
-
-        $shopId = $this->session->shopId;
-        $userId = $this->session->userId;
 
         $data['subCatId'] = $this->request->getPost('subCatId');
         $data['category'] = $this->request->getPost('category');
@@ -1003,7 +997,6 @@ class Purchase extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $purchaseTable = DB()->table('purchase');
             $data['purchase'] = $purchaseTable->where('purchase_id', $id)->get()->getRow();
 

@@ -66,7 +66,7 @@ class User_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
+
             $data['action'] = base_url('Admin/User/create_action');
 
 
@@ -96,7 +96,7 @@ class User_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
+
             $data['user'] = $this->usersModel->where('user_id', $id)->first();
 
             // All Permissions
@@ -125,7 +125,7 @@ class User_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
+
             $data['user'] = $this->usersModel->where('user_id', $id)->first();
 
 

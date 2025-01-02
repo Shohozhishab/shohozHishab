@@ -67,7 +67,6 @@ class Stores_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Stores/create_action');
 
             $data['menu'] = view('Admin/menu_stock');
@@ -97,7 +96,6 @@ class Stores_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['stores'] = $this->storesModel->where('store_id', $id)->first();
             $data['action'] = base_url('Admin/Stores/update_action');
 

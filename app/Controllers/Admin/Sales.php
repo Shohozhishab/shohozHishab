@@ -101,7 +101,6 @@ class Sales extends BaseController
     public function search_prod()
     {
         $shopId = $this->session->shopId;
-        $userId = $this->session->userId;
 
         $keyWord = $this->request->getPost("keyWord");
 

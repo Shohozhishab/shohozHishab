@@ -71,7 +71,6 @@ class Suppliers extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Suppliers/create_action');
             $data['action2'] = base_url('Admin/Suppliers/existing_create_action');
 
@@ -342,7 +341,6 @@ class Suppliers extends BaseController
      */
     public function update_action()
     {
-        $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $data['supplier_id'] = $this->request->getPost('supplier_id');
@@ -386,7 +384,6 @@ class Suppliers extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
             $data['id'] = $id;
 

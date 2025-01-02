@@ -34,11 +34,9 @@ class Closing_ajax extends BaseController
     public function index()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
             $data['menu'] = view('Admin/Closing/menu');
 
@@ -54,11 +52,9 @@ class Closing_ajax extends BaseController
     public function cash()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/Closing/menu');
@@ -73,11 +69,9 @@ class Closing_ajax extends BaseController
     public function bank()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/Closing/menu');
@@ -92,11 +86,9 @@ class Closing_ajax extends BaseController
     public function capital()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/Closing/menu');
@@ -111,11 +103,9 @@ class Closing_ajax extends BaseController
     public function stock()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/Closing/menu');
@@ -130,11 +120,9 @@ class Closing_ajax extends BaseController
     public function customers()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/Closing/menu');
@@ -149,11 +137,9 @@ class Closing_ajax extends BaseController
     public function accountHolder()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/Closing/menu');
@@ -168,11 +154,9 @@ class Closing_ajax extends BaseController
     public function suppliers()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/Closing/menu');
@@ -187,11 +171,9 @@ class Closing_ajax extends BaseController
     public function employe()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/Closing/menu');
@@ -206,11 +188,9 @@ class Closing_ajax extends BaseController
     public function expense()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/Closing/menu');
@@ -225,11 +205,9 @@ class Closing_ajax extends BaseController
     public function profit()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/Closing/menu');
@@ -244,11 +222,9 @@ class Closing_ajax extends BaseController
     public function ledger_vat()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/Closing/menu');
@@ -263,11 +239,9 @@ class Closing_ajax extends BaseController
     public function products()
     {
         $isLoggedIn = $this->session->isLoggedIn;
-        $role_id = $this->session->role;
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             $data['menu'] = view('Admin/Closing/menu');

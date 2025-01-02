@@ -111,9 +111,6 @@ class Daily_book extends BaseController
             $particulars = ($row->particulars == NULL) ? "Pay due" : $row->particulars;
             $amountCr = ($row->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($row->amount);
             $amountDr = ($row->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($row->amount);
-            $transId = ($row->trans_id == NULL) ? "---" : $row->trans_id;
-            $purchaseId = ($row->purchase_id == NULL) ? "---" : $row->purchase_id;
-            $invoiceId = ($row->invoice_id == 0) ? "---" : $row->invoice_id;
             $view .= '<tr>
                                         <td>' . $row->createdDtm . '</td>
                                         <td>' . get_data_by_id('name', 'bank', 'bank_id', $row->bank_id) . '</td>

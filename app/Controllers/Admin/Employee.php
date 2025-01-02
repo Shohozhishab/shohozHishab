@@ -71,7 +71,6 @@ class Employee extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Employee/create_action');
             $data['action2'] = base_url('Admin/Employee/existing_create_action');
 
@@ -140,7 +139,6 @@ class Employee extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Employee/update_action');
             $data['employee_data'] = $this->employeeModel->where('employee_id', $id)->get()->getRow();
 

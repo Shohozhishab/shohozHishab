@@ -70,7 +70,6 @@ class Stores extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Stores/create_action');
 
             $data['menu'] = view('Admin/menu_stock');
@@ -98,7 +97,6 @@ class Stores extends BaseController
     public function create_action()
     {
         $shopId = $this->session->shopId;
-        $userId = $this->session->userId;
 
         $data['name'] = $this->request->getPost('name');
         $data['description'] = $this->request->getPost('description');
@@ -133,7 +131,6 @@ class Stores extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['stores'] = $this->storesModel->where('store_id', $id)->first();
             $data['action'] = base_url('Admin/Stores/update_action');
 
@@ -161,7 +158,6 @@ class Stores extends BaseController
      */
     public function update_action()
     {
-        $shopId = $this->session->shopId;
         $userId = $this->session->userId;
 
         $data['store_id'] = $this->request->getPost('store_id');
