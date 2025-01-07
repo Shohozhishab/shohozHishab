@@ -4,10 +4,10 @@ namespace App\Controllers\Super_admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use App\Models\LicenseModel;
 use App\Models\PackageModel;
 use App\Models\RoleModel;
 use App\Models\ShopsModel;
-use App\Models\UsersModel;
 use CodeIgniter\HTTP\RedirectResponse;
 
 class Package extends BaseController
@@ -18,6 +18,7 @@ class Package extends BaseController
     protected $permission;
     protected $shopsModel;
     protected $roleModel;
+    protected $licenseModel;
     protected $crop;
 
     public function __construct()
@@ -29,6 +30,7 @@ class Package extends BaseController
         $this->validation = \Config\Services::validation();
         $this->session = \Config\Services::session();
         $this->crop = \Config\Services::image();
+        $this->licenseModel = new LicenseModel();
     }
 
     /**

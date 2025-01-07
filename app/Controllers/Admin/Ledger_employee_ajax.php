@@ -36,7 +36,6 @@ class Ledger_employee_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
 
             // All Permissions

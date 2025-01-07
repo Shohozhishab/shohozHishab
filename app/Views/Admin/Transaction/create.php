@@ -108,6 +108,12 @@
                                                                    name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount"
                                                                    required/>
                                                         </div>
+
+                                                        <div class="form-group form-check">
+                                                            <input type="checkbox" class="form-check-input" name="sms" id="sms">
+                                                            <label class="form-check-label" for="sms">Send SMS</label>
+                                                        </div>
+
                                                         <button type="submit"
                                                                 class="btn btn-primary geniusSubmit-btn"><?php echo $button ?></button>
                                                         <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/'); ?>','<?php echo '/Admin/Transaction/'; ?>')"
@@ -174,7 +180,10 @@
                                                                 <option value="2">Cash</option>
                                                             </select>
                                                         </div>
-
+                                                        <div class="form-group form-check">
+                                                            <input type="checkbox" class="form-check-input" name="sms" id="smsSup">
+                                                            <label class="form-check-label" for="smsSup">Send SMS</label>
+                                                        </div>
                                                         <div class="form-group" id="databankSup">
                                                             <label for="int">Amount </label>
                                                             <input type="number" step=any class="form-control input"
@@ -251,6 +260,11 @@
                                                             <input type="number" step=any class="form-control input"
                                                                    name="amount" oninput="minusValueCheck(this.value,this)" id="amount" placeholder="Amount"
                                                                    required/>
+                                                        </div>
+
+                                                        <div class="form-group form-check">
+                                                            <input type="checkbox" class="form-check-input" name="sms" id="smsEM">
+                                                            <label class="form-check-label" for="smsEM">Send SMS</label>
                                                         </div>
 
                                                         <button type="submit"

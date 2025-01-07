@@ -71,7 +71,6 @@ class Employee extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Employee/create_action');
             $data['action2'] = base_url('Admin/Employee/existing_create_action');
 
@@ -140,7 +139,6 @@ class Employee extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Employee/update_action');
             $data['employee_data'] = $this->employeeModel->where('employee_id', $id)->get()->getRow();
 
@@ -224,70 +222,74 @@ class Employee extends BaseController
             'name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
             'salary' => ['label' => 'Salary', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
             'age' => ['label' => 'age', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
-            'amount' => ['label' => 'amount', 'rules' => 'required|is_natural_no_zero|alpha_numeric_space'],
+            'amount' => ['label' => 'amount', 'rules' => 'required|alpha_numeric_space'],
         ]);
 
         if ($this->validation->run($data) == FALSE) {
             print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         } else {
-            DB()->transStart();
+            if ($amount !== '0') {
+                DB()->transStart();
 
-            $data = array(
-                'sch_id' => $shopId,
-                'name' => $this->request->getPost('name'),
-                'salary' => $this->request->getPost('salary'),
-                'balance' => $amount,
-                'age' => $this->request->getPost('age'),
-                'createdBy' => $userId,
-                'createdDtm' => date('Y-m-d h:i:s')
-            );
+                $data = array(
+                    'sch_id' => $shopId,
+                    'name' => $this->request->getPost('name'),
+                    'salary' => $this->request->getPost('salary'),
+                    'balance' => $amount,
+                    'age' => $this->request->getPost('age'),
+                    'createdBy' => $userId,
+                    'createdDtm' => date('Y-m-d h:i:s')
+                );
 
-            $this->employeeModel->insert($data);
-            $empId = $this->employeeModel->getInsertID();
-
-
-            //insert Bank ledger table (start)
-            $emplLedgdata = array(
-                'sch_id' => $shopId,
-                'employee_id' => $empId,
-                'particulars' => 'Employee last balance ',
-                'trangaction_type' => 'Dr.',
-                'amount' => $amount,
-                'rest_balance' => $amount,
-                'createdBy' => $userId,
-                'createdDtm' => date('Y-m-d h:i:s')
-            );
-            $ledger_employeeTable = DB()->table('ledger_employee');
-            $ledger_employeeTable->insert($emplLedgdata);
-            //insert Bank ledger table (end)
+                $this->employeeModel->insert($data);
+                $empId = $this->employeeModel->getInsertID();
 
 
-            //update capital (start)
-            $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
-            $newcap = $oldCap - $amount;
+                //insert Bank ledger table (start)
+                $emplLedgdata = array(
+                    'sch_id' => $shopId,
+                    'employee_id' => $empId,
+                    'particulars' => 'Employee last balance ',
+                    'trangaction_type' => 'Dr.',
+                    'amount' => $amount,
+                    'rest_balance' => $amount,
+                    'createdBy' => $userId,
+                    'createdDtm' => date('Y-m-d h:i:s')
+                );
+                $ledger_employeeTable = DB()->table('ledger_employee');
+                $ledger_employeeTable->insert($emplLedgdata);
+                //insert Bank ledger table (end)
 
-            $capData = array(
-                'capital' => $newcap
-            );
-            $shopsTable = DB()->table('shops');
-            $shopsTable->where('sch_id', $shopId)->update($capData);
 
-            $capLedgdata = array(
-                'sch_id' => $shopId,
-                'particulars' => 'Existing Employee (' . $name . ') is added with existing balance',
-                'trangaction_type' => 'Cr.',
-                'amount' => $amount,
-                'rest_balance' => $newcap,
-                'createdBy' => $userId,
-                'createdDtm' => date('Y-m-d h:i:s')
-            );
-            $ledger_capitalTable = DB()->table('ledger_capital');
-            $ledger_capitalTable->insert($capLedgdata);
-            //update capital (end)
+                //update capital (start)
+                $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                $newcap = $oldCap - $amount;
 
-            print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                $capData = array(
+                    'capital' => $newcap
+                );
+                $shopsTable = DB()->table('shops');
+                $shopsTable->where('sch_id', $shopId)->update($capData);
 
-            DB()->transComplete();
+                $capLedgdata = array(
+                    'sch_id' => $shopId,
+                    'particulars' => 'Existing Employee (' . $name . ') is added with existing balance',
+                    'trangaction_type' => 'Cr.',
+                    'amount' => $amount,
+                    'rest_balance' => $newcap,
+                    'createdBy' => $userId,
+                    'createdDtm' => date('Y-m-d h:i:s')
+                );
+                $ledger_capitalTable = DB()->table('ledger_capital');
+                $ledger_capitalTable->insert($capLedgdata);
+                //update capital (end)
+
+                print '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+                DB()->transComplete();
+            }else{
+                print '<div class="alert alert-danger alert-dismissible" role="alert"> Invalid amount <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }
 
         }
     }

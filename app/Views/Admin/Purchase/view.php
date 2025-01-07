@@ -24,7 +24,8 @@
                             </div>
                             <div class="col-lg-6">
                                 <h3 class="box-title pull-right">Supplier : <?php echo get_data_by_id('name','suppliers','supplier_id',$purchase->supplier_id); ?></h3><br>
-                                <small class="pull-right">Balance : <?php echo showWithCurrencySymbol(get_data_by_id('balance','suppliers','supplier_id',$purchase->supplier_id)); ?></small>
+                                <small class="pull-right">Balance : <?php echo showWithCurrencySymbol(get_data_by_id('balance','suppliers','supplier_id',$purchase->supplier_id)); ?></small><br>
+                                <p class=" pull-right">Created By: <?php echo get_data_by_id('name','users','user_id',$purchase->createdBy);?></p>
                             </div>
                         </div>
                     </div>

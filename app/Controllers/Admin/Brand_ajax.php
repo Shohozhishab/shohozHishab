@@ -62,7 +62,6 @@ class Brand_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Brand/create_action');
 
             $data['menu'] = view('Admin/menu_stock');
@@ -92,7 +91,6 @@ class Brand_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $brandTable = DB()->table('brand');
             $data['brand'] = $brandTable->where('brand_id', $id)->get()->getRow();
             $data['action'] = base_url('Admin/Brand/update_action');

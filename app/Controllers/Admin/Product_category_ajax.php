@@ -65,7 +65,6 @@ class Product_category_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Product_category/create_action');
 
             $data['menu'] = view('Admin/menu_stock');
@@ -95,7 +94,6 @@ class Product_category_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $product_categoryTable = DB()->table('product_category');
             $data['product_category'] = $product_categoryTable->where('prod_cat_id', $id)->get()->getRow();
             $data['action'] = base_url('Admin/Product_category/update_action');

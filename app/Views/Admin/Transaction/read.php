@@ -48,6 +48,7 @@
                             <tr><td>Trangaction Type</td><td><?php echo $trans->trangaction_type; ?></td></tr>
                             <tr><td>Amount</td><td><?php echo showWithCurrencySymbol($trans->amount); ?></td></tr>
                             <tr><td>Created</td><td><?php echo invoiceDateFormat($trans->createdDtm); ?></td></tr>
+                            <tr><td>Created By</td><td><?php echo get_data_by_id('name','users','user_id',$trans->createdBy); ?></td></tr>
                             <tr><td></td><td><a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Transaction_ajax') ?>','/Admin/Transaction')" class="btn btn-default">Cancel</a></td></tr>
                         </table>
                     </div>

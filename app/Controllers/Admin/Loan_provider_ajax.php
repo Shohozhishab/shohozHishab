@@ -5,7 +5,6 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
 use App\Models\Loan_providerModel;
-use App\Models\SuppliersModel;
 use CodeIgniter\HTTP\RedirectResponse;
 
 
@@ -68,7 +67,6 @@ class Loan_provider_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
             $data['action'] = base_url('Admin/Loan_provider/create_action');
             $data['action2'] = base_url('Admin/Loan_provider/existing_create_action');
 
@@ -131,7 +129,6 @@ class Loan_provider_ajax extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
             $data['id'] = $id;
 

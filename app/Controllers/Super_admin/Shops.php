@@ -244,7 +244,6 @@ class Shops extends BaseController
      */
     public function general_update()
     {
-        $supuserId = $this->session->userIdSuper;
 
         $data['sch_id'] = $this->request->getPost('sch_id');
         $data['name'] = $this->request->getPost('name');
@@ -330,7 +329,7 @@ class Shops extends BaseController
             //old image unlink
             $old_img = get_data_by_id('logo', 'shops', 'sch_id', $data['sch_id']);
             if (!empty($old_img)) {
-                unlink($target_dir . '' . $old_img);
+                unlink($target_dir .  $old_img);
             }
 
             //new image uplode
@@ -338,8 +337,8 @@ class Shops extends BaseController
             $namePic = $pic->getRandomName();
             $pic->move($target_dir, $namePic);
             $pro_nameimg = 'profile_' . $pic->getName();
-            $this->crop->withFile($target_dir . '' . $namePic)->fit(350, 100, 'center')->save($target_dir . '' . $pro_nameimg);
-            unlink($target_dir . '' . $namePic);
+            $this->crop->withFile($target_dir .  $namePic)->fit(350, 100, 'center')->save($target_dir .  $pro_nameimg);
+            unlink($target_dir .  $namePic);
             $data['logo'] = $pro_nameimg;
         }
 
@@ -352,7 +351,7 @@ class Shops extends BaseController
             //old image unlink
             $old_img_pro = get_data_by_id('image', 'shops', 'sch_id', $data['sch_id']);
             if (!empty($old_img_pro)) {
-                unlink($target_dir . '' . $old_img_pro);
+                unlink($target_dir .  $old_img_pro);
             }
 
             //new image uplode
@@ -360,8 +359,8 @@ class Shops extends BaseController
             $namePicPRO = $picpRO->getRandomName();
             $picpRO->move($target_dir, $namePicPRO);
             $pro_nameimg_Pro = 'pro_' . $picpRO->getName();
-            $this->crop->withFile($target_dir . '' . $namePicPRO)->fit(160, 160, 'center')->save($target_dir . '' . $pro_nameimg_Pro);
-            unlink($target_dir . '' . $namePicPRO);
+            $this->crop->withFile($target_dir .  $namePicPRO)->fit(160, 160, 'center')->save($target_dir .  $pro_nameimg_Pro);
+            unlink($target_dir .  $namePicPRO);
             $data['image'] = $pro_nameimg_Pro;
         }
 

@@ -68,7 +68,6 @@ class Transaction extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
 
             $data['button'] = 'Process';
             $data['action'] = base_url('Admin/Transaction/customer_transaction_action');
@@ -153,6 +152,7 @@ class Transaction extends BaseController
 
         $chequeNo = $this->request->getPost('chequeNo');
         $chequeAmount = $this->request->getPost('chequeAmount');
+        $sms = $this->request->getPost('sms');
 
 
         if ($amount < 0) {
@@ -296,6 +296,12 @@ class Transaction extends BaseController
 
                     DB()->transComplete();
 
+                    if(!empty($sms)) {
+                        $message = 'Thank you for your transaction.Your transaction amount is-' . $amount;
+                        $phone = get_data_by_id('mobile', 'customers', 'customer_id', $custId);
+                        send_sms($phone, $message);
+                    }
+
                     print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 } else {
                     print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
@@ -330,7 +336,7 @@ class Transaction extends BaseController
                         $bankRestBalan = $bankCash + $amount;
                     }
 
-                    if ($custBalance >= $amount) {
+//                    if ($custBalance >= $amount) {
                         $custRestBalan = $custBalance - $amount;
                         $shopRestBalan = $shopsBalance + $amount;
 
@@ -433,9 +439,9 @@ class Transaction extends BaseController
                         DB()->transComplete();
 
                         print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-                    } else {
-                        print '<div class="alert alert-danger alert-dismissible" role="alert">This customer could pay maximum<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-                    }
+//                    } else {
+//                        print '<div class="alert alert-danger alert-dismissible" role="alert">This customer could pay maximum<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+//                    }
                 }
             }
         } else {
@@ -478,8 +484,7 @@ class Transaction extends BaseController
             $particulars = ($row->particulars == NULL) ? "Pay due" : $row->particulars;
             $amountCr = ($row->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($row->amount);
             $amountDr = ($row->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($row->amount);
-            $trans_id = ($row->trans_id == NULL) ? "---" : $row->trans_id;
-            $invoice_id = ($row->invoice_id == NULL) ? "---" : $row->invoice_id;
+
             $view .= '<tr>
                                     <td>' . ++$i . '</td>
                                     <td>' . bdDateFormat($row->createdDtm) . '</td>
@@ -515,6 +520,7 @@ class Transaction extends BaseController
         //Payment Type
         $paymentType = $this->request->getPost('payment_type');
         $trangactionType = $this->request->getPost('trangaction_type');
+        $sms = $this->request->getPost('sms');
         //shop data
         $shopBalance = get_data_by_id('cash', 'shops', 'sch_id', $shopId);
 
@@ -760,6 +766,11 @@ class Transaction extends BaseController
                 }
 
                 DB()->transComplete();
+                if (!empty($sms)) {
+                    $message = 'Thank you for your transaction.Your transaction amount is-' . $amount;
+                    $phone = get_data_by_id('phone', 'suppliers', 'supplier_id', $supplierId);
+                    send_sms($phone, $message);
+                }
 
                 print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
 
@@ -808,8 +819,7 @@ class Transaction extends BaseController
             $particulars = ($row->particulars == NULL) ? "Purchase" : $row->particulars;
             $amountCr = ($row->trangaction_type != "Cr.") ? "---" : showWithCurrencySymbol($row->amount);
             $amountDr = ($row->trangaction_type != "Dr.") ? "---" : showWithCurrencySymbol($row->amount);
-            $transId = ($row->trans_id == NULL) ? "---" : $row->trans_id;
-            $purchaseId = ($row->purchase_id == NULL) ? "---" : $row->purchase_id;
+
             $view .= '<tr>
                                     <td>' . ++$i . '</td>
                                     <td>' . bdDateFormat($row->createdDtm) . '</td>
@@ -864,6 +874,7 @@ class Transaction extends BaseController
 
         $chequeNo = $this->request->getPost('chequeNo');
         $chequeAmount = $this->request->getPost('chequeAmount');
+        $sms = $this->request->getPost('sms');
 
         if ($paymentType == 1) {
             $bankId = $this->request->getPost('bank_id');
@@ -1005,7 +1016,11 @@ class Transaction extends BaseController
 
                     }
                     DB()->transComplete();
-
+                    if(!empty($sms)) {
+                        $message = 'Thank you for your transaction.Your transaction amount is-' . $amount;
+                        $phone = get_data_by_id('phone', 'loan_provider', 'loan_pro_id', $loanProId);
+                        send_sms($phone, $message);
+                    }
                     print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }
             }
@@ -1942,7 +1957,7 @@ class Transaction extends BaseController
                                 </tr>
                             </thead>
                             <tbody>';
-        $i = '';
+
         foreach ($data as $row) {
             $particulars = ($row->particulars == NULL) ? "Loan" : $row->particulars;
             $vat_register = get_data_by_id('name', 'vat_register', "vat_id", $row->vat_id);
@@ -1988,7 +2003,6 @@ class Transaction extends BaseController
             return redirect()->to(site_url('Admin/login'));
         } else {
             $shopId = $this->session->shopId;
-            $userId = $this->session->userId;
 
             $transactionTab = DB()->table('transaction');
             $data['money'] = $transactionTab->where('trans_id', $id)->get()->getResult();
@@ -2028,7 +2042,6 @@ class Transaction extends BaseController
             return redirect()->to(site_url('Admin/login'));
         } else {
             $shopId = $this->session->shopId;
-            $userId = $this->session->userId;
             $shopTab = DB()->table('shops');
             $data['shops'] = $shopTab->where('sch_id', $shopId)->get()->getResult();
             $data['transactionId'] = $id;
@@ -2063,8 +2076,6 @@ class Transaction extends BaseController
         if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
             return redirect()->to(site_url('Admin/login'));
         } else {
-            $shopId = $this->session->shopId;
-            $userId = $this->session->userId;
 
             $transactionTab = DB()->table('transaction');
             $data['trans'] = $transactionTab->where('trans_id', $id)->get()->getRow();

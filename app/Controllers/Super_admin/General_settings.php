@@ -5,7 +5,6 @@ namespace App\Controllers\Super_admin;
 use App\Controllers\BaseController;
 use App\Models\AdminModel;
 use App\Models\Gen_settings_superModel;
-use App\Models\Gen_settingsModel;
 use CodeIgniter\HTTP\RedirectResponse;
 
 class General_settings extends BaseController
