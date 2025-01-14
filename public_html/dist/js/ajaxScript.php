@@ -868,7 +868,7 @@ function goBack() {
             //if (duetotal >= 0 && name != "" || duetotal >= 0 && customerId != "") {
             if (duetotal < 0 || name == "" && duetotal < 0 || customerId == "") {
                 $('#btn').hide();
-                $('#mess').html('<span style="color:red">wrong input!! please crrrect inputs to proceed.</span>');
+                $('#mess').html('<span style="color:red">wrong input!! please correct inputs to proceed.</span>');
             }else{
                 $('#btn').show();
                 $('#mess').html('');
@@ -2851,7 +2851,42 @@ function opening_status(url){
       }
   }
 
+  function addtocartService(){
+      var service_name = $('[name=service_name]').val();
+      var price = $('[name=price]').val();
 
+      $.ajax({
+          type: "POST",
+          url: "<?php echo site_url('Admin/Service/addCart') ?>",
+          dataType: "text",
+          data: {service_name: service_name,price:price},
+          success: function(msg){
+              $('#message').html(msg);
+              location.reload();
+          }
+      });
+  }
+
+  function generateBtnShow(){
+      var duetotal = $("#grandtotaldue").val();
+      var serviceType = $("#service_type").val();
+      var title = $("#title").val();
+      var name = $("#nameId").val();
+      var customerId = $("#cus").val();
+
+      var error = 0;
+      if (customerId == "" && name == "" ) { error = 1; }
+      if (serviceType == "" ) { error = 1; }
+      if (title == "" ) { error = 1; }
+      if (duetotal < 0 ) { error = 1; }
+      if (error == 1 ) {
+          $('#btn').hide();
+          $('#mess').html('<span style="color:red">wrong input!! please correct inputs to proceed.</span>');
+      }else{
+          $('#btn').show();
+          $('#mess').html('');
+      }
+  }
 
 </script>
 

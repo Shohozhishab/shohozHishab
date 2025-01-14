@@ -175,7 +175,12 @@ class Trial_balance_ajax extends BaseController
             // capital
 
 
-            $totalCredit = $totalAmo + $capital + $profit + $vatEarn;
+            //service charge
+            $shopsTable = DB()->table('shops');
+            $serviceCharge = $shopsTable->where('sch_id', $shopId)->get()->getRow()->service_charge;
+            //service charge
+
+            $totalCredit = $totalAmo + $capital + $profit + $vatEarn + $serviceCharge;
 
             // all Credit(end)
 
@@ -202,6 +207,7 @@ class Trial_balance_ajax extends BaseController
                 'capitalcr' => $capital,
                 'expensedata' => $expense,
                 'profit' => $profit,
+                'service_charge' => $serviceCharge,
                 'stockAmount' => $stockAmount,
                 'employee' => $employee
 
