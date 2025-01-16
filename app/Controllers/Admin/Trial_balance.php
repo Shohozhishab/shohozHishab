@@ -175,8 +175,12 @@ class Trial_balance extends BaseController
             }
             // capital
 
+            //service charge
+            $shopsTable = DB()->table('shops');
+            $serviceCharge = $shopsTable->where('sch_id', $shopId)->get()->getRow()->service_charge;
+            //service charge
 
-            $totalCredit = $totalAmo + $capital + $profit + $vatEarn;
+            $totalCredit = $totalAmo + $capital + $profit + $vatEarn + $serviceCharge;
 
             // all Credit(end)
 
@@ -203,6 +207,7 @@ class Trial_balance extends BaseController
                 'capitalcr' => $capital,
                 'expensedata' => $expense,
                 'profit' => $profit,
+                'service_charge' => $serviceCharge,
                 'stockAmount' => $stockAmount,
                 'employee' => $employee
 

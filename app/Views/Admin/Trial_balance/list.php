@@ -131,6 +131,11 @@
                                         <td><?php echo showWithCurrencySymbol($vatEarn); ?></td>
                                     </tr>
 
+                                    <tr>
+                                        <td style="width: 50%;">Service Charge</td>
+                                        <td><?php echo showWithCurrencySymbol($service_charge); ?></td>
+                                    </tr>
+
                                 </table>
 
                                 <h5><b>Account Head</b></h5>
