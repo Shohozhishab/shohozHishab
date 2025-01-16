@@ -96,7 +96,7 @@ class Sales_report extends BaseController
         $data['sale'] = $invoice_itemTab->where('sch_id', $shopId)->where('createdDtm >=', $st_date . ' 00:00:00')->where('createdDtm <=', $en_date . ' 23:59:59')->get()->getResult();
 
         $invTab = DB()->table('invoice_item');
-        $data['saleprofit'] = $invTab->selectSum('profit')->where('sch_id', $shopId)->where('createdDtm >=', $st_date)->where('createdDtm <=', $en_date)->get()->getRow()->profit;
+        $data['saleprofit'] = $invTab->selectSum('profit')->where('sch_id', $shopId)->where('createdDtm >=', $st_date . ' 00:00:00')->where('createdDtm <=', $en_date . ' 23:59:59')->get()->getRow()->profit;
 
         $data['sale2'] = $data['sale'];
 

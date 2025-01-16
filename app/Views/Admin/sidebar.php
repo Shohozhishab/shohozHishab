@@ -49,6 +49,26 @@
             <?php } ?>
 
             <?php
+            $modArray = ['Service','Service_invoice'];
+            $menuAccess = all_menu_permission_check($modArray,$role_id);
+            if ($menuAccess == true){
+                ?>
+                <li class="treeview">
+                    <a href="#" >
+                        <i class="fa fa-cart-plus"></i>
+                        <span>Service</span>
+                        <span class="pull-right-container">
+              <i class="fa fa-angle-left pull-right"></i>
+            </span>
+                    </a>
+                    <ul class="treeview-menu">
+                        <?php echo add_main_ajax_based_menu_with_permission('Service List', '/Admin/Service', $role_id, 'fa fa-cart-plus', '/Admin/Service_ajax','Service'); ?>
+                        <?php echo add_main_ajax_based_menu_with_permission('Service Invoice', '/Admin/Service_invoice', $role_id, 'fa fa fa-tasks', '/Admin/Service_invoice_ajax','Service_invoice'); ?>
+                    </ul>
+                </li>
+            <?php } ?>
+
+            <?php
                 $modArrayPur = ['Purchase'];
                 $menuAccessPur = all_menu_permission_check($modArrayPur,$role_id);
                 if ($menuAccessPur == true){
@@ -137,8 +157,9 @@
                     <?php echo add_main_ajax_based_menu_with_permission('Ledger Capital', '/Admin/Ledger_capital', $role_id, 'fa fa-book', '/Admin/Ledger_capital_ajax','Ledger_capital'); ?>
                     <?php echo add_main_ajax_based_menu_with_permission('Ledger Vat', '/Admin/Ledger_vat', $role_id, 'fa fa-book', '/Admin/Ledger_vat_ajax','Ledger_vat'); ?>
                     <?php echo add_main_ajax_based_menu_with_permission('Ledger other sales', '/Admin/Ledger_other_sales', $role_id, 'fa fa-book', '/Admin/Ledger_other_sales_ajax','Ledger_other_sales'); ?>
-
+                    <?php echo add_main_ajax_based_menu_with_permission('Ledger Service Charge', '/Admin/Ledger_service_charge', $role_id, 'fa fa-book', '/Admin/Ledger_service_charge_ajax','Ledger_service_charge'); ?>
                     <?php echo add_main_ajax_based_menu_with_permission('Discount Ledger', '/Admin/Ledger_discount', $role_id, 'fa fa-book', '/Admin/Ledger_discount_ajax','Ledger_discount'); ?>
+
                 </ul>
             </li>
             <?php } ?>
