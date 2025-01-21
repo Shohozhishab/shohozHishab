@@ -730,7 +730,7 @@ class Sales extends BaseController
         // bank pay amount calculate and bank balance update (end)
 
 
-        // cheque pay amount calculate and insert cheque tabile (end)
+        // cheque pay amount calculate and insert cheque table (end)
         if ($chequeAmount > 0) {
 
             //cheque pay amount calculate and insert cheque tabile(start)

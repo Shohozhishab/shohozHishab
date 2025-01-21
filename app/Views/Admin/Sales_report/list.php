@@ -101,7 +101,7 @@
                             <tr>
                                 <th>No</th>
                                 <th>Name</th>
-                                <th>Customer All Sale Amount</th>
+                                <th>Customer All Paid Amount</th>
                             </tr>
                             </thead>
                             <tbody><?php $start='';

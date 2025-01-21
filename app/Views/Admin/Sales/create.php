@@ -211,8 +211,7 @@
 
                     <div class="col-xs-6" style="border:1px dashed #D0D3D8 ;padding:5px; ">
                         <label>Discount Amount</label>
-                        <input type="text" class="form-control "
-                               name="saleDiscshow" id="saleDiscshow" placeholder="Discount Amount" readonly>
+                        <input type="text" class="form-control " name="saleDiscshow" id="saleDiscshow" placeholder="Discount Amount" readonly>
                         <input type="hidden" name="granddiscountlast" id="granddiscountlast">
                     </div>
                 <?php } ?>

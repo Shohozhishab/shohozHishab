@@ -1696,3 +1696,25 @@ function led_id_by_chaque_number($invoice_id) {
     }
     return $number;
 }
+
+function serviceArray() {
+    $status = [
+        'onetime' => 'Onetime',
+        'daily' => 'Daily',
+        'weekly' => 'Weekly',
+        'monthly' => 'Monthly',
+        'yearly' => 'Yearly'
+    ];
+    return $status;
+}
+
+/**
+ * @description This function provides unit name show
+ * @param string $selected
+ * @return string
+ */
+function showServiceName($selected = '1') {
+    $status = serviceArray();
+    $row =  $status[$selected];
+    return $row;
+}
