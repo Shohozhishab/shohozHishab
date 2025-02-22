@@ -26,6 +26,7 @@
                                 <div class="box">
                                     <div class="box-header">
                                         <h3 class="box-title">Purchase Product Add</h3>
+                                        <p style="float: right;">Supplier: <?= $supplier->name;?>. Balance: <?= showWithCurrencySymbol($supplier->balance);?></p>
                                     </div>
                                     <div class="box-body ">
                                         <input type="hidden" class="form-control" name="purchase_id"
@@ -242,6 +243,11 @@
                                             </div>
 
                                             <div class="col-xs-12">
+                                                <div class="form-group form-check">
+                                                    <input type="checkbox" class="form-check-input" name="sms" id="sms">
+                                                    <label class="form-check-label" for="sms">Send SMS</label>
+                                                </div>
+
                                                 <button type="submit" class="btn btn-primary" id="createBtn">Create
                                                 </button>
                                             </div>

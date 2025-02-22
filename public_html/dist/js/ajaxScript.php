@@ -763,7 +763,14 @@ function goBack() {
 <script type="text/javascript">
   //all script sales from calculation needed (start)
 
-
+      function validationDiscount(id){
+          var input =  $('#'+id);
+          if (input.val() == '' ){
+              input.val(0);
+          }else{
+              input.val(Number(input.val()));
+          }
+      }
 
       //single product sale discount calculet(start)
       function prodcalculate() {
@@ -808,6 +815,13 @@ function goBack() {
               $("#grandtotallast").val(totalprice.toFixed(2));
               $("#vatTotallast").val(totalprice.toFixed(2));
               $("#saleDiscshow").val(total.toFixed(2));
+          }else{
+              totalprice = +$("#totalamount").val() + total;
+              $("#grandtotal").val(totalprice.toFixed(2));
+              $("#grandtotaldue").val(totalprice.toFixed(2));
+              $("#grandtotallast").val(totalprice.toFixed(2));
+              $("#vatTotallast").val(totalprice.toFixed(2));
+              $("#saleDiscshow").val(total.toFixed(2));
           }
       }
       $(document).on( 'input', '.saleDisc', function(){ calculateTotalDiscount(); } );
@@ -819,6 +833,12 @@ function goBack() {
           if ($("#vat").val()) {
               total = (+$("#vat").val() * +$("#vatTotallast").val()) / 100;
               grandtotalaftervat = +$("#vatTotallast").val() + total;
+              $("#grandtotal").val(grandtotalaftervat.toFixed(2));
+              $("#grandtotaldue").val(grandtotalaftervat.toFixed(2));
+              $("#grandtotallast").val(grandtotalaftervat.toFixed(2));
+              $("#vatAmount").val(total.toFixed(2));
+          }else{
+              grandtotalaftervat = +$("#vatTotallast").val() - total;
               $("#grandtotal").val(grandtotalaftervat.toFixed(2));
               $("#grandtotaldue").val(grandtotalaftervat.toFixed(2));
               $("#grandtotallast").val(grandtotalaftervat.toFixed(2));
@@ -868,7 +888,7 @@ function goBack() {
             //if (duetotal >= 0 && name != "" || duetotal >= 0 && customerId != "") {
             if (duetotal < 0 || name == "" && duetotal < 0 || customerId == "") {
                 $('#btn').hide();
-                $('#mess').html('<span style="color:red">wrong input!! please crrrect inputs to proceed.</span>');
+                $('#mess').html('<span style="color:red">wrong input!! please correct inputs to proceed.</span>');
             }else{
                 $('#btn').show();
                 $('#mess').html('');
@@ -895,6 +915,21 @@ function goBack() {
       $(document).on( 'input', '.chequeAmount', function(){ totalPay(); } );
 
       //sale pay amount calculet (end)
+
+  function customerBalanceShow(id){
+      $.ajax({
+          type: "POST",
+          url: "<?php echo site_url('Admin/Sales/customerBalance') ?>",
+          data: {customer_id:id},
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success: function(data){
+              $("#loading-image").hide();
+              $('#balance').html('Balance: ৳ '+ data +'/-');
+          }
+      });
+  }
 
     //all script sales from calculation needed (end)
 </script>
@@ -2851,7 +2886,42 @@ function opening_status(url){
       }
   }
 
+  function addtocartService(){
+      var service_name = $('[name=service_name]').val();
+      var price = $('[name=price]').val();
 
+      $.ajax({
+          type: "POST",
+          url: "<?php echo site_url('Admin/Service/addCart') ?>",
+          dataType: "text",
+          data: {service_name: service_name,price:price},
+          success: function(msg){
+              $('#message').html(msg);
+              location.reload();
+          }
+      });
+  }
+
+  function generateBtnShow(){
+      var duetotal = $("#grandtotaldue").val();
+      var serviceType = $("#service_type").val();
+      var title = $("#title").val();
+      var name = $("#nameId").val();
+      var customerId = $("#cus").val();
+
+      var error = 0;
+      if (customerId == "" && name == "" ) { error = 1; }
+      if (serviceType == "" ) { error = 1; }
+      if (title == "" ) { error = 1; }
+      if (duetotal < 0 ) { error = 1; }
+      if (error == 1 ) {
+          $('#btn').hide();
+          $('#mess').html('<span style="color:red">wrong input!! please correct inputs to proceed.</span>');
+      }else{
+          $('#btn').show();
+          $('#mess').html('');
+      }
+  }
 
 </script>
 

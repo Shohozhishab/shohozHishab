@@ -152,6 +152,7 @@ class Transaction extends BaseController
 
         $chequeNo = $this->request->getPost('chequeNo');
         $chequeAmount = $this->request->getPost('chequeAmount');
+        $sms = $this->request->getPost('sms');
 
 
         if ($amount < 0) {
@@ -295,6 +296,12 @@ class Transaction extends BaseController
 
                     DB()->transComplete();
 
+                    if(!empty($sms)) {
+                        $message = 'Thank you for your transaction.Your transaction amount is-' . $amount;
+                        $phone = get_data_by_id('mobile', 'customers', 'customer_id', $custId);
+                        send_sms($phone, $message);
+                    }
+
                     print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 } else {
                     print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
@@ -329,7 +336,7 @@ class Transaction extends BaseController
                         $bankRestBalan = $bankCash + $amount;
                     }
 
-                    if ($custBalance >= $amount) {
+//                    if ($custBalance >= $amount) {
                         $custRestBalan = $custBalance - $amount;
                         $shopRestBalan = $shopsBalance + $amount;
 
@@ -432,9 +439,9 @@ class Transaction extends BaseController
                         DB()->transComplete();
 
                         print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-                    } else {
-                        print '<div class="alert alert-danger alert-dismissible" role="alert">This customer could pay maximum<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
-                    }
+//                    } else {
+//                        print '<div class="alert alert-danger alert-dismissible" role="alert">This customer could pay maximum<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+//                    }
                 }
             }
         } else {
@@ -513,6 +520,7 @@ class Transaction extends BaseController
         //Payment Type
         $paymentType = $this->request->getPost('payment_type');
         $trangactionType = $this->request->getPost('trangaction_type');
+        $sms = $this->request->getPost('sms');
         //shop data
         $shopBalance = get_data_by_id('cash', 'shops', 'sch_id', $shopId);
 
@@ -758,6 +766,11 @@ class Transaction extends BaseController
                 }
 
                 DB()->transComplete();
+                if (!empty($sms)) {
+                    $message = 'Thank you for your transaction.Your transaction amount is-' . $amount;
+                    $phone = get_data_by_id('phone', 'suppliers', 'supplier_id', $supplierId);
+                    send_sms($phone, $message);
+                }
 
                 print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
 
@@ -861,6 +874,7 @@ class Transaction extends BaseController
 
         $chequeNo = $this->request->getPost('chequeNo');
         $chequeAmount = $this->request->getPost('chequeAmount');
+        $sms = $this->request->getPost('sms');
 
         if ($paymentType == 1) {
             $bankId = $this->request->getPost('bank_id');
@@ -1002,7 +1016,11 @@ class Transaction extends BaseController
 
                     }
                     DB()->transComplete();
-
+                    if(!empty($sms)) {
+                        $message = 'Thank you for your transaction.Your transaction amount is-' . $amount;
+                        $phone = get_data_by_id('phone', 'loan_provider', 'loan_pro_id', $loanProId);
+                        send_sms($phone, $message);
+                    }
                     print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
                 }
             }

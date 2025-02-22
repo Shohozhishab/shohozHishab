@@ -23,4 +23,5 @@
 <a href="#" onclick="showData('<?php echo site_url('/Admin/Ledger_other_sales_ajax'); ?>','<?php echo '/Admin/Ledger_other_sales';?>')"  class="btn btn-default" style="margin-bottom: 5px;">Ledger other sales</a>
 
 <a href="#" onclick="showData('<?php echo site_url('/Admin/Ledger_discount_ajax'); ?>','<?php echo '/Admin/Ledger_discount';?>')"  class="btn btn-default" style="margin-bottom: 5px;">Ledger discount</a>
+<a href="#" onclick="showData('<?php echo site_url('/Admin/Ledger_service_charge_ajax'); ?>','<?php echo '/Admin/Ledger_service_charge';?>')"  class="btn btn-default" style="margin-bottom: 5px;">Ledger Service Charge</a>
 

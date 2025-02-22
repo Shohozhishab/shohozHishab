@@ -12,15 +12,15 @@
     <section class="content">
         <!-- Small boxes (Stat box) -->
         <div class="row">
-            <div class="col-lg-12" style="margin-bottom: 15px;">
+            <div class="col-md-12" style="margin-bottom: 15px;">
                 <?php echo $menu;?>
             </div>
 
-            <div class="col-lg-12" style="margin-top: 20px;" >
+            <div class="col-md-12" style="margin-top: 20px;" >
                 <div id="message"></div>
                 <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
             </div>
-            <div class="col-lg-8">
+            <div class="col-md-8">
 
                     <div class="box">
                         <div class="box-header">
@@ -28,7 +28,7 @@
                         </div>
                         <!-- /.box-header -->
                         <div class="box-body">
-                            <div class="col-xs-8">
+                            <div class="col-md-8">
                                 <div class="input-group">
                                     <span class="input-group-addon " style="background-color:#367FA9; ">
                                         <i class="fa fa-pencil-square-o fa-lg" style="color: white;"></i>
@@ -42,7 +42,7 @@
                                 </div>
 
                             </div>
-                            <div class="col-xs-4">
+                            <div class="col-md-4">
                                 <div class="input-group">
                                     <span class="input-group-addon " style="background-color:#367FA9; ">
                                         <i class="fa fa-barcode fa-lg" style="color: white;"></i>
@@ -52,7 +52,7 @@
                                 </div>
 
                             </div>
-                            <div class="input-group col-xs-12">
+                            <div class="input-group col-md-12">
                                 <ul style="list-style-type:none;" id="result"></ul>
                             </div>
                         </div>
@@ -106,9 +106,7 @@
                                                        value="<?php echo $row['price']; ?>">
                                             </td>
                                             <?php if (isset($discount) AND ($discount == 1)) { ?>
-                                                <td><input type="number" step=any class="form-control disc"
-                                                           oninput="minusValueCheck(this.value,this)" name="disc[]"
-                                                           id="disc"></td>
+                                                <td><input type="number" step=any class="form-control disc" oninput="minusValueCheck(this.value,this),validationDiscount('disc_<?= $row['id']?>')" name="disc[]" id="disc_<?= $row['id']?>"></td>
                                             <?php } ?>
                                             <td>
                                                 <input type="hidden" readonly class="form-control subtotal"
@@ -154,7 +152,7 @@
 
             </div>
 
-            <div class="col-lg-4" style="background-color: #e8b96f;padding: 10px;">
+            <div class="col-md-4" style="background-color: #e8b96f;padding: 10px;">
 
                 <div class="col-xs-12" style="border:1px dashed #D0D3D8 ;padding-top: 10px;">
                     <label>Customer</label>
@@ -170,14 +168,14 @@
                                     <div class="row">
                                         <div class="col-xs-12">
                                             <select class="form-control select2 select2-hidden-accessible"
-                                                    onchange="createBtnShow()" style=" width: 100%;"
+                                                    onchange="createBtnShow(),customerBalanceShow(this.value)" style=" width: 100%;"
                                                     tabindex="-1" aria-hidden="true" name="customer_id"
                                                     id="cus">
 
                                                 <option selected="selected" value="">Please Select</option>
                                                 <?php echo getAllListInOptionWithStatus('customer_id', 'customer_id', 'customer_name', 'customers','customer_name'); ?>
                                             </select>
-
+                                            <span id="balance"></span>
                                         </div>
                                     </div>
                                 </div>
@@ -195,6 +193,7 @@
                     </div>
                 </div>
 
+
                 <?php if (isset($discount) AND ($discount == 1)) { ?>
                     <div class="col-xs-6"
                          style="border:1px dashed #D0D3D8 ;padding:5px;">
@@ -210,8 +209,7 @@
 
                     <div class="col-xs-6" style="border:1px dashed #D0D3D8 ;padding:5px; ">
                         <label>Discount Amount</label>
-                        <input type="text" class="form-control "
-                               name="saleDiscshow" id="saleDiscshow" placeholder="Discount Amount" readonly>
+                        <input type="text" class="form-control " name="saleDiscshow" id="saleDiscshow" placeholder="Discount Amount" readonly>
                         <input type="hidden" name="granddiscountlast" id="granddiscountlast">
                     </div>
                 <?php } ?>
@@ -295,14 +293,20 @@
                                value="<?php echo Cart()->total() ?>">
                     </div>
                 </div>
-
-
+                <div class="col-xs-12" style="border:1px dashed #D0D3D8 ;padding-top: 10px;">
+                    <div class="form-group form-check">
+                        <input type="checkbox" class="form-check-input" name="sms" id="sms">
+                        <label class="form-check-label" for="sms">Send SMS</label>
+                    </div>
+                </div>
                 <div class="col-xs-12" style="padding:20px; ">
 
                     <button style="float: right;" id="btn" type="submit"
                             class="btn btn-primary">Sale</button>
                     <b id="mess"></b>
                 </div>
+
+
 
             </div>
 

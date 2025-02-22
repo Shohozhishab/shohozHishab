@@ -240,6 +240,7 @@ class Sales extends BaseController
         $bankId = $this->request->getPost('bank_id');
         $chequeNo = $this->request->getPost('chequeNo');
         $chequeAmount = $this->request->getPost('chequeAmount');
+        $sms = $this->request->getPost('sms');
 
         $dueAmount = $this->request->getPost('grandtotaldue');
         $singDiscount = empty($this->request->getPost('granddiscountlast')) ? 0 : $this->request->getPost('granddiscountlast');
@@ -582,6 +583,11 @@ class Sales extends BaseController
             $ledgerTab = DB()->table('ledger');
             $ledgerTab->insert($ledgerData);
             //insert customer ledger in ledger(end)
+            if(!empty($sms)) {
+                $message = 'Thank you for your order.Your order amount is-' . $finalAmount;
+                $phone = get_data_by_id('mobile', 'customers', 'customer_id', $customerId);
+                send_sms($phone, $message);
+            }
 
         }
         //existing customer balance update and customer ledger create (end)
@@ -724,7 +730,7 @@ class Sales extends BaseController
         // bank pay amount calculate and bank balance update (end)
 
 
-        // cheque pay amount calculate and insert cheque tabile (end)
+        // cheque pay amount calculate and insert cheque table (end)
         if ($chequeAmount > 0) {
 
             //cheque pay amount calculate and insert cheque tabile(start)
@@ -807,6 +813,12 @@ class Sales extends BaseController
             print '<div class="alert alert-warning alert-dismissible" role="alert">Warning: You have no available product.<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
         }
 
+    }
+
+    public function customerBalance(){
+        $customerId = $this->request->getPost('customer_id');
+        $balance = get_data_by_id('balance', 'customers', 'customer_id', $customerId);
+        return $balance;
     }
 
 

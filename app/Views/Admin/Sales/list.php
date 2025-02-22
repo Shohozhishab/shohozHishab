@@ -42,21 +42,29 @@
                             <tr>
                                 <th>No</th>
                                 <th>Date</th>
+                                <th>Customer</th>
                                 <th>Invoice Id</th>
                                 <th>Total Amount</th>
                                 <th>Total Due</th>
+                                <th>Profit</th>
                                 <th>Action</th>
                             </tr>
                             </thead>
                             <tbody>
                             <?php $i = 1;
-                            foreach ($sales as $sales) { ?>
+                                foreach ($sales as $sales) {
+                                $cus_id = get_data_by_id('customer_id','invoice','invoice_id',$sales->invoice_id);
+                                $cusName = !empty($cus_id)?get_data_by_id('customer_name','customers','customer_id',$cus_id):get_data_by_id('customer_name','invoice','invoice_id',$sales->invoice_id);
+                                $profit = get_data_by_id('profit','invoice','invoice_id',$sales->invoice_id);
+                            ?>
                                 <tr>
                                     <td><?php echo $i++ ?></td>
                                     <td><?php echo invoiceDateFormat($sales->createdDtm) ?></td>
+                                    <td><?php echo $cusName ?></td>
                                     <td><?php echo $sales->invoice_id ?></td>
                                     <td><?php echo showWithCurrencySymbol(get_data_by_id('amount','invoice','invoice_id',$sales->invoice_id)) ?></td>
                                     <td><?php echo showWithCurrencySymbol(get_data_by_id('due','invoice','invoice_id',$sales->invoice_id))?></td>
+                                    <td><?php echo showWithCurrencySymbol($profit) ?></td>
                                     <td>
 
                                         <a href="javascript:void(0)"
