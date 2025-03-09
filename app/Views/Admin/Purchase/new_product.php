@@ -26,6 +26,7 @@
                                 <div class="box">
                                     <div class="box-header">
                                         <h3 class="box-title">Purchase Product Add</h3>
+                                        <p style="float: right;">Supplier: <?= $supplier->name;?>. Balance: <?= showWithCurrencySymbol($supplier->balance);?></p>
                                     </div>
                                     <div class="box-body ">
                                         <input type="hidden" class="form-control" name="purchase_id"
