@@ -815,5 +815,11 @@ class Sales extends BaseController
 
     }
 
+    public function customerBalance(){
+        $customerId = $this->request->getPost('customer_id');
+        $balance = get_data_by_id('balance', 'customers', 'customer_id', $customerId);
+        return $balance;
+    }
+
 
 }
