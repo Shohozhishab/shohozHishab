@@ -1,3 +1,7 @@
-/debugbar
-/logs
-/session
+/debugbar/*
+/logs/*
+/session/*
+/uploads/*
+/cache/*
+!cache/index.html
+!uploads/index.html
