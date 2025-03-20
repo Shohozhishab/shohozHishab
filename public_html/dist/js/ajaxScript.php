@@ -1910,6 +1910,7 @@ function calculateDueAndShowBtn() {
             }
           });
           $(".input").val("");
+          $("#subCat").val("");
           $("#custData").html("");
           $("#suppData").html("");
           $("#lonProvData").html("");
