@@ -185,6 +185,8 @@ class Purchase extends BaseController
                     $this->cart->destroy();
                 }
             }
+            $table = DB()->table('suppliers');
+            $data['supplier'] = $table->where('supplier_id',$this->session->supplierId)->get()->getRow();
 
             $data['supplierId'] = $this->session->supplierId;
             $data['purchaseId'] = $this->session->purchaseId;

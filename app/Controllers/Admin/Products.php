@@ -224,6 +224,121 @@ class Products extends BaseController
         echo view('Admin/Products/barcode', $data);
         echo view('Admin/footer');
     }
+    public function add_existing_product(){
+        $isLoggedIn = $this->session->isLoggedIn;
+        $role_id = $this->session->role;
+        if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
+            return redirect()->to(site_url('Admin/login'));
+        } else {
+            $shopId = $this->session->shopId;
+            $productTable = DB()->table('products');
+            $data['products_data'] = $productTable->where('sch_id', $shopId)->where('deleted IS NULL')->get()->getResult();
+
+            $data['menu'] = view('Admin/menu_stock');
+            // All Permissions
+            //$perm = array('create','read','update','delete','mod_access');
+            $perm = $this->permission->module_permission_list($role_id, $this->module_name);
+            foreach ($perm as $key => $val) {
+                $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
+            }
+            echo view('Admin/header');
+            echo view('Admin/sidebar');
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
+                echo view('Admin/Products/add_product', $data);
+            } else {
+                echo view('no_permission');
+            }
+            echo view('Admin/footer');
+        }
+    }
+
+    public function add_action(){
+        $data['prod_cat_id'] = $this->request->getPost('sub_category');
+        $data['name'] = $this->request->getPost('name');
+        $data['unit'] = $this->request->getPost('unit');
+        $data['purchase_price'] = $this->request->getPost('price');
+        $data['selling_price'] = $this->request->getPost('selling_price');
+        $data['quantity'] = $this->request->getPost('qty');
+
+        $this->validation->setRules([
+            'prod_cat_id' => ['label' => 'Category', 'rules' => 'required'],
+            'name' => ['label' => 'name', 'rules' => 'required'],
+            'unit' => ['label' => 'unit', 'rules' => 'required'],
+            'purchase_price' => ['label' => 'price', 'rules' => 'required'],
+            'selling_price' => ['label' => 'salePrice', 'rules' => 'required'],
+            'quantity' => ['label' => 'qty', 'rules' => 'required|is_natural_no_zero'],
+        ]);
+
+        if ($this->validation->run($data) == FALSE) {
+            print '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . ' <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        } else {
+            DB()->transStart();
+                $shopId = $this->session->shopId;
+
+                //get default store
+                $storeTab = DB()->table('stores');
+                $store = $storeTab->where('sch_id', $shopId)->where('is_default', 1)->get()->getRow();
+
+                //insert product
+                $data['store_id'] = $store->store_id;
+                $data['sch_id'] = $shopId;
+                $data['createdBy'] = $this->session->userId;
+                $data['createdDtm'] = date('Y-m-d H:i:s');
+                $productTable = DB()->table('products');
+                $productTable->insert($data);
+
+                //total amount product
+                $totalAmountPro = $data['purchase_price'] * $data['quantity'];
+
+                //capital last balance
+                $oldCapital = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                $newCapital = $oldCapital - $totalAmountPro;
+
+                // capital ledger data insert
+                $cpitalLedData = array(
+                    'sch_id' => $shopId,
+                    'particulars' => 'New Existing Products Add Amount',
+                    'trangaction_type' => 'Cr.',
+                    'amount' => $totalAmountPro,
+                    'rest_balance' => $newCapital,
+                    'createdBy' => $this->session->userId,
+                    'createdDtm' => date('Y-m-d h:i:s')
+                );
+                $ledger_capitalTable = DB()->table('ledger_capital');
+                $ledger_capitalTable->insert($cpitalLedData);
+                // capital ledger data insert
+
+
+                //stock last balance
+                $oldStock = get_data_by_id('stockAmount', 'shops', 'sch_id', $shopId);
+                $newStock = $oldStock + $totalAmountPro;
+
+                //Stock ledger data insert
+                $stockLedgData = array(
+                    'sch_id' => $shopId,
+                    'trangaction_type' => 'Dr.',
+                    'particulars' => 'New Existing Products Add Amount',
+                    'amount' => $totalAmountPro,
+                    'rest_balance' => $newStock,
+                    'createdBy' => $this->session->userId,
+                    'createdDtm' => date('Y-m-d h:i:s')
+                );
+                $tabledger_stock = DB()->table('ledger_stock');
+                $tabledger_stock->insert($stockLedgData);
+                //Stock ledger data insert
+
+
+                //update capital and stock
+                $dataCapital['stockAmount'] = $newStock;
+                $dataCapital['capital'] = $newCapital;
+                $tableCapital = DB()->table('shops');
+                $tableCapital->where('sch_id', $shopId)->update($dataCapital);
+            DB()->transComplete();
+
+            print '<div class="alert alert-success alert-dismissible" role="alert"> Product added successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+        }
+    }
 
 
 }

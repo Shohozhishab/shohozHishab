@@ -763,7 +763,14 @@ function goBack() {
 <script type="text/javascript">
   //all script sales from calculation needed (start)
 
-
+      function validationDiscount(id){
+          var input =  $('#'+id);
+          if (input.val() == '' ){
+              input.val(0);
+          }else{
+              input.val(Number(input.val()));
+          }
+      }
 
       //single product sale discount calculet(start)
       function prodcalculate() {
@@ -808,6 +815,13 @@ function goBack() {
               $("#grandtotallast").val(totalprice.toFixed(2));
               $("#vatTotallast").val(totalprice.toFixed(2));
               $("#saleDiscshow").val(total.toFixed(2));
+          }else{
+              totalprice = +$("#totalamount").val() + total;
+              $("#grandtotal").val(totalprice.toFixed(2));
+              $("#grandtotaldue").val(totalprice.toFixed(2));
+              $("#grandtotallast").val(totalprice.toFixed(2));
+              $("#vatTotallast").val(totalprice.toFixed(2));
+              $("#saleDiscshow").val(total.toFixed(2));
           }
       }
       $(document).on( 'input', '.saleDisc', function(){ calculateTotalDiscount(); } );
@@ -819,6 +833,12 @@ function goBack() {
           if ($("#vat").val()) {
               total = (+$("#vat").val() * +$("#vatTotallast").val()) / 100;
               grandtotalaftervat = +$("#vatTotallast").val() + total;
+              $("#grandtotal").val(grandtotalaftervat.toFixed(2));
+              $("#grandtotaldue").val(grandtotalaftervat.toFixed(2));
+              $("#grandtotallast").val(grandtotalaftervat.toFixed(2));
+              $("#vatAmount").val(total.toFixed(2));
+          }else{
+              grandtotalaftervat = +$("#vatTotallast").val() - total;
               $("#grandtotal").val(grandtotalaftervat.toFixed(2));
               $("#grandtotaldue").val(grandtotalaftervat.toFixed(2));
               $("#grandtotallast").val(grandtotalaftervat.toFixed(2));
@@ -895,6 +915,21 @@ function goBack() {
       $(document).on( 'input', '.chequeAmount', function(){ totalPay(); } );
 
       //sale pay amount calculet (end)
+
+  function customerBalanceShow(id){
+      $.ajax({
+          type: "POST",
+          url: "<?php echo site_url('Admin/Sales/customerBalance') ?>",
+          data: {customer_id:id},
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success: function(data){
+              $("#loading-image").hide();
+              $('#balance').html('Balance: ৳ '+ data +'/-');
+          }
+      });
+  }
 
     //all script sales from calculation needed (end)
 </script>
@@ -1875,6 +1910,7 @@ function calculateDueAndShowBtn() {
             }
           });
           $(".input").val("");
+          $("#subCat").val("");
           $("#custData").html("");
           $("#suppData").html("");
           $("#lonProvData").html("");

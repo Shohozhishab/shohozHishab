@@ -2,3 +2,5 @@
 /error.log
 /.idea
 /vendor
+.env
+composer.lock
