@@ -47,9 +47,13 @@ class Balance_report_ajax extends BaseController
             //total bank amount calculet(start)
             $bankCash = 0;
             $bankTab = DB()->table('bank');
-            $bankCashsearc = $bankTab->where('sch_id', $shopId)->get()->getRow();
+            $bankCashsearc = $bankTab->where('sch_id', $shopId)->get()->getResult();
             if (!empty($bankCashsearc)) {
-                $bankCash = $bankCashsearc->balance;
+                foreach ($bankCashsearc as $resultBank) {
+                    if ($resultBank->balance > 0) {
+                        $bankCash += $resultBank->balance;
+                    }
+                }
             }
 
             //total bank amount calculet(end)
@@ -57,9 +61,13 @@ class Balance_report_ajax extends BaseController
             //total customer balance calculet (start)
             $customerCash = 0;
             $customersTab = DB()->table('customers');
-            $customerCashsearch = $customersTab->where('sch_id', $shopId)->get()->getRow();
+            $customerCashsearch = $customersTab->where('sch_id', $shopId)->get()->getResult();
             if (!empty($customerCashsearch)) {
-                $customerCash = $customerCashsearch->balance;
+                foreach ($customerCashsearch as $resultCus) {
+                    if ($resultCus->balance > 0) {
+                        $customerCash += $resultCus->balance;
+                    }
+                }
             }
             //total customer balance calculet (end)
 
@@ -79,9 +87,9 @@ class Balance_report_ajax extends BaseController
             //total invoice profite calculet (start)
             $invoiceCash = 0;
             $invoiceTab = DB()->table('invoice');
-            $invoiceCashsearch = $invoiceTab->where('sch_id', $shopId)->get()->getRow();
-            if (!empty($invoiceCashsearch)) {
-                $invoiceCash = $invoiceCashsearch->profit;
+            $invoiceCashsearch = $invoiceTab->where('sch_id', $shopId)->get()->getResult();
+            foreach ($invoiceCashsearch as $row) {
+                $invoiceCash += $row->profit;
             }
 
             $productsTab = DB()->table('products');
@@ -96,9 +104,9 @@ class Balance_report_ajax extends BaseController
             //total other sale amount calculet (start)
             $otherSaleCash = 0;
             $ledger_other_salesTab = DB()->table('ledger_other_sales');
-            $otherSaleCashSear = $ledger_other_salesTab->where('sch_id', $shopId)->get()->getRow();
-            if (!empty($otherSaleCashSear)) {
-                $otherSaleCash = $otherSaleCashSear->amount;
+            $otherSaleCashSear = $ledger_other_salesTab->where('sch_id', $shopId)->get()->getResult();
+            foreach ($otherSaleCashSear as $row) {
+                $otherSaleCash += $row->amount;
             }
             //total other sale amount calculet (end)
 
@@ -112,9 +120,9 @@ class Balance_report_ajax extends BaseController
             //total employee Balance (start)
             $employeeBalan = 0;
             $employeeTab = DB()->table('employee');
-            $employeeBalanSear = $employeeTab->where('sch_id', $shopId)->get()->getRow();
-            if (!empty($employeeBalanSear)) {
-                $employeeBalan = $employeeBalanSear->balance;
+            $employeeBalanSear = $employeeTab->where('sch_id', $shopId)->get()->getResult();
+            foreach ($employeeBalanSear as $result) {
+                $employeeBalan += $result->balance;
             }
             //total employee Balance (end)
 

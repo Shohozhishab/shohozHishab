@@ -346,12 +346,12 @@ function goBack() {
  function changepaymenttype(Id)
  {
     if (Id == 2) {
-      var view = '<div class="form-group"><label for="payment_type">Payment Type </label><select class="form-control" onchange="checkBank(this.value)" name="payment_type" required><option value="" >Please Select</option><option value="1"  >Bank</option><option value="3"  >Chaque</option><option value="2" >Cash</option></select></div>'
+      var view = '<div class="form-group"><label for="payment_type">Payment Type </label><select class="form-control" onchange="checkBank(this.value)" name="payment_type" required><option value="" >Please Select</option><option value="1"  >Bank</option><option value="3"  >Chaque</option><option value="2" selected>Cash</option></select></div>'
         $("#paymentloPo").html(view).show();
         $("#paymentCus").html(view).show();
         $("#paymentsup").html(view).show();
     }else{
-      view ='<div class="form-group" ><label for="payment_type">Payment Type </label><select class="form-control" onchange="checkBank(this.value)" name="payment_type" required><option value="" >Please Select</option><option value="1"  >Chaque/Bank</option><option value="2" >Cash</option></select></div>';
+      view ='<div class="form-group" ><label for="payment_type">Payment Type </label><select class="form-control" onchange="checkBank(this.value)" name="payment_type" required><option value="" >Please Select</option><option value="1"  >Chaque/Bank</option><option value="2" selected >Cash</option></select></div>';
 
       $("#paymentloPo").html(view).show();
       $("#paymentCus").html(view).show();
@@ -1982,6 +1982,7 @@ function calculateDueAndShowBtn() {
 
       if ((customer_name_validation == true) && (phone_validation == true) &&(cus_type_validation == true) ){
           $('#geniusform').submit();
+          $('#customerform').submit();
       }
   }
 
@@ -2222,7 +2223,10 @@ function calculateDueAndShowBtn() {
       }
 
       if ((name_validation == true) && (phone_validation == true)){
+          $('#name').parent().find('.error').html('<div style="color:green;" id="mesWrong">success</div>');
+          $('#phone').parent().find('.error').html('<div style="color:green;" id="mesWrong">success</div>');
           $('#geniusform').submit();
+          $('#supplierform').submit();
       }
   }
 
@@ -2923,6 +2927,133 @@ function opening_status(url){
           $('#mess').html('');
       }
   }
+
+  $(document).on('submit','#supplierform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      var supplierform = $(this);
+
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          dataType : 'json',
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $("#message").hide();
+              $('#message2').html(data.message);
+              if(data.success == true){
+                  $('#supplierform')[0].reset();
+                  $('#supData').html(data.htmlData);
+                  $('#supplier_id').html(data.htmlData);
+                  $('#modal-default').modal('hide');
+              }
+          }
+      });
+
+  });
+
+  $(document).on('submit','#customerform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      var customerform = $(this);
+
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          dataType : 'json',
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $("#message").hide();
+              $('#cusmessage2').html(data.message);
+
+              if(data.success == true){
+                  $('#customerform')[0].reset();
+                  $('#cusData').html(data.htmlData);
+                  $('#modal-customer').modal('hide');
+              }
+          }
+      });
+
+  });
+
+  function accountHeadValidat() {
+      var name = $('#nameAcc').val();
+      var mobile = $('#phoneAcc').val();
+
+      if (required(name) == false){
+          $('#nameAcc').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(numericOrStringCheck(name) == false){
+          $('#nameAcc').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric not allow!</div>');
+      }else if (lengthValidation(name) == false){
+          $('#nameAcc').parent().find('.error').html('<div style="color:red;" id="mesWrong">maximum length of 32 characters</div>');
+      }else{
+          $('#nameAcc').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var name_validation = true;
+      }
+
+      if (required(mobile) == false){
+          $('#phoneAcc').parent().find('.error').html('<div style="color:red;" id="mesWrong">This field cannot be empty</div>');
+      }else if(notNumericCheck(mobile) == false){
+          $('#phoneAcc').parent().find('.error').html('<div style="color:red;" id="mesWrong">Only numeric allow!</div>');
+      }else{
+          $('#phoneAcc').parent().find('.error').html('<div style="color:green;" id="mesWrong">Success</div>');
+          var phone_validation = true;
+      }
+
+      if ((name_validation == true) && (phone_validation == true)){
+          $('#accountform').submit();
+      }
+  }
+
+  $(document).on('submit','#accountform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      var accountform = $(this);
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          dataType : 'json',
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $("#message").hide();
+              $('#messageAcc').html(data.message);
+
+              if(data.success == true){
+                  $('#accountform')[0].reset();
+                  $('#loanData').html(data.htmlData);
+                  $('#modal-account').modal('hide');
+              }
+          }
+      });
+
+  });
 
 </script>
 

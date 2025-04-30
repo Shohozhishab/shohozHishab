@@ -63,14 +63,11 @@
                                                     <form id="geniusform" action="<?php echo $action; ?>" method="post">
                                                         <div class="form-group">
                                                             <label for="int">Customer </label>
-                                                            <select class="form-control select2 select2-hidden-accessible input"
-                                                                    onchange="custoTranDet(this.value)"
-                                                                    style=" width: 100%;" tabindex="-1"
-                                                                    aria-hidden="true" name="customer_id" required>
-                                                                <option selected="selected" value="">Please Select
-                                                                </option>
+                                                            <select class="form-control select2 select2-hidden-accessible input" id="cusData" onchange="custoTranDet(this.value)" style=" width: 100%;" tabindex="-1" aria-hidden="true" name="customer_id" required>
+                                                                <option value="">Please Select </option>
                                                                 <?php echo getAllListInOptionWithStatus('', 'customer_id', 'customer_name', 'customers','customer_name'); ?>
                                                             </select>
+                                                            <a href="javascript:void(0)" type="button" data-toggle="modal" data-target="#modal-customer">Create new</a>
                                                         </div>
                                                         <div class="form-group">
                                                             <label for="particulars">Particulars </label>
@@ -98,7 +95,7 @@
                                                                 <option value="">Please Select</option>
                                                                 <option value="1">Bank</option>
                                                                 <option value="3">Chaque</option>
-                                                                <option value="2">Cash</option>
+                                                                <option value="2" selected>Cash</option>
                                                             </select>
                                                         </div>
                                                         <!-- <span id="databank"></span> -->
@@ -148,7 +145,7 @@
                                                                 </option>
                                                                 <?php echo getAllListInOptionWithStatus('', 'supplier_id', 'name', 'suppliers','name'); ?>
                                                             </select>
-
+                                                            <a href="javascript:void(0)" type="button" data-toggle="modal" data-target="#modal-default">Create new</a>
                                                         </div>
                                                         <div class="form-group">
                                                             <label for="particulars">Particulars </label>
@@ -177,7 +174,7 @@
                                                                 <option value="">Please Select</option>
                                                                 <option value="1">Bank</option>
                                                                 <option value="3">Chaque</option>
-                                                                <option value="2">Cash</option>
+                                                                <option value="2" selected>Cash</option>
                                                             </select>
                                                         </div>
                                                         <div class="form-group form-check">
@@ -212,19 +209,16 @@
                                         <div class="box-body">
                                             <div class="row">
                                                 <div class="col-md-4">
-                                                    <form id="geniusform" action="<?php echo $actionLoanPro; ?>"
-                                                          method="post">
+                                                    <form id="geniusform" action="<?php echo $actionLoanPro; ?>"  method="post">
                                                         <div class="form-group">
                                                             <label for="int">Account
                                                                 Head</label>
-                                                            <select class="form-control select2 select2-hidden-accessible input"
-                                                                    onchange="lonProvTransView(this.value)"
-                                                                    style=" width: 100%;" tabindex="-1"
-                                                                    aria-hidden="true" name="loan_pro_id" required>
+                                                            <select class="form-control select2 select2-hidden-accessible input" onchange="lonProvTransView(this.value)" style=" width: 100%;" tabindex="-1" id="loanData"  aria-hidden="true" name="loan_pro_id" required>
                                                                 <option selected="selected" value="">Please Select
                                                                 </option>
                                                                 <?php echo getAllListInOptionWithStatus('', 'loan_pro_id', 'name', 'loan_provider','name'); ?>
                                                             </select>
+                                                            <a href="javascript:void(0)" type="button" data-toggle="modal" data-target="#modal-account">Create new</a>
                                                         </div>
                                                         <div class="form-group">
                                                             <label for="particulars">Particulars </label>
@@ -251,7 +245,7 @@
                                                                     required>
                                                                 <option value="">Please Select</option>
                                                                 <option value="1">Chaque/Bank</option>
-                                                                <option value="2">Cash</option>
+                                                                <option value="2" selected>Cash</option>
                                                             </select>
                                                         </div>
 
@@ -365,7 +359,7 @@
                                                                     name="payment_type">
                                                                 <option value="">Please Select</option>
                                                                 <option value="1">Chaque/Bank</option>
-                                                                <option value="2">Cash</option>
+                                                                <option value="2" selected>Cash</option>
                                                             </select>
                                                         </div>
 
@@ -465,7 +459,7 @@
                                                                     name="payment_type">
                                                                 <option value="">Please Select</option>
                                                                 <option value="1">Chaque/Bank</option>
-                                                                <option value="2">Cash</option>
+                                                                <option value="2" selected>Cash</option>
                                                             </select>
                                                         </div>
 
@@ -528,7 +522,7 @@
                                                                     required>
                                                                 <option value="">Please Select</option>
                                                                 <option value="1">Chaque/Bank</option>
-                                                                <option value="2">Cash</option>
+                                                                <option value="2" selected>Cash</option>
                                                             </select>
                                                         </div>
 
@@ -569,3 +563,109 @@
     </section>
     <!-- /.content -->
 </div>
+
+<!--customer modal-->
+<div class="modal fade" id="modal-customer">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">New Customer Add</h4>
+            </div>
+            <form id="customerform" action="<?= base_url('Admin/Customers/create_action_ajax');?>" method="post">
+                <div class="modal-body">
+                    <div id="cusmessage2"></div>
+                    <div class="form-group">
+                        <label for="varchar">Customer Name </label>
+                        <input type="text" class="form-control" name="customer_name" id="customer_name" placeholder="Customer Name" required />
+                        <div class="error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="int">Mobile </label>
+                        <input type="number" class="form-control" name="mobile" id="mobile" placeholder="Mobile"  required/>
+                        <div class="error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="int">Customer Type</label>
+                        <select class="form-control" name="cus_type_id" id="cus_type_id" required>
+                            <?php echo getAllListInOption('','cus_type_id','type_name','customer_type'); ?>
+                        </select>
+                        <div class="error"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="customerValidat()" >Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--customer modal-->
+
+<!--supplier modal-->
+<div class="modal fade" id="modal-default">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">New Suppliers Add</h4>
+            </div>
+            <form id="supplierform" action="<?= base_url('Admin/Suppliers/create_action_ajax');?>" method="post">
+                <div class="modal-body">
+                    <div id="message2"></div>
+                    <div class="form-group">
+                        <label for="varchar">Name </label>
+                        <input type="text" class="form-control" name="name" id="name" placeholder="Name" required />
+                        <div class="error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="int">Phone </label>
+                        <input type="number" class="form-control" name="phone" id="phone" placeholder="Phone" required/>
+                        <div class="error"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="suppliersValidat()" >Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--supplier modal-->
+
+<!--account head modal-->
+<div class="modal fade" id="modal-account">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">New Account Head Add</h4>
+            </div>
+            <form id="accountform" action="<?= base_url('Admin/Loan_provider/create_action_ajax');?>" method="post">
+                <div class="modal-body">
+                    <div id="messageAcc"></div>
+                    <div class="form-group">
+                        <label for="varchar">Name</label>
+                        <input type="text" class="form-control" name="nameAcc" id="nameAcc" placeholder="Name" required/>
+                        <div class="error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="int">Phone</label>
+                        <input type="number" class="form-control" name="phoneAcc" id="phoneAcc" placeholder="Phone" required />
+                        <div class="error"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="accountHeadValidat()" >Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--account head modal-->
