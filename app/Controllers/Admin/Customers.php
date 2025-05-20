@@ -496,5 +496,52 @@ class Customers extends BaseController
         }
     }
 
+    /**
+     * @description This method store customer
+     * @return void
+     * @throws \ReflectionException
+     */
+    public function create_action_ajax()
+    {
+        $shopId = $this->session->shopId;
+        $userId = $this->session->userId;
+
+        $mobile = $this->request->getPost('mobile');
+        $is_unique = is_unique('customers', 'mobile', $mobile);
+        if ($is_unique == true) {
+            $data['mobile'] = $this->request->getPost('mobile');
+            $data['customer_name'] = $this->request->getPost('customer_name');
+            $data['cus_type_id'] = $this->request->getPost('cus_type_id');
+            $data['sch_id'] = $shopId;
+            $data['createdBy'] = $userId;
+            $data['createdDtm'] = date('Y-m-d h:i:s');
+
+            $this->validation->setRules([
+                'mobile' => ['label' => 'Mobile', 'rules' => 'required|alpha_numeric|is_natural_no_zero|min_length[5]|max_length[12]'],
+                'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
+                'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
+            ]);
+            if ($this->validation->run($data) == FALSE) {
+                $datamess['message'] = '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            } else {
+                if ($this->customersModel->insert($data)) {
+                    $insertID = $this->customersModel->insertID;
+                    $datamess['htmlData'] = getAllListInOptionWithStatus($insertID, 'customer_id', 'customer_name', 'customers','customer_name');
+
+                    $datamess['success'] = true;
+                    $datamess['message'] = '<div class="alert alert-success alert-dismissible" role="alert"> Crate data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                } else {
+                    $datamess['message'] = '<div class="alert alert-danger alert-dismissible" role="alert"> something went wrong  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                }
+            }
+
+        } else {
+            $datamess['message'] = '<div class="alert alert-danger alert-dismissible" role="alert">This phone number is already in use<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+
+        return json_encode($datamess);
+
+    }
+
 
 }

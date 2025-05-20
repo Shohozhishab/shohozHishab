@@ -38,10 +38,11 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="int">Supplier</label>
-                                        <select class="form-control" name="supplier_id" required>
+                                        <select class="form-control" name="supplier_id" id="supData"  required>
                                             <option value="">Please select</option>
                                             <?php echo getAllListInOptionWithStatus('','supplier_id','name','suppliers','name'); ?>
                                         </select>
+                                        <a href="javascript:void(0)" type="button" data-toggle="modal" data-target="#modal-default">Create new</a>
                                     </div>
 
 
@@ -65,4 +66,35 @@
 
     </section>
     <!-- /.content -->
+</div>
+
+<div class="modal fade" id="modal-default">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">New Suppliers Add</h4>
+            </div>
+            <form id="supplierform" action="<?= base_url('Admin/Suppliers/create_action_ajax');?>" method="post">
+            <div class="modal-body">
+                <div id="message2"></div>
+                <div class="form-group">
+                    <label for="varchar">Name </label>
+                    <input type="text" class="form-control" name="name" id="name" placeholder="Name" required />
+                    <div class="error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="int">Phone </label>
+                    <input type="number" class="form-control" name="phone" id="phone" placeholder="Phone" required/>
+                    <div class="error"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="suppliersValidat()" >Save</button>
+            </div>
+            </form>
+        </div>
+    </div>
 </div>
