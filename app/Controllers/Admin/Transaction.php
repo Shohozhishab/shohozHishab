@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Libraries\Permission;
+use App\Libraries\TransactionLog;
 use CodeIgniter\HTTP\RedirectResponse;
 
 
@@ -14,6 +15,7 @@ class Transaction extends BaseController
     protected $validation;
     protected $session;
     protected $crop;
+    protected $transactionLog;
     private $module_name = 'Transaction';
 
     public function __construct()
@@ -22,6 +24,7 @@ class Transaction extends BaseController
         $this->validation = \Config\Services::validation();
         $this->session = \Config\Services::session();
         $this->crop = \Config\Services::image();
+        $this->transactionLog = new TransactionLog();
     }
 
     /**
@@ -205,6 +208,10 @@ class Transaction extends BaseController
                     $transId2 = DB()->insertID();
                     //insert Transaction in transaction table (end)
 
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('transaction',$transId2,$transId2,$amount);
+                    //insert log (end)
+
 
                     // transaction amount calculet to customer balance and update customer balance (start)
                     $dataCustBlan2 = array(
@@ -214,6 +221,10 @@ class Transaction extends BaseController
                     $customersTab = DB()->table('customers');
                     $customersTab->where('customer_id', $custId)->update($dataCustBlan2);
                     // transaction amount calculet to customer balance and update customer balance (end)
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('customers',$custId,$transId2,$amount);
+                    //insert log (end)
 
 
                     //insert transaction in ledger Transaction table (start)
@@ -230,7 +241,12 @@ class Transaction extends BaseController
                     );
                     $ledgerTab = DB()->table('ledger');
                     $ledgerTab->insert($cusLedgdata2);
+                    $ledg_id = DB()->insertID();
                     //insert transaction in ledger Transaction table (end)
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('ledger',$ledg_id,$transId2,$amount);
+                    //insert log (end)
 
                     //transaction payment amount payment cash or bank(start)
                     //Ledger Nagodan
@@ -251,6 +267,11 @@ class Transaction extends BaseController
                         );
                         $ledger_nagodanTab = DB()->table('ledger_nagodan');
                         $ledger_nagodanTab->insert($shopedata2);
+                        $ledg_nagodan_id = DB()->insertID();
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('ledger_nagodan',$ledg_nagodan_id,$transId2,$amount);
+                        //insert log (end)
 
                         //update shops balance
                         $shopeupdatedata2 = array(
@@ -260,6 +281,11 @@ class Transaction extends BaseController
                         $shopsTab = DB()->table('shops');
                         $shopsTab->where('sch_id', $shopId)->update($shopeupdatedata2);
                         //transaction cash payment calculet cash amount and update cash or create ledger (end)
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('shops',$shopId,$transId2,$amount);
+                        //insert log (end)
+
                     } else {
                         //transaction bank payment calculet bank amount and update bank or create ledger bank (start)
                         $bankId = $this->request->getPost('bank_id');
@@ -282,6 +308,11 @@ class Transaction extends BaseController
                         );
                         $ledger_bankTab = DB()->table('ledger_bank');
                         $ledger_bankTab->insert($lgBankData2);
+                        $ledgBank_id = DB()->insertID();
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('ledger_bank',$ledgBank_id,$transId2,$amount);
+                        //insert log (end)
 
                         //update bank balance
                         $bankData2 = array(
@@ -291,6 +322,17 @@ class Transaction extends BaseController
                         $bankTab = DB()->table('bank');
                         $bankTab->where('bank_id', $bankId)->update($bankData2);
                         //transaction bank payment calculet bank amount and update bank or create ledger bank (end)
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('bank',$bankId,$transId2,$amount);
+                        //insert log (end)
+
+                        //bank id update in transaction table
+                        $tranDataBank = array(
+                            'bank_id' => $bankId,
+                        );
+                        $tranBank = DB()->table('transaction');
+                        $tranBank->where('trans_id', $transId2)->update($tranDataBank);
                     }
                     //transaction payment amount payment cash or bank(end)
 
@@ -357,6 +399,10 @@ class Transaction extends BaseController
                         $transId = DB()->insertID();
                         //insert Transaction in transaction table (end)
 
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('transaction',$transId,$transId,$amount);
+                        //insert log (end)
+
 
                         // transaction amount calculet to customer balance and update customer balance (start)
                         $dataCustBlan = array(
@@ -366,6 +412,10 @@ class Transaction extends BaseController
                         $customersTable = DB()->table('customers');
                         $customersTable->where('customer_id', $custId)->update($dataCustBlan);
                         // transaction amount calculet to customer balance and update customer balance (end)
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('customers',$custId,$transId,$amount);
+                        //insert log (end)
 
 
                         //insert transaction in ledger Transaction table (start)
@@ -382,7 +432,12 @@ class Transaction extends BaseController
                         );
                         $ledgerTable = DB()->table('ledger');
                         $ledgerTable->insert($cusLedgdata);
+                        $ledg_id = DB()->insertID();
                         //insert transaction in ledger Transaction table (end)
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('ledger',$ledg_id,$transId,$amount);
+                        //insert log (end)
 
 
                         //transaction payment amount payment cash or bank(start)
@@ -400,6 +455,11 @@ class Transaction extends BaseController
                             );
                             $ledger_nagodanTable = DB()->table('ledger_nagodan');
                             $ledger_nagodanTable->insert($shopedata);
+                            $ledg_nagodan_id = DB()->insertID();
+
+                            //insert log (start)
+                            $this->transactionLog->insert_log_data('ledger_nagodan',$ledg_nagodan_id,$transId,$amount);
+                            //insert log (end)
 
                             //update shops balance
                             $shopeupdatedata = array(
@@ -409,6 +469,10 @@ class Transaction extends BaseController
                             $shopsTable = DB()->table('shops');
                             $shopsTable->where('sch_id', $shopId)->update($shopeupdatedata);
                             //transaction cash payment calculet cash amount and update cash or create ledger (end)
+
+                            //insert log (start)
+                            $this->transactionLog->insert_log_data('shops',$shopId,$transId,$amount);
+                            //insert log (end)
                         } else {
                             //transaction bank payment calculet bank amount and update bank or create ledger bank (start)
                             $lgBankData = array(
@@ -424,6 +488,11 @@ class Transaction extends BaseController
                             );
                             $ledger_bankTable = DB()->table('ledger_bank');
                             $ledger_bankTable->insert($lgBankData);
+                            $ledgBank_id = DB()->insertID();
+
+                            //insert log (start)
+                            $this->transactionLog->insert_log_data('ledger_bank',$ledgBank_id,$transId,$amount);
+                            //insert log (end)
 
                             //update bank balance
                             $bankData = array(
@@ -433,6 +502,17 @@ class Transaction extends BaseController
                             $bankTable = DB()->table('bank');
                             $bankTable->where('bank_id', $bankId)->update($bankData);
                             //transaction bank payment calculet bank amount and update bank or create ledger bank (end)
+
+                            //insert log (start)
+                            $this->transactionLog->insert_log_data('bank',$bankId,$transId,$amount);
+                            //insert log (end)
+
+                            //bank id update in transaction table
+                            $tranDataBank = array(
+                                'bank_id' => $bankId,
+                            );
+                            $tranBank = DB()->table('transaction');
+                            $tranBank->where('trans_id', $transId)->update($tranDataBank);
                         }
                         //transaction payment amount payment cash or bank(end)
 
@@ -573,6 +653,10 @@ class Transaction extends BaseController
                     $transactionTab->insert($transdata);
                     $ledgSupId = DB()->insertID();
 
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('transaction',$ledgSupId,$ledgSupId,$amount);
+                    //insert log (end)
+
 
                     //insert data
                     $data = array(
@@ -588,6 +672,11 @@ class Transaction extends BaseController
                     );
                     $ledger_suppliersTab = DB()->table('ledger_suppliers');
                     $ledger_suppliersTab->insert($data);
+                    $ledg_sup_id = DB()->insertID();
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('ledger_suppliers',$ledg_sup_id,$ledgSupId,$amount);
+                    //insert log (end)
 
                     //Suppliers Balance Update
                     $dataSuppBlan = array(
@@ -596,6 +685,11 @@ class Transaction extends BaseController
                     );
                     $suppliersTab = DB()->table('suppliers');
                     $suppliersTab->where('supplier_id', $supplierId)->update($dataSuppBlan);
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('suppliers',$supplierId,$ledgSupId,$amount);
+                    //insert log (end)
+
                     //admin transaction
                     if ($paymentType == 2) {
                         //shop balance update
@@ -605,6 +699,10 @@ class Transaction extends BaseController
                         );
                         $shopsTab = DB()->table('shops');
                         $shopsTab->where('sch_id', $shopId)->update($shopData);
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('shops',$shopId,$ledgSupId,$amount);
+                        //insert log (end)
 
                         //insert ledger_nagodan
                         $lgNagData = array(
@@ -619,6 +717,11 @@ class Transaction extends BaseController
                         );
                         $ledger_nagodanTab = DB()->table('ledger_nagodan');
                         $ledger_nagodanTab->insert($lgNagData);
+                        $ledg_nagodan_id = DB()->insertID();
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('ledger_nagodan',$ledg_nagodan_id,$ledgSupId,$amount);
+                        //insert log (end)
 
                     } else {
                         $bankData = array(
@@ -627,6 +730,10 @@ class Transaction extends BaseController
                         );
                         $bankTab = DB()->table('bank');
                         $bankTab->where('bank_id', $bankId)->update($bankData);
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('bank',$bankId,$ledgSupId,$amount);
+                        //insert log (end)
 
                         //insert ledger_bank
                         $lgBankData = array(
@@ -642,6 +749,18 @@ class Transaction extends BaseController
                         );
                         $ledger_bankTab = DB()->table('ledger_bank');
                         $ledger_bankTab->insert($lgBankData);
+                        $ledgBank_id = DB()->insertID();
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('ledger_bank',$ledgBank_id,$ledgSupId,$amount);
+                        //insert log (end)
+
+                        //bank id update in transaction table
+                        $tranDataBank = array(
+                            'bank_id' => $bankId,
+                        );
+                        $tranBank = DB()->table('transaction');
+                        $tranBank->where('trans_id', $ledgSupId)->update($tranDataBank);
 
                     }
                 } else {
@@ -680,6 +799,11 @@ class Transaction extends BaseController
                         $ledgSupId2 = DB()->insertID();
 
 
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('transaction',$ledgSupId2,$ledgSupId2,$amount);
+                        //insert log (end)
+
+
                         //insert data
                         $supplierBalance2 = get_data_by_id('balance', 'suppliers', 'supplier_id', $supplierId);
                         $restBalance2 = $supplierBalance2 - $amount;
@@ -696,6 +820,11 @@ class Transaction extends BaseController
                         );
                         $ledger_suppliersTab = DB()->table('ledger_suppliers');
                         $ledger_suppliersTab->insert($data2);
+                        $ledg_sup_id = DB()->insertID();
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('ledger_suppliers',$ledg_sup_id,$ledgSupId2,$amount);
+                        //insert log (end)
 
                         //Suppliers Balance Update(start)
                         $dataSuppBlan2 = array(
@@ -705,6 +834,10 @@ class Transaction extends BaseController
                         $suppliersTab = DB()->table('suppliers');
                         $suppliersTab->where('supplier_id', $supplierId)->update($dataSuppBlan2);
                         //Suppliers Balance Update(start)
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('suppliers',$supplierId,$ledgSupId2,$amount);
+                        //insert log (end)
 
                         //admin transaction
                         if ($paymentType == 2) {
@@ -717,6 +850,10 @@ class Transaction extends BaseController
                             );
                             $shopsTab = DB()->table('shops');
                             $shopsTab->where('sch_id', $shopId)->update($shopData2);
+
+                            //insert log (start)
+                            $this->transactionLog->insert_log_data('shops',$shopId,$ledgSupId2,$amount);
+                            //insert log (end)
 
                             //insert ledger_nagodan
                             $lgNagData2 = array(
@@ -731,6 +868,11 @@ class Transaction extends BaseController
                             );
                             $ledger_nagodanTab = DB()->table('ledger_nagodan');
                             $ledger_nagodanTab->insert($lgNagData2);
+                            $ledg_nagodan_id = DB()->insertID();
+
+                            //insert log (start)
+                            $this->transactionLog->insert_log_data('ledger_nagodan',$ledg_nagodan_id,$ledgSupId2,$amount);
+                            //insert log (end)
 
                         } else {
                             if ($bankId) {
@@ -744,6 +886,10 @@ class Transaction extends BaseController
                             );
                             $bankTab = DB()->table('bank');
                             $bankTab->where('bank_id', $bankId)->update($bankData2);
+
+                            //insert log (start)
+                            $this->transactionLog->insert_log_data('bank',$bankId,$ledgSupId2,$amount);
+                            //insert log (end)
 
                             //insert ledger_bank
                             $lgBankData2 = array(
@@ -759,6 +905,19 @@ class Transaction extends BaseController
                             );
                             $ledger_bankTab = DB()->table('ledger_bank');
                             $ledger_bankTab->insert($lgBankData2);
+                            $ledgBank_id = DB()->insertID();
+
+                            //insert log (start)
+                            $this->transactionLog->insert_log_data('ledger_bank',$ledgBank_id,$ledgSupId2,$amount);
+                            //insert log (end)
+
+
+                            //bank id update in transaction table
+                            $tranDataBank = array(
+                                'bank_id' => $bankId,
+                            );
+                            $tranBank = DB()->table('transaction');
+                            $tranBank->where('trans_id', $ledgSupId2)->update($tranDataBank);
 
                         }
 
@@ -943,6 +1102,9 @@ class Transaction extends BaseController
                     $transaction->insert($transdata);
                     $transId = DB()->insertID();
 
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('transaction',$transId,$transId,$amount);
+                    //insert log (end)
 
                     //insert data
                     $data = array(
@@ -958,6 +1120,11 @@ class Transaction extends BaseController
                     );
                     $ledger_loanTab = DB()->table('ledger_loan');
                     $ledger_loanTab->insert($data);
+                    $ledg_loan_id = DB()->insertID();
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('ledger_loan',$ledg_loan_id,$transId,$amount);
+                    //insert log (end)
 
                     //loan_provider Balance Update
                     $dataLonProBlan = array(
@@ -966,6 +1133,10 @@ class Transaction extends BaseController
                     );
                     $loan_providerTab = DB()->table('loan_provider');
                     $loan_providerTab->where('loan_pro_id', $loanProId)->update($dataLonProBlan);
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('loan_provider',$loanProId,$transId,$amount);
+                    //insert log (end)
 
                     //admin transaction
                     if ($paymentType == 2) {
@@ -976,6 +1147,10 @@ class Transaction extends BaseController
                         );
                         $shopsTab = DB()->table('shops');
                         $shopsTab->where('sch_id', $shopId)->update($shopData);
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('shops',$shopId,$transId,$amount);
+                        //insert log (end)
 
                         //insert ledger_nagodan
                         $lgNagData = array(
@@ -990,6 +1165,11 @@ class Transaction extends BaseController
                         );
                         $ledger_nagodanTab = DB()->table('ledger_nagodan');
                         $ledger_nagodanTab->insert($lgNagData);
+                        $ledg_nagodan_id = DB()->insertID();
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('ledger_nagodan',$ledg_nagodan_id,$transId,$amount);
+                        //insert log (end)
 
                     } else {
                         $bankData = array(
@@ -998,6 +1178,10 @@ class Transaction extends BaseController
                         );
                         $bankTab = DB()->table('bank');
                         $bankTab->where('bank_id', $bankId)->update($bankData);
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('bank',$bankId,$transId,$amount);
+                        //insert log (end)
 
                         //insert ledger_bank
                         $lgBankData = array(
@@ -1013,6 +1197,18 @@ class Transaction extends BaseController
                         );
                         $ledger_bankTab = DB()->table('ledger_bank');
                         $ledger_bankTab->insert($lgBankData);
+                        $ledgBank_id = DB()->insertID();
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('ledger_bank',$ledgBank_id,$transId,$amount);
+                        //insert log (end)
+
+                        //bank id update in transaction table
+                        $tranDataBank = array(
+                            'bank_id' => $bankId,
+                        );
+                        $tranBank = DB()->table('transaction');
+                        $tranBank->where('trans_id', $transId)->update($tranDataBank);
 
                     }
                     DB()->transComplete();
@@ -1045,6 +1241,10 @@ class Transaction extends BaseController
                     $transactionTab->insert($transdata);
                     $transId = DB()->insertID();
 
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('transaction',$transId,$transId,$amount);
+                    //insert log (end)
+
 
                     //insert data
                     $data = array(
@@ -1060,6 +1260,11 @@ class Transaction extends BaseController
                     );
                     $ledger_loanTab = DB()->table('ledger_loan');
                     $ledger_loanTab->insert($data);
+                    $ledg_loan_id = DB()->insertID();
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('ledger_loan',$ledg_loan_id,$transId,$amount);
+                    //insert log (end)
 
                     //loan_provider Balance Update
                     $dataLonProBlan = array(
@@ -1068,6 +1273,10 @@ class Transaction extends BaseController
                     );
                     $loan_providerTab = DB()->table('loan_provider');
                     $loan_providerTab->where('loan_pro_id', $loanProId)->update($dataLonProBlan);
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('loan_provider',$loanProId,$transId,$amount);
+                    //insert log (end)
 
                     //admin transaction
                     if ($paymentType == 2) {
@@ -1078,6 +1287,10 @@ class Transaction extends BaseController
                         );
                         $shopsTab = DB()->table('shops');
                         $shopsTab->where('sch_id', $shopId)->update($shopData);
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('shops',$shopId,$transId,$amount);
+                        //insert log (end)
 
                         //insert ledger_nagodan
                         $lgNagData = array(
@@ -1092,6 +1305,11 @@ class Transaction extends BaseController
                         );
                         $ledger_nagodanTab = DB()->table('ledger_nagodan');
                         $ledger_nagodanTab->insert($lgNagData);
+                        $ledg_nagodan_id = DB()->insertID();
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('ledger_nagodan',$ledg_nagodan_id,$transId,$amount);
+                        //insert log (end)
 
                     } else {
                         $bankData = array(
@@ -1100,6 +1318,10 @@ class Transaction extends BaseController
                         );
                         $bankTab = DB()->table('bank');
                         $bankTab->where('bank_id', $bankId)->update($bankData);
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('bank',$bankId,$transId,$amount);
+                        //insert log (end)
 
                         //insert ledger_bank
                         $lgBankData = array(
@@ -1115,6 +1337,18 @@ class Transaction extends BaseController
                         );
                         $ledger_bankTab = DB()->table('ledger_bank');
                         $ledger_bankTab->insert($lgBankData);
+                        $ledgBank_id = DB()->insertID();
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('ledger_bank',$ledgBank_id,$transId,$amount);
+                        //insert log (end)
+
+                        //bank id update in transaction table
+                        $tranDataBank = array(
+                            'bank_id' => $bankId,
+                        );
+                        $tranBank = DB()->table('transaction');
+                        $tranBank->where('trans_id', $transId)->update($tranDataBank);
 
                     }
                     DB()->transComplete();
@@ -1231,6 +1465,7 @@ class Transaction extends BaseController
                     'sch_id' => $shopId,
                     'title' => 'Withdraw',
                     'bank_id' => $bank_id,
+                    'bank_to_id' => $bank_id2,
                     'trangaction_type' => 'Cr.',
                     'amount' => $amount,
                     'createdBy' => $userId,
@@ -1239,6 +1474,10 @@ class Transaction extends BaseController
                 $transactionTab = DB()->table('transaction');
                 $transactionTab->insert($transdata);
                 $transaction = DB()->insertID();
+
+                //insert log (start)
+                $this->transactionLog->insert_log_data('transaction',$transaction,$transaction,$amount);
+                //insert log (end)
 
 
                 //bank balance update  (start)
@@ -1249,6 +1488,10 @@ class Transaction extends BaseController
                 $bankTab = DB()->table('bank');
                 $bankTab->where('bank_id', $bank_id)->update($firstBankData);
                 //bank balance update  (end)
+
+                //insert log (start)
+                $this->transactionLog->insert_log_data('bank',$bank_id,$transaction,$amount);
+                //insert log (end)
 
                 //Bank ledger create (start)
                 $firstLedgerData = array(
@@ -1264,7 +1507,12 @@ class Transaction extends BaseController
                 );
                 $ledger_bankTab = DB()->table('ledger_bank');
                 $ledger_bankTab->insert($firstLedgerData);
+                $ledgBank_id = DB()->insertID();
                 //Bank ledgher create (end)
+
+                //insert log (start)
+                $this->transactionLog->insert_log_data('ledger_bank',$ledgBank_id,$transaction,$amount);
+                //insert log (end)
 
 
                 //2Nd bank balance update (Start)
@@ -1278,6 +1526,10 @@ class Transaction extends BaseController
                 $bankTable = DB()->table('bank');
                 $bankTable->where('bank_id', $bank_id2)->update($lastBankData);
                 //2Nd bank balance update (Start)
+
+                //insert log (start)
+                $this->transactionLog->insert_log_data('bank',$bank_id2,$transaction,$amount);
+                //insert log (end)
 
                 //Bank ledger create (start)
                 $lastLedgerData = array(
@@ -1293,7 +1545,12 @@ class Transaction extends BaseController
                 );
                 $ledger_bankTable = DB()->table('ledger_bank');
                 $ledger_bankTable->insert($lastLedgerData);
+                $ledgBank_id = DB()->insertID();
                 //Bank ledgher create (end)
+
+                //insert log (start)
+                $this->transactionLog->insert_log_data('ledger_bank',$ledgBank_id,$transaction,$amount);
+                //insert log (end)
 
                 DB()->transComplete();
 
@@ -1434,6 +1691,7 @@ class Transaction extends BaseController
             $transdata = array(
                 'sch_id' => $shopId,
                 'title' => $this->request->getPost('particulars'),
+                'memo_number' => $this->request->getPost('memo_number'),
                 'trangaction_type' => 'Cr.',
                 'amount' => $amount,
                 'createdBy' => $userId,
@@ -1443,6 +1701,9 @@ class Transaction extends BaseController
             $transactionTab->insert($transdata);
             $ledgtranId = DB()->insertID();
 
+            //insert log (start)
+            $this->transactionLog->insert_log_data('transaction',$ledgtranId,$ledgtranId,$amount);
+            //insert log (end)
 
             $exData = array(
                 'expense' => $exRestbalance,
@@ -1450,6 +1711,10 @@ class Transaction extends BaseController
             );
             $shopsTab = DB()->table('shops');
             $shopsTab->where('sch_id', $shopId)->update($exData);
+
+            //insert log (start)
+            $this->transactionLog->insert_log_data('shops',$shopId,$ledgtranId,$amount);
+            //insert log (end)
 
 
             //insert data
@@ -1466,6 +1731,11 @@ class Transaction extends BaseController
             );
             $ledger_expenseTab = DB()->table('ledger_expense');
             $ledger_expenseTab->insert($data);
+            $ledg_exp_id = DB()->insertID();
+
+            //insert log (start)
+            $this->transactionLog->insert_log_data('ledger_expense',$ledg_exp_id,$ledgtranId,$amount);
+            //insert log (end)
 
             //admin transaction
             if ($paymentType == 2) {
@@ -1476,6 +1746,10 @@ class Transaction extends BaseController
                 );
                 $shopsTable = DB()->table('shops');
                 $shopsTable->where('sch_id', $shopId)->update($shopData);
+
+                //insert log (start)
+                $this->transactionLog->insert_log_data('shops',$shopId,$ledgtranId,$amount);
+                //insert log (end)
 
                 //insert ledger_nagodan
                 $lgNagData = array(
@@ -1490,6 +1764,11 @@ class Transaction extends BaseController
                 );
                 $ledger_nagodanTable = DB()->table('ledger_nagodan');
                 $ledger_nagodanTable->insert($lgNagData);
+                $ledg_nagodan_id = DB()->insertID();
+
+                //insert log (start)
+                $this->transactionLog->insert_log_data('ledger_nagodan',$ledg_nagodan_id,$ledgtranId,$amount);
+                //insert log (end)
 
             } else {
                 $bankData = array(
@@ -1498,6 +1777,10 @@ class Transaction extends BaseController
                 );
                 $bankTable = DB()->table('bank');
                 $bankTable->where('bank_id', $bankId)->update($bankData);
+
+                //insert log (start)
+                $this->transactionLog->insert_log_data('bank',$bankId,$ledgtranId,$amount);
+                //insert log (end)
 
                 //insert ledger_bank
                 $lgBankData = array(
@@ -1513,6 +1796,18 @@ class Transaction extends BaseController
                 );
                 $ledger_bankTable = DB()->table('ledger_bank');
                 $ledger_bankTable->insert($lgBankData);
+                $ledgBank_id = DB()->insertID();
+
+                //insert log (start)
+                $this->transactionLog->insert_log_data('ledger_bank',$ledgBank_id,$ledgtranId,$amount);
+                //insert log (end)
+
+                //bank id update in transaction table
+                $tranDataBank = array(
+                    'bank_id' => $bankId,
+                );
+                $tranBank = DB()->table('transaction');
+                $tranBank->where('trans_id', $ledgtranId)->update($tranDataBank);
 
             }
 
@@ -1563,6 +1858,10 @@ class Transaction extends BaseController
         $transactionTab->insert($transdata);
         $ledgtranId = DB()->insertID();
 
+        //insert log (start)
+        $this->transactionLog->insert_log_data('transaction',$ledgtranId,$ledgtranId,$amount);
+        //insert log (end)
+
 
         //insert data
         $data = array(
@@ -1576,6 +1875,11 @@ class Transaction extends BaseController
         );
         $ledger_other_salesTab = DB()->table('ledger_other_sales');
         $ledger_other_salesTab->insert($data);
+        $ledg_oth_sales_id = DB()->insertID();
+
+        //insert log (start)
+        $this->transactionLog->insert_log_data('ledger_other_sales',$ledg_oth_sales_id,$ledgtranId,$amount);
+        //insert log (end)
 
         //shop balance update
         $shopData = array(
@@ -1585,6 +1889,10 @@ class Transaction extends BaseController
         );
         $shopsTab = DB()->table('shops');
         $shopsTab->where('sch_id', $shopId)->update($shopData);
+
+        //insert log (start)
+        $this->transactionLog->insert_log_data('shops',$shopId,$ledgtranId,$amount);
+        //insert log (end)
 
         //insert ledger_nagodan
         $lgNagData = array(
@@ -1599,6 +1907,11 @@ class Transaction extends BaseController
         );
         $ledger_nagodanTab = DB()->table('ledger_nagodan');
         $ledger_nagodanTab->insert($lgNagData);
+        $ledg_nagodan_id = DB()->insertID();
+
+        //insert log (start)
+        $this->transactionLog->insert_log_data('ledger_nagodan',$ledg_nagodan_id,$ledgtranId,$amount);
+        //insert log (end)
 
 
         DB()->transComplete();
@@ -1670,6 +1983,10 @@ class Transaction extends BaseController
                 $transactionTab->insert($transdata);
                 $ledgSupId = DB()->insertID();
 
+                //insert log (start)
+                $this->transactionLog->insert_log_data('transaction',$ledgSupId,$ledgSupId,$amount);
+                //insert log (end)
+
 
                 //insert data
                 $data = array(
@@ -1685,6 +2002,11 @@ class Transaction extends BaseController
                 );
                 $ledger_employeeTab = DB()->table('ledger_employee');
                 $ledger_employeeTab->insert($data);
+                $ledg_emp_id = DB()->insertID();
+
+                //insert log (start)
+                $this->transactionLog->insert_log_data('ledger_employee',$ledg_emp_id,$ledgSupId,$amount);
+                //insert log (end)
 
                 //Suppliers Balance Update
                 $dataemployeeBlan = array(
@@ -1693,6 +2015,11 @@ class Transaction extends BaseController
                 );
                 $employeeTab = DB()->table('employee');
                 $employeeTab->where('employee_id', $this->request->getPost('employee_id'))->update($dataemployeeBlan);
+
+                //insert log (start)
+                $this->transactionLog->insert_log_data('employee',$this->request->getPost('employee_id'),$ledgSupId,$amount);
+                //insert log (end)
+
                 //admin transaction
                 if ($paymentType == 2) {
                     //shop balance update
@@ -1702,6 +2029,10 @@ class Transaction extends BaseController
                     );
                     $shopsTab = DB()->table('shops');
                     $shopsTab->where('sch_id', $shopId)->update($shopData);
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('shops',$shopId,$ledgSupId,$amount);
+                    //insert log (end)
 
                     //insert ledger_nagodan
                     $lgNagData = array(
@@ -1716,6 +2047,11 @@ class Transaction extends BaseController
                     );
                     $ledger_nagodanTab = DB()->table('ledger_nagodan');
                     $ledger_nagodanTab->insert($lgNagData);
+                    $ledg_nagodan_id = DB()->insertID();
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('ledger_nagodan',$ledg_nagodan_id,$ledgSupId,$amount);
+                    //insert log (end)
 
                 } else {
                     $bankData = array(
@@ -1724,6 +2060,11 @@ class Transaction extends BaseController
                     );
                     $bankTab = DB()->table('bank');
                     $bankTab->where('bank_id', $bankId)->update($bankData);
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('bank',$bankId,$ledgSupId,$amount);
+                    //insert log (end)
+
                     //insert ledger_bank
                     $lgBankData = array(
                         'sch_id' => $shopId,
@@ -1738,6 +2079,18 @@ class Transaction extends BaseController
                     );
                     $ledger_bankTab = DB()->table('ledger_bank');
                     $ledger_bankTab->insert($lgBankData);
+                    $ledgBank_id = DB()->insertID();
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('ledger_bank',$ledgBank_id,$ledgSupId,$amount);
+                    //insert log (end)
+
+                    //bank id update in transaction table
+                    $tranDataBank = array(
+                        'bank_id' => $bankId,
+                    );
+                    $tranBank = DB()->table('transaction');
+                    $tranBank->where('trans_id', $ledgSupId)->update($tranDataBank);
 
                 }
 
@@ -1840,6 +2193,10 @@ class Transaction extends BaseController
                     $transactionTab->insert($transdata);
                     $ledgSupId = DB()->insertID();
 
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('transaction',$ledgSupId,$ledgSupId,$amount);
+                    //insert log (end)
+
 
                     //insert data ledger_vat
                     $data = array(
@@ -1855,6 +2212,11 @@ class Transaction extends BaseController
                     );
                     $ledger_vatTab = DB()->table('ledger_vat');
                     $ledger_vatTab->insert($data);
+                    $ledg_vat_id = DB()->insertID();
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('ledger_vat',$ledg_vat_id,$ledgSupId,$amount);
+                    //insert log (end)
 
                     //vat register Balance Update
                     $datavatBlan = array(
@@ -1863,6 +2225,10 @@ class Transaction extends BaseController
                     );
                     $vat_registerTab = DB()->table('vat_register');
                     $vat_registerTab->where('vat_id', $this->request->getPost('vat_id'))->update($datavatBlan);
+
+                    //insert log (start)
+                    $this->transactionLog->insert_log_data('vat_register',$this->request->getPost('vat_id'),$ledgSupId,$amount);
+                    //insert log (end)
 
 
                     //admin transaction
@@ -1874,6 +2240,10 @@ class Transaction extends BaseController
                         );
                         $shopsTab = DB()->table('shops');
                         $shopsTab->where('sch_id', $shopId)->update($shopData);
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('shops',$shopId,$ledgSupId,$amount);
+                        //insert log (end)
 
                         //insert ledger_nagodan
                         $lgNagData = array(
@@ -1888,6 +2258,11 @@ class Transaction extends BaseController
                         );
                         $ledger_nagodanTab = DB()->table('ledger_nagodan');
                         $ledger_nagodanTab->insert($lgNagData);
+                        $ledg_nagodan_id = DB()->insertID();
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('ledger_nagodan',$ledg_nagodan_id,$ledgSupId,$amount);
+                        //insert log (end)
 
                     } else {
 
@@ -1897,6 +2272,10 @@ class Transaction extends BaseController
                         );
                         $bankTab = DB()->table('bank');
                         $bankTab->where('bank_id', $bankId)->update($bankData);
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('bank',$bankId,$ledgSupId,$amount);
+                        //insert log (end)
 
                         //insert ledger_bank
                         $lgBankData = array(
@@ -1912,6 +2291,18 @@ class Transaction extends BaseController
                         );
                         $ledger_bankTab = DB()->table('ledger_bank');
                         $ledger_bankTab->insert($lgBankData);
+                        $ledgBank_id = DB()->insertID();
+
+                        //insert log (start)
+                        $this->transactionLog->insert_log_data('ledger_bank',$ledgBank_id,$ledgSupId,$amount);
+                        //insert log (end)
+
+                        //bank id update in transaction table
+                        $tranDataBank = array(
+                            'bank_id' => $bankId,
+                        );
+                        $tranBank = DB()->table('transaction');
+                        $tranBank->where('trans_id', $ledgSupId)->update($tranDataBank);
 
                     }
 
@@ -2098,6 +2489,1826 @@ class Transaction extends BaseController
             echo view('Admin/footer');
         }
     }
+
+    /**
+     * @description This method Customer edit data view
+     * @return void
+     */
+    public function cusDataEdit(){
+        $tanId = $this->request->getPost('id');
+        $table = DB()->table('transaction');
+        $result = $table->where('trans_id',$tanId)->get()->getRow();
+        $name = get_data_by_id('customer_name','customers','customer_id',$result->customer_id);
+        $cr = ($result->trangaction_type == 'Cr.')?'selected':'';
+        $dr = ($result->trangaction_type == 'Dr.')?'selected':'';
+        $bank = ($result->bank_id != null)?'selected':'';
+        $cass = ($result->bank_id == null)?'selected':'';
+        $formUrl = base_url('Admin/Transaction/cusDataEditAction');
+        $clickFunc = "submitForm('cusUpdateform')";
+
+
+        $view = '';
+        $view .= '<form id="cusUpdateform" action="'. $formUrl .'" method="post">
+                        <div class="form-group">
+                            <label for="int">Customer </label>
+                            <select class="form-control " name="customer_id" required>
+                                <option value="'.$result->customer_id.'">'.$name.'</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="particulars">Particulars </label>
+                            <textarea class="form-control input" rows="3" name="particulars" id="particulars" placeholder="Particulars" required>'.$result->title.'</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="enum">Transaction
+                                Type</label>
+                            <select class="form-control input" name="transaction_type" id="transaction_type" required>
+                                <option value="">Please Select</option>
+                                <option value="1" '.$cr.'>খরচ (Cr.)</option>
+                                <option value="2" '.$dr.' >জমা (Dr.)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="paymentCus">
+                            <label for="payment_type">Payment
+                                Type </label>
+                            <select class="form-control input" name="payment_type" required>';
+                        if ($result->bank_id != null) {
+                            $view .='<option value = "1"> Bank</option>';
+                        }else {
+                            $view .='<option value = "2"> Cash</option>';
+                        }
+                     $view .= '</select>
+                        </div>
+                        <div class="form-group databank" id="chaque">
+                            <label for="int">Amount </label>
+                            <input type="hidden" name="trans_id" value="'.$tanId.'"  required/>
+                            <input type="number" step=any class="form-control input"
+                                   name="amount" oninput="minusValueCheck(this.value,this)" id="amount" value="'.$result->amount.'" placeholder="Amount"
+                                   required/>
+                        </div>';
+                $view .= '</div>
+                    <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary geniusSubmit-btn"  >Save changes</button>';
+
+                $view .='</form>';
+
+        print $view;
+
+    }
+
+    /**
+     * @description This method Customer edit action
+     * @return void
+     */
+    public function cusDataEditAction(){
+        $tanId = $this->request->getPost('trans_id');
+        $particulars = $this->request->getPost('particulars');
+        $transaction_type = $this->request->getPost('transaction_type');
+        $amount = $this->request->getPost('amount');
+        $paymentType = $this->request->getPost('payment_type');
+
+        $table = DB()->table('transaction');
+        $transaction = $table->where('trans_id',$tanId)->get()->getRow();
+
+        if ($paymentType == 1) {
+            $availableBalance = checkBankBalance($transaction->bank_id, $amount);
+        }
+        if ($paymentType == 2) {
+            $availableBalance = checkNagadBalance($amount);
+        }
+        //customer needed data
+        $customerInfo = $this->transactionLog->get_table_name_by_row('customers',$tanId);
+        $custBalance = get_data_by_id('balance', 'customers', 'customer_id', $transaction->customer_id);
+
+        //customer ledger needed data
+        $cusledgerInfo = $this->transactionLog->get_table_name_by_row('ledger',$tanId);
+        $ledgBal = get_data_by_id('rest_balance','ledger','ledg_id',$cusledgerInfo->id);
+
+
+        if ($transaction_type == 2) {
+            $custRestBalan = ($custBalance - $customerInfo->amount) + $amount;
+            $restbalLedger = ($ledgBal - $cusledgerInfo->amount) + $amount;
+            $paymentTransactionType = 'cr';
+        } else {
+            $custRestBalan = ($custBalance +$customerInfo->amount) - $amount;
+            $restbalLedger = $ledgBal - ($cusledgerInfo->amount - $amount);
+            $paymentTransactionType = 'dr';
+        }
+
+        if ($availableBalance == true) {
+            DB()->transStart();
+            //insert Transaction in transaction table (start)
+            $transdata = array(
+                'title' => $particulars,
+                'amount' => $amount,
+            );
+            $transactionTab = DB()->table('transaction');
+            $transactionTab->where('trans_id',$tanId)->update($transdata);
+            //transaction edit log data insert
+            $this->transactionLog->transaction_edit_log_data_insert('transaction','',$tanId,$this->session->userId,$transaction->amount,$amount);
+            //insert Transaction in transaction table (end)
+
+            // transaction amount calculate to customer balance and update customer balance (start)
+            $dataCustBlan = array(
+                'balance' => $custRestBalan,
+            );
+            $customersTab = DB()->table('customers');
+            $customersTab->where('customer_id', $transaction->customer_id)->update($dataCustBlan);
+            // transaction amount calculate to customer balance and update customer balance (end)
+
+            //insert transaction in ledger Transaction table (start)
+            $cusLedgerData = array(
+                'particulars' => $particulars,
+                'amount' => $amount,
+                'rest_balance' => $restbalLedger,
+            );
+            $ledgerTab = DB()->table('ledger');
+            $ledgerTab->where('ledg_id',$cusledgerInfo->id)->update($cusLedgerData);
+
+            //all customer ledger rest balance update
+            $this->customer_ledger_rest_balance_update($tanId,$transaction->customer_id,$amount);
+            //insert transaction in ledger Transaction table (end)
+
+            //transaction payment amount payment cash or bank(start)
+            if($paymentTransactionType == 'cr') {
+                $this->cr_payment_data_update($paymentType,$particulars,$tanId,$amount,$transaction->bank_id);
+            }else{
+                $this->dr_payment_data_update($paymentType,$particulars,$tanId,$amount,$transaction->bank_id);
+            }
+            //transaction payment amount payment cash or bank(end)
+
+            //transaction log all amount update
+            $this->transactionLog->transaction_log_all_amount_update($tanId,$amount);
+            //transaction log all amount update
+            DB()->transComplete();
+
+            print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully update <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        } else {
+            print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+
+    }
+
+    /**
+     * @description This method CR payment data update
+     * @param int $paymentType
+     * @param string $particulars
+     * @param int $tanId
+     * @param float $amount
+     * @param int $bank_id
+     * @return void
+     */
+    private function cr_payment_data_update($paymentType,$particulars,$tanId,$amount,$bank_id){
+        if ($paymentType == 2) {
+            //transaction cash payment calculate cash amount and update cash or create ledger (start)
+            $shopLedInfo = $this->transactionLog->get_table_name_by_row('ledger_nagodan',$tanId);
+            $shopLedBal = get_data_by_id('rest_balance','ledger_nagodan','ledg_nagodan_id',$shopLedInfo->id);
+            $restShopLedgBal = $shopLedBal - ($shopLedInfo->amount - $amount);
+            $shopedata = array(
+                'particulars' => $particulars,
+                'amount' => $amount,
+                'rest_balance' => $restShopLedgBal,
+            );
+            $ledger_nagodanTab = DB()->table('ledger_nagodan');
+            $ledger_nagodanTab->where('ledg_nagodan_id',$shopLedInfo->id)->update($shopedata);
+
+            //shop all ledger rest balance update
+            $this->shop_ledger_rest_balance_update($tanId,$amount);
+            //shop all ledger rest balance update
+
+
+            //update shops balance
+            $shopLedInfo = $this->transactionLog->get_table_name_by_row('shops',$tanId);
+            $shopsBalance = get_data_by_id('cash', 'shops', 'sch_id', $this->session->shopId);
+            $shopRestBalan = ($shopsBalance + $shopLedInfo->amount) - $amount;
+            $shopeupdatedata = array(
+                'cash' => $shopRestBalan,
+            );
+            $shopsTab = DB()->table('shops');
+            $shopsTab->where('sch_id', $this->session->shopId)->update($shopeupdatedata);
+            //transaction cash payment calculate cash amount and update cash or create ledger (end)
+
+        } else {
+            //bank amount and update bank or create ledger bank (start)
+            $bankLedgInfo = $this->transactionLog->get_table_name_by_row('ledger_bank',$tanId);
+            $bankLedBal = get_data_by_id('rest_balance','ledger_bank','ledgBank_id',$bankLedgInfo->id);
+            $restbankLedgBal = $bankLedBal - ($bankLedgInfo->amount - $amount);
+            $lgBankData = array(
+                'particulars' => $particulars,
+                'amount' => $amount,
+                'rest_balance' => $restbankLedgBal,
+            );
+            $ledger_bankTab = DB()->table('ledger_bank');
+            $ledger_bankTab->where('ledgBank_id',$bankLedgInfo->id)->update($lgBankData);
+
+            //all bank ledger rest balance update
+            $this->bank_ledger_rest_balance_update($tanId,$bank_id,$amount);
+            //all bank ledger rest balance update
+
+            //update bank balance
+            $bankInfo = $this->transactionLog->get_table_name_by_row('bank',$tanId);
+            $bankCash = get_data_by_id('balance', 'bank', 'bank_id', $bank_id);
+            $bankRestBalan = ($bankCash + $bankInfo->amount) - $amount;
+            $bankData2 = array(
+                'balance' => $bankRestBalan,
+            );
+            $bankTab = DB()->table('bank');
+            $bankTab->where('bank_id', $bank_id)->update($bankData2);
+            //transaction bank payment calculate bank amount and update bank or create ledger bank (end)
+        }
+    }
+
+    /**
+     * @description This method DR payment data update
+     * @param int $paymentType
+     * @param string $particulars
+     * @param int $tanId
+     * @param float $amount
+     * @param int $bank_id
+     * @return void
+     */
+    private function dr_payment_data_update($paymentType,$particulars,$tanId,$amount,$bank_id){
+        if ($paymentType == 2) {
+            $shopLedInfo = $this->transactionLog->get_table_name_by_row('ledger_nagodan',$tanId);
+            $shopLedBal = get_data_by_id('rest_balance','ledger_nagodan','ledg_nagodan_id',$shopLedInfo->id);
+            $restShopLedgBal = ($shopLedBal - $shopLedInfo->amount) + $amount;
+
+            $shopedata = array(
+                'particulars' => $particulars,
+                'amount' => $amount,
+                'rest_balance' => $restShopLedgBal,
+            );
+            $ledger_nagodanTable = DB()->table('ledger_nagodan');
+            $ledger_nagodanTable->where('ledg_nagodan_id',$shopLedInfo->id)->update($shopedata);
+
+            //shop all ledger rest balance update
+            $this->shop_ledger_rest_balance_update($tanId,$amount);
+            //shop all ledger rest balance update
+
+
+            //update shops balance
+            $shopInfo = $this->transactionLog->get_table_name_by_row('shops',$tanId);
+            $shopsBalance = get_data_by_id('cash', 'shops', 'sch_id', $this->session->shopId);
+            $shopRestBalan = ($shopsBalance - $shopInfo->amount) + $amount;
+            $shopeupdatedata = array(
+                'cash' => $shopRestBalan,
+            );
+            $shopsTable = DB()->table('shops');
+            $shopsTable->where('sch_id', $this->session->shopId)->update($shopeupdatedata);
+            //transaction cash payment calculate cash amount and update cash or create ledger (end)
+
+        } else {
+            //transaction bank payment calculate bank amount and update bank or create ledger bank (start)
+            $bankLedgInfo = $this->transactionLog->get_table_name_by_row('ledger_bank',$tanId);
+            $bankLedBal = get_data_by_id('rest_balance','ledger_bank','ledgBank_id',$bankLedgInfo->id);
+            $restbankLedgBal = ($bankLedBal - $bankLedgInfo->amount) + $amount;
+            $lgBankData = array(
+                'particulars' => $particulars,
+                'amount' => $amount,
+                'rest_balance' => $restbankLedgBal,
+            );
+            $ledger_bankTable = DB()->table('ledger_bank');
+            $ledger_bankTable->where('ledgBank_id',$bankLedgInfo->id)->update($lgBankData);
+
+            //all bank ledger rest balance update
+            $this->bank_ledger_rest_balance_update($tanId,$bank_id,$amount);
+            //all bank ledger rest balance update
+
+            //update bank balance
+            $bankInfo = $this->transactionLog->get_table_name_by_row('bank',$tanId);
+            $bankCash = get_data_by_id('balance', 'bank', 'bank_id', $bank_id);
+            $bankRestBalan = ($bankCash - $bankInfo->amount) + $amount;
+
+            $bankData = array(
+                'balance' => $bankRestBalan,
+            );
+            $bankTable = DB()->table('bank');
+            $bankTable->where('bank_id', $bank_id)->update($bankData);
+        }
+    }
+
+    /**
+     * @description This method Customer ledger rest balance update
+     * @param int $transactionId
+     * @param int $customer_id
+     * @param float $amount
+     * @return void
+     */
+    private function customer_ledger_rest_balance_update($transactionId,$customer_id,$amount)
+    {
+        // Get the specific ledger log entry using a helper function that returns table data by transaction ID
+        $ledLog = $this->transactionLog->get_table_name_by_row('ledger', $transactionId);
+
+        // Get a reference to the 'ledger' table using the query builder
+        $ledgerTable = DB()->table('ledger');
+
+        // Query all ledger entries for the same customer where the ledger ID is greater than the current transaction's ID
+        $result = $ledgerTable->where('ledg_id >', $ledLog->id)->where('customer_id', $customer_id)->get()->getResult();
+
+        // Initialize an array to store updated ledger data
+        $arrayUpData = [];
+
+        foreach ($result as $val) {
+            if ($val->trangaction_type == 'Dr.') {
+                // For Debit transactions, calculate new balance by:
+                // Adding back the original transaction amount (undoing its effect)
+                // Then subtracting the new amount to reflect the update
+                $data['ledg_id']  = $val->ledg_id;
+                $data['rest_balance'] = ($val->rest_balance + $ledLog->amount) - $amount;
+                array_push($arrayUpData, $data);
+            } else {
+                // For Credit transactions, calculate new balance by:
+                // Subtracting the original amount (undoing its effect)
+                // Then adding the new amount to reflect the update
+                $data['ledg_id']  = $val->ledg_id;
+                $data['rest_balance'] = $val->rest_balance - ($ledLog->amount - $amount);
+                array_push($arrayUpData, $data);
+            }
+
+        }
+        if (!empty($arrayUpData)) {
+            $table = DB()->table('ledger');
+            $table->updateBatch($arrayUpData, 'ledg_id');
+        }
+//        return $arrayUpData;
+    }
+
+    /**
+     * @description This method shop ledger rest balance update
+     * @param int $transactionId
+     * @param float $amount
+     * @return void
+     */
+    private function shop_ledger_rest_balance_update($transactionId,$amount){
+        // Get information about a specific transaction row from the 'ledger_nagodan' table.
+        $shopInfo = $this->transactionLog->get_table_name_by_row('ledger_nagodan', $transactionId);
+
+        // Prepare a query builder for the 'ledger_nagodan' table.
+        $tableShop = DB()->table('ledger_nagodan');
+
+        // Get all transactions where the ID is greater than the current transaction's ID  and they belong to the same shop (session shop ID).
+        $arrayLedData = $tableShop->where('ledg_nagodan_id >', $shopInfo->id)->where('sch_id', $this->session->shopId)->get()->getResult();
+
+        $arrayUpData = [];
+
+        // Loop through the retrieved ledger data to update their rest_balance
+        foreach ($arrayLedData as $val) {
+            if ($val->trangaction_type == 'Dr.') {
+                // For 'Dr.' (debit) transactions, subtract the original amount and add the new amount
+                $data['ledg_nagodan_id']  = $val->ledg_nagodan_id;
+                $data['rest_balance'] = ($val->rest_balance - $shopInfo->amount) + $amount;
+                array_push($arrayUpData, $data);
+            } else {
+                // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount
+                $data['ledg_nagodan_id']  = $val->ledg_nagodan_id;
+                $data['rest_balance'] = $val->rest_balance - ($shopInfo->amount - $amount);
+                array_push($arrayUpData, $data);
+            }
+
+        }
+        if (!empty($arrayUpData)) {
+            $table = DB()->table('ledger_nagodan');
+            $table->updateBatch($arrayUpData, 'ledg_nagodan_id');
+        }
+//        return $arrayUpData;
+    }
+
+    /**
+     * @description This method bank ledger rest balance update
+     * @param int $transactionId
+     * @param int $bank_id
+     * @param float $amount
+     * @return void
+     */
+    private function bank_ledger_rest_balance_update($transactionId,$bank_id,$amount)
+    {
+
+        $ledLog = $this->transactionLog->get_table_name_by_row('ledger_bank', $transactionId);
+
+
+        $ledgerTable = DB()->table('ledger_bank');
+        $result = $ledgerTable->where('ledgBank_id >', $ledLog->id)->where('bank_id', $bank_id)->get()->getResult();
+
+        $arrayUpData = [];
+
+        foreach ($result as $val) {
+            if ($val->trangaction_type == 'Dr.') {
+                $data['ledgBank_id'] = $val->ledgBank_id;
+                $data['rest_balance'] = ($val->rest_balance + $ledLog->amount) - $amount;
+                array_push($arrayUpData, $data);
+            } else {
+                $data['ledgBank_id'] = $val->ledgBank_id;
+                $data['rest_balance'] = $val->rest_balance - ($ledLog->amount - $amount);
+                array_push($arrayUpData, $data);
+            }
+
+        }
+        if (!empty($arrayUpData)) {
+            $table = DB()->table('ledger_bank');
+            $table->updateBatch($arrayUpData, 'ledgBank_id');
+        }
+//        return $arrayUpData;
+    }
+
+    /**
+     * @description This method bank ledger rest balance update found transfer
+     * @param int $bank_id
+     * @param float $amount
+     * @param int $ledgBank_id
+     * @return void
+     */
+    private function bank_ledger_rest_balance_update_fund($bank_id,$amount,$ledgBank_id,$preAmount)
+    {
+
+        $ledgerTable = DB()->table('ledger_bank');
+        $result = $ledgerTable->where('ledgBank_id >', $ledgBank_id)->where('bank_id', $bank_id)->get()->getResult();
+
+        $arrayUpData = [];
+
+        foreach ($result as $val) {
+            if ($val->trangaction_type == 'Dr.') {
+                $data['ledgBank_id'] = $val->ledgBank_id;
+                $data['rest_balance'] = ($val->rest_balance + $preAmount) - $amount;
+                array_push($arrayUpData, $data);
+            } else {
+                $data['ledgBank_id'] = $val->ledgBank_id;
+                $data['rest_balance'] = $val->rest_balance - ($preAmount - $amount);
+                array_push($arrayUpData, $data);
+            }
+
+        }
+        if (!empty($arrayUpData)) {
+            $table = DB()->table('ledger_bank');
+            $table->updateBatch($arrayUpData, 'ledgBank_id');
+        }
+//        return $arrayUpData;
+    }
+
+    /**
+     * @description This method supplier data edit view
+     * @return void
+     */
+    public function supplierDataEdit(){
+        $tanId = $this->request->getPost('id');
+        $table = DB()->table('transaction');
+        $result = $table->where('trans_id',$tanId)->get()->getRow();
+        $name = get_data_by_id('name','suppliers','supplier_id',$result->supplier_id);
+        $cr = ($result->trangaction_type == 'Cr.')?'selected':'';
+        $dr = ($result->trangaction_type == 'Dr.')?'selected':'';
+        $formUrl = base_url('Admin/Transaction/supplierDataEditAction');
+
+        $view = '';
+        $view .= '<form id="suppUpdateform" action="'. $formUrl .'" method="post">
+                        <div class="form-group">
+                            <label for="int">Supplier </label>
+                            <select class="form-control " name="supplier_id" required>
+                                <option value="'.$result->supplier_id.'">'.$name.'</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="particulars">Particulars </label>
+                            <textarea class="form-control input" rows="3" name="particulars" id="particulars" placeholder="Particulars" required>'.$result->title.'</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="enum">Transaction
+                                Type</label>
+                            <select class="form-control input" name="transaction_type" id="transaction_type" required>
+                                <option value="">Please Select</option>
+                                <option value="1" '.$cr.'>খরচ (Cr.)</option>
+                                <option value="2" '.$dr.' >জমা (Dr.)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="paymentCus">
+                            <label for="payment_type">Payment
+                                Type </label>
+                            <select class="form-control input" name="payment_type" required>';
+        if ($result->bank_id != null) {
+            $view .='<option value = "1"> Bank</option>';
+        }else {
+            $view .='<option value = "2"> Cash</option>';
+        }
+        $view .= '</select>
+                        </div>
+                        <div class="form-group databank" id="chaque">
+                            <label for="int">Amount </label>
+                            <input type="hidden" name="trans_id" value="'.$tanId.'"  required/>
+                            <input type="number" step=any class="form-control input"
+                                   name="amount" oninput="minusValueCheck(this.value,this)" id="amount" value="'.$result->amount.'" placeholder="Amount"
+                                   required/>
+                        </div>';
+        $view .= '</div>
+                    <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary geniusSubmit-btn"  >Save changes</button>';
+
+        $view .='</form>';
+
+        print $view;
+    }
+
+    /**
+     * @description This method supplier data edit action
+     * @return void
+     */
+    public function supplierDataEditAction(){
+        $tanId = $this->request->getPost('trans_id');
+        $particulars = $this->request->getPost('particulars');
+        $transaction_type = $this->request->getPost('transaction_type');
+        $amount = $this->request->getPost('amount');
+        $paymentType = $this->request->getPost('payment_type');
+
+        $table = DB()->table('transaction');
+        $transaction = $table->where('trans_id',$tanId)->get()->getRow();
+
+        if ($paymentType == 1) {
+            $availableBalance = checkBankBalance($transaction->bank_id, $amount);
+        }
+        if ($paymentType == 2) {
+            $availableBalance = checkNagadBalance($amount);
+        }
+
+        $supplierLedgerInfo = $this->transactionLog->get_table_name_by_row('ledger_suppliers',$tanId);
+        $ledgBal = get_data_by_id('rest_balance','ledger_suppliers','supplier_id',$supplierLedgerInfo->id);
+
+        $supplierInfo = $this->transactionLog->get_table_name_by_row('suppliers',$tanId);
+        $suppBalance = get_data_by_id('balance', 'suppliers', 'supplier_id', $transaction->supplier_id);
+
+        if($transaction_type == 1) {
+            $restbalLedger = ($ledgBal - $supplierLedgerInfo->amount) + $amount;
+            $supRestBalan = ($suppBalance - $supplierInfo->amount) + $amount;
+            $paymentTransactionType == 'cr';
+        }else {
+            $restbalLedger = $ledgBal - ($supplierLedgerInfo->amount - $amount);
+            $supRestBalan = ($suppBalance + $supplierInfo->amount) - $amount;
+            $paymentTransactionType == 'dr';
+        }
+
+        if ($availableBalance == true) {
+            DB()->transStart();
+            //insert Transaction table
+            $transdata = array(
+                'title' => $particulars,
+                'amount' => $amount,
+            );
+            $transactionTab = DB()->table('transaction');
+            $transactionTab->where('trans_id',$tanId)->update($transdata);
+
+            //transaction edit log data insert
+            $this->transactionLog->transaction_edit_log_data_insert('transaction','',$tanId,$this->session->userId,$transaction->amount,$amount);
+            //insert Transaction in transaction table (end)
+
+            //insert data
+            $data = array(
+                'particulars' => $particulars,
+                'amount' => $amount,
+                'rest_balance' => $restbalLedger,
+            );
+            $ledger_suppliersTab = DB()->table('ledger_suppliers');
+            $ledger_suppliersTab->where('supplier_id',$supplierLedgerInfo->id)->update($data);
+
+            //all ledger rest balance update
+            $this->supplier_ledger_rest_balance_update($tanId,$transaction->supplier_id,$amount);
+            //insert transaction in ledger Transaction table (end)
+
+            //Suppliers Balance Update
+            $dataSuppBlan = array(
+                'balance' => $supRestBalan,
+            );
+            $suppliersTab = DB()->table('suppliers');
+            $suppliersTab->where('supplier_id', $transaction->supplier_id)->update($dataSuppBlan);
+
+            //transaction payment amount payment cash or bank(start)
+            if($paymentTransactionType == 'cr') {
+                $this->cr_payment_data_update($paymentType,$particulars,$tanId,$amount,$transaction->bank_id);
+            }else{
+                $this->dr_payment_data_update($paymentType,$particulars,$tanId,$amount,$transaction->bank_id);
+            }
+            //transaction payment amount payment cash or bank(end)
+
+            //transaction log all amount update
+            $this->transactionLog->transaction_log_all_amount_update($tanId,$amount);
+            //transaction log all amount update
+            DB()->transComplete();
+            print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully Update<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        } else {
+
+            print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+
+    }
+
+    /**
+     * @description This method supplier ledger rest balance update
+     * @param int $transactionId
+     * @param int $supplier_id
+     * @param float $amount
+     * @return void
+     */
+    private function supplier_ledger_rest_balance_update($transactionId,$supplier_id,$amount)
+    {
+        // Get the specific ledger_suppliers log entry using a helper function that returns table data by transaction ID
+        $ledLog = $this->transactionLog->get_table_name_by_row('ledger_suppliers', $transactionId);
+
+        // Get a reference to the 'ledger_suppliers' table using the query builder
+        $ledgerTable = DB()->table('ledger_suppliers');
+
+        // Query all ledger_suppliers entries for the same customer where the ledger ID is greater than the current transaction's ID
+        $result = $ledgerTable->where('ledg_sup_id >', $ledLog->id)->where('supplier_id', $supplier_id)->get()->getResult();
+
+        // Initialize an array to store updated ledger data
+        $arrayUpData = [];
+
+        foreach ($result as $val) {
+            if ($val->trangaction_type == 'Dr.') {
+                // For Debit transactions, calculate new balance by:
+                // Adding back the original transaction amount (undoing its effect)
+                // Then subtracting the new amount to reflect the update
+                $data['ledg_sup_id']  = $val->ledg_sup_id;
+                $data['rest_balance'] = ($val->rest_balance + $ledLog->amount) - $amount;
+                array_push($arrayUpData, $data);
+            } else {
+                // For Credit transactions, calculate new balance by:
+                // Subtracting the original amount (undoing its effect)
+                // Then adding the new amount to reflect the update
+                $data['ledg_sup_id']  = $val->ledg_sup_id;
+                $data['rest_balance'] = $val->rest_balance - ($ledLog->amount - $amount);
+                array_push($arrayUpData, $data);
+            }
+
+        }
+        if (!empty($arrayUpData)) {
+            $table = DB()->table('ledger_suppliers');
+            $table->updateBatch($arrayUpData, 'ledg_sup_id');
+        }
+//        return $arrayUpData;
+    }
+
+    /**
+     * @description This method account data edit view
+     * @return void
+     */
+    public function accountDataEdit(){
+        $tanId = $this->request->getPost('id');
+        $table = DB()->table('transaction');
+        $result = $table->where('trans_id',$tanId)->get()->getRow();
+        $name = get_data_by_id('name','loan_provider','loan_pro_id',$result->loan_pro_id);
+        $cr = ($result->trangaction_type == 'Cr.')?'selected':'';
+        $dr = ($result->trangaction_type == 'Dr.')?'selected':'';
+        $formUrl = base_url('Admin/Transaction/accountDataEditAction');
+
+
+        $view = '';
+        $view .= '<form id="accountUpdateform" action="'. $formUrl .'" method="post">
+                        <div class="form-group">
+                            <label for="int">Account Head </label>
+                            <select class="form-control " name="loan_pro_id" required>
+                                <option value="'.$result->loan_pro_id.'">'.$name.'</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="particulars">Particulars </label>
+                            <textarea class="form-control input" rows="3" name="particulars" id="particulars" placeholder="Particulars" required>'.$result->title.'</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="enum">Transaction
+                                Type</label>
+                            <select class="form-control input" name="transaction_type" id="transaction_type" required>
+                                <option value="">Please Select</option>
+                                <option value="1" '.$cr.'>খরচ (Cr.)</option>
+                                <option value="2" '.$dr.' >জমা (Dr.)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="paymentCus">
+                            <label for="payment_type">Payment
+                                Type </label>
+                            <select class="form-control input" name="payment_type" required>';
+        if ($result->bank_id != null) {
+            $view .='<option value = "1"> Bank</option>';
+        }else {
+            $view .='<option value = "2"> Cash</option>';
+        }
+        $view .= '</select>
+                        </div>
+                        <div class="form-group databank" id="chaque">
+                            <label for="int">Amount </label>
+                            <input type="hidden" name="trans_id" value="'.$tanId.'"  required/>
+                            <input type="number" step=any class="form-control input"
+                                   name="amount" oninput="minusValueCheck(this.value,this)" id="amount" value="'.$result->amount.'" placeholder="Amount"
+                                   required/>
+                        </div>';
+        $view .= '</div>
+                    <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary geniusSubmit-btn"  >Save changes</button>';
+
+        $view .='</form>';
+
+        print $view;
+    }
+
+    /**
+     * @description This method account data edit action
+     * @return void
+     */
+    public function accountDataEditAction(){
+        $tanId = $this->request->getPost('trans_id');
+        $particulars = $this->request->getPost('particulars');
+        $transaction_type = $this->request->getPost('transaction_type');
+        $amount = $this->request->getPost('amount');
+        $paymentType = $this->request->getPost('payment_type');
+
+        $table = DB()->table('transaction');
+        $transaction = $table->where('trans_id',$tanId)->get()->getRow();
+
+        if ($paymentType == 1) {
+            $availableBalance = checkBankBalance($transaction->bank_id, $amount);
+        }
+        if ($paymentType == 2) {
+            $availableBalance = checkNagadBalance($amount);
+        }
+
+        $accoLedgerInfo = $this->transactionLog->get_table_name_by_row('ledger_loan',$tanId);
+        $ledgBal = get_data_by_id('rest_balance','ledger_loan','ledg_loan_id',$accoLedgerInfo->id);
+
+        $accountInfo = $this->transactionLog->get_table_name_by_row('loan_provider',$tanId);
+        $accountBalance = get_data_by_id('balance', 'loan_provider', 'loan_pro_id', $transaction->loan_pro_id);
+
+        if ($transaction_type == 1) {
+            $restbalLedger = ($ledgBal - $accoLedgerInfo->amount) + $amount;
+            $accountRestBalan = ($accountBalance - $accountInfo->amount) + $amount;
+            $paymentTransactionType == 'cr';
+        }else {
+            $restbalLedger = $ledgBal - ($accoLedgerInfo->amount - $amount);
+            $accountRestBalan = ($accountBalance + $accountInfo->amount) - $amount;
+            $paymentTransactionType == 'dr';
+        }
+
+        if ($availableBalance == true) {
+            DB()->transStart();
+
+            $transdata = array(
+                'title' => $particulars,
+                'amount' => $amount,
+            );
+            $transactionTab = DB()->table('transaction');
+            $transactionTab->where('trans_id',$tanId)->update($transdata);
+
+            //transaction edit log data insert
+            $this->transactionLog->transaction_edit_log_data_insert('transaction','',$tanId,$this->session->userId,$transaction->amount,$amount);
+            //insert Transaction in transaction table (end)
+
+            $data = array(
+                'particulars' => $particulars,
+                'amount' => $amount,
+                'rest_balance' => $restbalLedger,
+            );
+            $ledger_accTab = DB()->table('ledger_loan');
+            $ledger_accTab->where('ledg_loan_id',$accoLedgerInfo->id)->update($data);
+
+            //all ledger rest balance update
+            $this->account_ledger_rest_balance_update($tanId,$transaction->loan_pro_id,$amount);
+            //insert transaction in ledger Transaction table (end)
+
+            //Account Balance Update
+            $dataAccBlan = array(
+                'balance' => $accountRestBalan,
+            );
+            $accountTab = DB()->table('loan_provider');
+            $accountTab->where('loan_pro_id', $transaction->loan_pro_id)->update($dataAccBlan);
+
+            //transaction payment amount payment cash or bank(start)
+            if($paymentTransactionType == 'cr') {
+                $this->cr_payment_data_update($paymentType,$particulars,$tanId,$amount,$transaction->bank_id);
+            }else{
+                $this->dr_payment_data_update($paymentType,$particulars,$tanId,$amount,$transaction->bank_id);
+            }
+            //transaction payment amount payment cash or bank(end)
+
+            //transaction log all amount update
+            $this->transactionLog->transaction_log_all_amount_update($tanId,$amount);
+            //transaction log all amount update
+
+            DB()->transComplete();
+            print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successfully Update<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        } else {
+
+            print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+    }
+
+    /**
+     * @description This method account ledger rest balance update
+     * @param int $transactionId
+     * @param int $loan_pro_id
+     * @param float $amount
+     * @return void
+     */
+    private function account_ledger_rest_balance_update($transactionId,$loan_pro_id,$amount)
+    {
+        // Get the specific ledger_suppliers log entry using a helper function that returns table data by transaction ID
+        $ledLog = $this->transactionLog->get_table_name_by_row('ledger_loan', $transactionId);
+
+        // Get a reference to the 'ledger_suppliers' table using the query builder
+        $ledgerTable = DB()->table('ledger_loan');
+
+        // Query all ledger_suppliers entries for the same customer where the ledger ID is greater than the current transaction's ID
+        $result = $ledgerTable->where('ledg_loan_id >', $ledLog->id)->where('loan_pro_id', $loan_pro_id)->get()->getResult();
+
+        // Initialize an array to store updated ledger data
+        $arrayUpData = [];
+
+        foreach ($result as $val) {
+            if ($val->trangaction_type == 'Dr.') {
+                // For Debit transactions, calculate new balance by:
+                // Adding back the original transaction amount (undoing its effect)
+                // Then subtracting the new amount to reflect the update
+                $data['ledg_loan_id']  = $val->ledg_loan_id;
+                $data['rest_balance'] = ($val->rest_balance + $ledLog->amount) - $amount;
+                array_push($arrayUpData, $data);
+            } else {
+                // For Credit transactions, calculate new balance by:
+                // Subtracting the original amount (undoing its effect)
+                // Then adding the new amount to reflect the update
+                $data['ledg_loan_id']  = $val->ledg_loan_id;
+                $data['rest_balance'] = $val->rest_balance - ($ledLog->amount - $amount);
+                array_push($arrayUpData, $data);
+            }
+
+        }
+        if (!empty($arrayUpData)) {
+            $table = DB()->table('ledger_loan');
+            $table->updateBatch($arrayUpData, 'ledg_loan_id');
+        }
+//        return $arrayUpData;
+    }
+
+    /**
+     * @description This method fund data edit
+     * @return void
+     */
+    public function fundDataEdit(){
+
+        $tanId = $this->request->getPost('id');
+        $table = DB()->table('transaction');
+        $result = $table->where('trans_id',$tanId)->get()->getRow();
+        $name = get_data_by_id('name','bank','bank_id',$result->bank_id);
+        $name2 = get_data_by_id('name','bank','bank_id',$result->bank_to_id);
+        $formUrl = base_url('Admin/Transaction/fundDataEditAction');
+
+
+        $view = '';
+        $view .= '<form id="fundUpdateform" action="'. $formUrl .'" method="post">
+                        <div class="form-group">
+                            <label for="int">Bank</label>
+                            <select class="form-control input"  name="bank_id" id="bank_id" required>
+                                <option value="'.$result->bank_id.'">'.$name.'</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="int">To Bank</label>
+                            <select class="form-control input" name="bank_id2" required>
+                                <option value="'.$result->bank_to_id.'">'.$name2.'</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="particulars">Particulars </label>
+                            <textarea class="form-control input" rows="3" name="particulars" id="particulars" placeholder="Particulars" required>'.$result->title.'</textarea>
+                        </div>
+                        
+                        <div class="form-group databank" id="chaque">
+                            <label for="int">Amount </label>
+                            <input type="hidden" name="trans_id" value="'.$tanId.'"  required/>
+                            <input type="number" step=any class="form-control input"
+                                   name="amount" oninput="minusValueCheck(this.value,this)" id="amount" value="'.$result->amount.'" placeholder="Amount"
+                                   required/>
+                        </div>';
+        $view .= '</div>
+                    <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary geniusSubmit-btn"  >Save changes</button>';
+
+        $view .='</form>';
+
+        print $view;
+    }
+
+    /**
+     * @description This method fund data edit action
+     * @return void
+     */
+    public function fundDataEditAction(){
+        $tanId = $this->request->getPost('trans_id');
+        $particulars = $this->request->getPost('particulars');
+        $amount = $this->request->getPost('amount');
+
+        $table = DB()->table('transaction');
+        $transaction = $table->where('trans_id',$tanId)->get()->getRow();
+
+
+        $bankBalance = get_data_by_id('balance', 'bank', 'bank_id', $transaction->bank_id);
+
+        if ($bankBalance > $amount) {
+
+            DB()->transStart();
+
+            //insert Transaction table
+            $transdata = array(
+                'amount' => $amount,
+            );
+            $transactionTab = DB()->table('transaction');
+            $transactionTab->where('trans_id',$tanId)->update($transdata);
+
+            //transaction edit log data insert
+            $this->transactionLog->transaction_edit_log_data_insert('transaction','',$tanId,$this->session->userId,$transaction->amount,$amount);
+            //insert Transaction in transaction table (end)
+
+
+            //bank balance update  (start)
+            $bankInfo = $this->transactionLog->get_table_name_by_row('bank',$tanId);
+            $firstBankBalance = ($bankBalance + $bankInfo->amount) - $amount;
+            $firstBankData = array(
+                'balance' => $firstBankBalance,
+            );
+            $bankTab = DB()->table('bank');
+            $bankTab->where('bank_id', $transaction->bank_id)->update($firstBankData);
+            //bank balance update  (end)
+
+            //Bank ledger create (start)
+            $bankledgerInfo = $this->transactionLog->get_table_name_by_row('ledger_bank',$tanId);
+            $ledgBal = get_data_by_id('rest_balance','ledger_bank','ledgBank_id',$bankledgerInfo->id);
+            $restbalLedger = $ledgBal - ($bankledgerInfo->amount - $amount);
+            $firstLedgerData = array(
+                'amount' => $amount,
+                'rest_balance' => $restbalLedger,
+            );
+            $ledger_bankTab = DB()->table('ledger_bank');
+            $ledger_bankTab->where('ledgBank_id',$bankledgerInfo->id)->update($firstLedgerData);
+            //Bank ledgher create (end)
+
+            //all bank ledger reset balance update
+            $this->bank_ledger_rest_balance_update_fund($transaction->bank_id,$amount,$bankledgerInfo->id,$transaction->amount);
+            //all bank ledger reset balance update
+
+
+
+            //2Nd bank balance update (Start)
+            $tableB = DB()->table('transaction_log');
+            $res = $tableB->where('trans_id',$tanId)->where('table_name','bank')->get()->getLastRow();
+            $bankBalance2 = get_data_by_id('balance', 'bank', 'bank_id', $res->id);
+            $lastBankBalance = ($bankBalance2 - $res->amount) + $amount;
+
+            $lastBankData = array(
+                'balance' => $lastBankBalance,
+            );
+            $bankTable = DB()->table('bank');
+            $bankTable->where('bank_id', $res->id)->update($lastBankData);
+            //2Nd bank balance update (Start)
+
+
+            //Bank ledger create (start)
+            $tableLed = DB()->table('transaction_log');
+            $resLed = $tableLed->where('trans_id',$tanId)->where('table_name','ledger_bank')->get()->getLastRow();
+            $bankLedBalance2 = get_data_by_id('rest_balance', 'ledger_bank', 'ledgBank_id', $resLed->id);
+            $lastBankRestBalance = ($bankLedBalance2 - $resLed->amount) + $amount;
+            $lastLedgerData = array(
+                'particulars' => $particulars,
+                'amount' => $amount,
+                'rest_balance' => $lastBankRestBalance,
+            );
+            $ledger_bankTable = DB()->table('ledger_bank');
+            $ledger_bankTable->where('ledgBank_id',$resLed->id)->update($lastLedgerData);
+            //Bank ledgher create (end)
+            //all bank ledger reset balance update
+            $this->bank_ledger_rest_balance_update_fund($transaction->bank_to_id,$amount,$resLed->id,$transaction->amount);
+            //all bank ledger reset balance update
+
+            //update new balance transaction log
+            $this->transactionLog->transaction_log_all_amount_update($tanId,$amount);
+            //update new balance transaction log
+            DB()->transComplete();
+
+            print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+        } else {
+            print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+    }
+
+    /**
+     * @description This method expense data edit view
+     * @return void
+     */
+    public function expenseDataEdit(){
+
+
+        $tanId = $this->request->getPost('id');
+        $table = DB()->table('transaction');
+        $result = $table->where('trans_id',$tanId)->get()->getRow();
+        $formUrl = base_url('Admin/Transaction/expenseDataEditAction');
+
+        $view = '';
+        $view .= '<form id="expenseUpdateform" action="'. $formUrl .'" method="post">
+                        <div class="form-group">
+                            <label for="particulars">Memo Number </label>    
+                            <input type="text" class="form-control input" name="memo_number" value="'.$result->memo_number.'" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="particulars">Particulars </label>
+                            <textarea class="form-control input" rows="3" name="particulars" id="particulars" placeholder="Particulars" required>'.$result->title.'</textarea>
+                        </div>
+                        
+                        <div class="form-group" id="paymentCus">
+                            <label for="payment_type">Payment
+                                Type </label>
+                            <select class="form-control input" name="payment_type" required>';
+        if ($result->bank_id != null) {
+            $view .='<option value = "1"> Bank</option>';
+        }else {
+            $view .='<option value = "2"> Cash</option>';
+        }
+        $view .= '</select>
+                        </div>
+                        <div class="form-group databank" id="chaque">
+                            <label for="int">Amount </label>
+                            <input type="hidden" name="trans_id" value="'.$tanId.'"  required/>
+                            <input type="number" step=any class="form-control input"
+                                   name="amount" oninput="minusValueCheck(this.value,this)" id="amount" value="'.$result->amount.'" placeholder="Amount"
+                                   required/>
+                        </div>';
+        $view .= '</div>
+                    <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary geniusSubmit-btn"  >Save changes</button>';
+
+        $view .='</form>';
+
+        print $view;
+    }
+
+    /**
+     * @description This method expense data edit action
+     * @return void
+     */
+    public function expenseDataEditAction(){
+        $tanId = $this->request->getPost('trans_id');
+        $particulars = $this->request->getPost('particulars');
+        $amount = $this->request->getPost('amount');
+        $paymentType = $this->request->getPost('payment_type');
+        $memo_number = $this->request->getPost('memo_number');
+
+        $table = DB()->table('transaction');
+        $transaction = $table->where('trans_id',$tanId)->get()->getRow();
+
+        if ($paymentType == 1) {
+            $availableBalance = checkBankBalance($transaction->bank_id, $amount);
+        }
+        if ($paymentType == 2) {
+            $availableBalance = checkNagadBalance($amount);
+        }
+
+        if ($availableBalance == true) {
+            DB()->transStart();
+            //insert Transaction table
+            $transdata = array(
+                'title' => $particulars,
+                'memo_number' => $memo_number,
+                'amount' => $amount,
+            );
+            $transactionTab = DB()->table('transaction');
+            $transactionTab->where('trans_id',$tanId)->update($transdata);
+
+            //transaction edit log data insert
+            $this->transactionLog->transaction_edit_log_data_insert('transaction','',$tanId,$this->session->userId,$transaction->amount,$amount);
+            //insert Transaction in transaction table (end)
+
+            $shopExpInfo = $this->transactionLog->get_table_name_by_row('shops',$tanId);
+            $shopExpBal = get_data_by_id('expense','shops','sch_id',$this->session->userId);
+            $restShopExpBal = ($shopExpBal - $shopExpInfo->amount) + $amount;
+            $exData = array(
+                'expense' => $restShopExpBal,
+            );
+            $shopsTab = DB()->table('shops');
+            $shopsTab->where('sch_id',$this->session->userId)->update($exData);
+
+            //insert data
+            $expLedInfo = $this->transactionLog->get_table_name_by_row('ledger_expense',$tanId);
+            $expLedBal = get_data_by_id('rest_balance','ledger_expense','ledg_exp_id',$expLedInfo->id);
+            $restExpLedgBal = ($expLedBal - $expLedInfo->amount) + $amount;
+
+            $data = array(
+                'particulars' => $particulars,
+                'trangaction_type' => 'Dr.',
+                'amount' => $amount,
+                'rest_balance' => $restExpLedgBal,
+            );
+            $ledger_expenseTab = DB()->table('ledger_expense');
+            $ledger_expenseTab->where('ledg_exp_id',$expLedInfo->id)->update($data);
+
+            //shop all ledger rest balance update
+            $this->expense_ledger_rest_balance_update($tanId,$amount);
+            //shop all ledger rest balance update
+
+
+            //transaction payment amount payment cash or bank(start)
+            if ($paymentType == 2) {
+                //transaction cash payment calculate cash amount and update cash or create ledger (start)
+                $shopLedInfo = $this->transactionLog->get_table_name_by_row('ledger_nagodan',$tanId);
+                $shopLedBal = get_data_by_id('rest_balance','ledger_nagodan','ledg_nagodan_id',$shopLedInfo->id);
+                $restShopLedgBal = $shopLedBal - ($shopLedInfo->amount - $amount);
+                $shopedata = array(
+                    'particulars' => $particulars,
+                    'amount' => $amount,
+                    'rest_balance' => $restShopLedgBal,
+                );
+                $ledger_nagodanTab = DB()->table('ledger_nagodan');
+                $ledger_nagodanTab->where('ledg_nagodan_id',$shopLedInfo->id)->update($shopedata);
+
+                //shop all ledger rest balance update
+                $this->shop_ledger_rest_balance_update($tanId,$amount);
+                //shop all ledger rest balance update
+
+                //update shops balance
+                $shopLedInfo = $this->transactionLog->get_table_name_by_row('shops',$tanId);
+                $shopsBalance = get_data_by_id('cash', 'shops', 'sch_id', $this->session->shopId);
+                $shopRestBalan = ($shopsBalance + $shopLedInfo->amount) - $amount;
+                $shopeupdatedata = array(
+                    'cash' => $shopRestBalan,
+                );
+                $shopsTab = DB()->table('shops');
+                $shopsTab->where('sch_id', $this->session->shopId)->update($shopeupdatedata);
+                //transaction cash payment calculate cash amount and update cash or create ledger (end)
+
+            } else {
+                //bank amount and update bank or create ledger bank (start)
+
+                $bankLedgInfo = $this->transactionLog->get_table_name_by_row('ledger_bank',$tanId);
+                $bankLedBal = get_data_by_id('rest_balance','ledger_bank','ledgBank_id',$bankLedgInfo->id);
+                $restbankLedgBal = $bankLedBal - ($bankLedgInfo->amount - $amount);
+                $lgBankData = array(
+                    'particulars' => $particulars,
+                    'amount' => $amount,
+                    'rest_balance' => $restbankLedgBal,
+                );
+                $ledger_bankTab = DB()->table('ledger_bank');
+                $ledger_bankTab->where('ledgBank_id',$bankLedgInfo->id)->update($lgBankData);
+
+                //all bank ledger rest balance update
+                $this->bank_ledger_rest_balance_update($tanId,$transaction->bank_id,$amount);
+                //all bank ledger rest balance update
+
+                //update bank balance
+                $bankInfo = $this->transactionLog->get_table_name_by_row('bank',$tanId);
+                $bankCash = get_data_by_id('balance', 'bank', 'bank_id', $transaction->bank_id);
+                $bankRestBalan = ($bankCash + $bankInfo->amount) - $amount;
+                $bankData2 = array(
+                    'balance' => $bankRestBalan,
+                );
+                $bankTab = DB()->table('bank');
+                $bankTab->where('bank_id', $transaction->bank_id)->update($bankData2);
+                //transaction bank payment calculate bank amount and update bank or create ledger bank (end)
+
+
+            }
+
+            //transaction log all amount update
+            $this->transactionLog->transaction_log_all_amount_update($tanId,$amount);
+            //transaction log all amount update
+            DB()->transComplete();
+
+            print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        } else {
+
+            print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+        
+
+    }
+
+    /**
+     * @description This method expense ledger rest balance update
+     * @param int $transactionId
+     * @param float $amount
+     * @return void
+     */
+    private function expense_ledger_rest_balance_update($transactionId,$amount){
+        // Get information about a specific transaction row from the 'ledger_expense' table.
+        $shopInfo = $this->transactionLog->get_table_name_by_row('ledger_expense', $transactionId);
+
+        // Prepare a query builder for the 'ledger_expense' table.
+        $tableShop = DB()->table('ledger_expense');
+
+        // Get all transactions where the ID is greater than the current transaction's ID  and they belong to the same shop (session shop ID).
+        $arrayLedData = $tableShop->where('ledg_exp_id >', $shopInfo->id)->where('sch_id', $this->session->shopId)->get()->getResult();
+
+        $arrayUpData = [];
+
+        // Loop through the retrieved ledger data to update their rest_balance
+        foreach ($arrayLedData as $val) {
+            if ($val->trangaction_type == 'Dr.') {
+                // For 'Dr.' (debit) transactions, subtract the original amount and add the new amount
+                $data['ledg_exp_id']  = $val->ledg_exp_id;
+                $data['rest_balance'] = ($val->rest_balance - $shopInfo->amount) + $amount;
+                array_push($arrayUpData, $data);
+            } else {
+                // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount
+                $data['ledg_exp_id']  = $val->ledg_exp_id;
+                $data['rest_balance'] = $val->rest_balance - ($shopInfo->amount - $amount);
+                array_push($arrayUpData, $data);
+            }
+
+        }
+        if (!empty($arrayUpData)) {
+            $table = DB()->table('ledger_expense');
+            $table->updateBatch($arrayUpData, 'ledg_exp_id');
+        }
+//        return $arrayUpData;
+    }
+
+    /**
+     * @description This method employee data edit
+     * @return void
+     */
+    public function employeeDataEdit(){
+
+        $tanId = $this->request->getPost('id');
+        $table = DB()->table('transaction');
+        $result = $table->where('trans_id',$tanId)->get()->getRow();
+        $formUrl = base_url('Admin/Transaction/employeeDataEditAction');
+        $name = get_data_by_id('name','employee','employee_id',$result->employee_id);
+        $salary = get_data_by_id('salary','employee','employee_id',$result->employee_id);
+
+        $view = '';
+        $view .= '<form id="employeeUpdateform" action="'. $formUrl .'" method="post">
+                        <div class="form-group">
+                            <label for="int">Employee </label>
+                            <select class="form-control "  aria-hidden="true" name="employee_id" required>
+                                <option selected="selected" value="'.$result->employee_id.'">'.$name.' </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="int">Salary </label>
+                            <input type="text" class="form-control input" name="salary" id="salary" value="'.$salary.'" placeholder="Salary" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="particulars">Particulars </label>
+                            <textarea class="form-control input" rows="3" name="particulars" id="particulars" placeholder="Particulars" required>'.$result->title.'</textarea>
+                        </div>
+                        
+                        <div class="form-group" id="paymentCus">
+                            <label for="payment_type">Payment
+                                Type </label>
+                            <select class="form-control input" name="payment_type" required>';
+        if ($result->bank_id != null) {
+            $view .='<option value = "1"> Bank</option>';
+        }else {
+            $view .='<option value = "2"> Cash</option>';
+        }
+        $view .= '</select>
+                        </div>
+                        <div class="form-group databank" id="chaque">
+                            <label for="int">Amount </label>
+                            <input type="hidden" name="trans_id" value="'.$tanId.'"  required/>
+                            <input type="number" step=any class="form-control input"
+                                   name="amount" oninput="minusValueCheck(this.value,this)" id="amount" value="'.$result->amount.'" placeholder="Amount"
+                                   required/>
+                        </div>';
+        $view .= '</div>
+                    <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary geniusSubmit-btn"  >Save changes</button>';
+
+        $view .='</form>';
+
+        print $view;
+    }
+
+    /**
+     * @description This method employee data edit action
+     * @return void
+     */
+    public function employeeDataEditAction(){
+        $tanId = $this->request->getPost('trans_id');
+        $particulars = $this->request->getPost('particulars');
+        $amount = $this->request->getPost('amount');
+        $paymentType = $this->request->getPost('payment_type');
+
+        $table = DB()->table('transaction');
+        $transaction = $table->where('trans_id',$tanId)->get()->getRow();
+
+        if ($paymentType == 1) {
+            $availableBalance = checkBankBalance($transaction->bank_id, $amount);
+        }
+        if ($paymentType == 2) {
+            $availableBalance = checkNagadBalance($amount);
+        }
+
+        if ($availableBalance == true) {
+
+            DB()->transStart();
+
+            //insert Transaction table
+            $transdata = array(
+                'amount' => $amount,
+            );
+            $transactionTab = DB()->table('transaction');
+            $transactionTab->where('trans_id',$tanId)->update($transdata);
+
+            //transaction edit log data insert
+            $this->transactionLog->transaction_edit_log_data_insert('transaction','',$tanId,$this->session->userId,$transaction->amount,$amount);
+            //insert Transaction in transaction table (end)
+
+
+            //insert data
+            $employledgerInfo = $this->transactionLog->get_table_name_by_row('ledger_employee',$tanId);
+            $ledgBal = get_data_by_id('rest_balance','ledger_employee','employee_id',$employledgerInfo->id);
+            $restbalLedger = ($ledgBal - $employledgerInfo->amount) + $amount;
+            $data = array(
+                'particulars' => $particulars,
+                'amount' => $amount,
+                'rest_balance' =>$restbalLedger
+            );
+            $ledger_employeeTab = DB()->table('ledger_employee');
+            $ledger_employeeTab->where('employee_id',$employledgerInfo->id)->update($data);
+
+            //all ledger rest balance update
+            $this->employee_ledger_rest_balance_update($tanId,$employledgerInfo->id,$amount);
+            //insert transaction in ledger Transaction table (end)
+
+            //employee Balance Update
+            $employeeInfo = $this->transactionLog->get_table_name_by_row('employee',$tanId);
+            $employeeBalance = get_data_by_id('balance', 'employee', 'employee_id', $transaction->employee_id);
+            $employeeRestBalan = ($employeeBalance - $employeeInfo->amount) + $amount;
+            $dataemployeeBlan = array(
+                'balance' => $employeeRestBalan,
+            );
+            $employeeTab = DB()->table('employee');
+            $employeeTab->where('employee_id', $transaction->employee_id)->update($dataemployeeBlan);
+
+            if ($paymentType == 2) {
+                //transaction cash payment calculate cash amount and update cash or create ledger (start)
+                $shopLedInfo = $this->transactionLog->get_table_name_by_row('ledger_nagodan',$tanId);
+                $shopLedBal = get_data_by_id('rest_balance','ledger_nagodan','ledg_nagodan_id',$shopLedInfo->id);
+                $restShopLedgBal = ($shopLedBal - $shopLedInfo->amount) + $amount;
+                $shopedata = array(
+                    'particulars' => $particulars,
+                    'amount' => $amount,
+                    'rest_balance' => $restShopLedgBal,
+                );
+                $ledger_nagodanTab = DB()->table('ledger_nagodan');
+                $ledger_nagodanTab->where('ledg_nagodan_id',$shopLedInfo->id)->update($shopedata);
+
+                //shop all ledger rest balance update
+                $this->shop_ledger_rest_balance_update($tanId,$amount);
+                //shop all ledger rest balance update
+
+                //update shops balance
+                $shopLedInfo = $this->transactionLog->get_table_name_by_row('shops',$tanId);
+                $shopsBalance = get_data_by_id('cash', 'shops', 'sch_id', $this->session->shopId);
+                $shopRestBalan = ($shopsBalance - $shopLedInfo->amount) + $amount;
+                $shopeupdatedata = array(
+                    'cash' => $shopRestBalan,
+                );
+                $shopsTab = DB()->table('shops');
+                $shopsTab->where('sch_id', $this->session->shopId)->update($shopeupdatedata);
+                //transaction cash payment calculate cash amount and update cash or create ledger (end)
+
+            } else {
+                //bank amount and update bank or create ledger bank (start)
+                $bankLedgInfo = $this->transactionLog->get_table_name_by_row('ledger_bank',$tanId);
+                $bankLedBal = get_data_by_id('rest_balance','ledger_bank','ledgBank_id',$bankLedgInfo->id);
+                $restbankLedgBal = ($bankLedBal - $bankLedgInfo->amount) + $amount;
+                $lgBankData = array(
+                    'particulars' => $particulars,
+                    'amount' => $amount,
+                    'rest_balance' => $restbankLedgBal,
+                );
+                $ledger_bankTab = DB()->table('ledger_bank');
+                $ledger_bankTab->where('ledgBank_id',$bankLedgInfo->id)->update($lgBankData);
+
+                //all bank ledger reset balance update
+                $this->bank_ledger_rest_balance_update($tanId,$transaction->bank_id,$amount);
+                //all bank ledger reset balance update
+
+                //update bank balance
+                $bankInfo = $this->transactionLog->get_table_name_by_row('bank',$tanId);
+                $bankCash = get_data_by_id('balance', 'bank', 'bank_id', $transaction->bank_id);
+                $bankRestBalan = ($bankCash - $bankInfo->amount) + $amount;
+                $bankData2 = array(
+                    'balance' => $bankRestBalan,
+                );
+                $bankTab = DB()->table('bank');
+                $bankTab->where('bank_id', $transaction->bank_id)->update($bankData2);
+                //transaction bank payment calculate bank amount and update bank or create ledger bank (end)
+
+            }
+            //transaction log all amount update
+            $this->transactionLog->transaction_log_all_amount_update($tanId,$amount);
+            //transaction log all amount update
+
+            DB()->transComplete();
+
+            print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+        } else {
+            print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+
+    }
+
+    /**
+     * @description This method employee ledger rest balance update
+     * @param int $transactionId
+     * @param int $employee_id
+     * @param float $amount
+     * @return void
+     */
+    private function employee_ledger_rest_balance_update($transactionId,$employee_id,$amount)
+    {
+        // Get the specific ledger_suppliers log entry using a helper function that returns table data by transaction ID
+        $ledLog = $this->transactionLog->get_table_name_by_row('ledger_employee', $transactionId);
+
+        // Get a reference to the 'ledger_employee' table using the query builder
+        $ledgerTable = DB()->table('ledger_employee');
+
+        // Query all ledger_suppliers entries for the same customer where the ledger ID is greater than the current transaction's ID
+        $result = $ledgerTable->where('ledg_emp_id >', $ledLog->id)->where('employee_id', $employee_id)->get()->getResult();
+
+        // Initialize an array to store updated ledger data
+        $arrayUpData = [];
+
+        foreach ($result as $val) {
+            if ($val->trangaction_type == 'Dr.') {
+                // For Debit transactions, calculate new balance by:
+                // Adding back the original transaction amount (undoing its effect)
+                // Then subtracting the new amount to reflect the update
+                $data['ledg_emp_id']  = $val->ledg_emp_id;
+                $data['rest_balance'] = ($val->rest_balance + $ledLog->amount) - $amount;
+                array_push($arrayUpData, $data);
+            } else {
+                // For Credit transactions, calculate new balance by:
+                // Subtracting the original amount (undoing its effect)
+                // Then adding the new amount to reflect the update
+                $data['ledg_emp_id']  = $val->ledg_emp_id;
+                $data['rest_balance'] = $val->rest_balance - ($ledLog->amount - $amount);
+                array_push($arrayUpData, $data);
+            }
+
+        }
+        if (!empty($arrayUpData)) {
+            $table = DB()->table('ledger_employee');
+            $table->updateBatch($arrayUpData, 'ledg_emp_id');
+        }
+//        return $arrayUpData;
+    }
+
+    /**
+     * @description This method other sales data edit
+     * @return void
+     */
+    public function otherSalesDataEdit(){
+
+        $tanId = $this->request->getPost('id');
+        $table = DB()->table('transaction');
+        $result = $table->where('trans_id',$tanId)->get()->getRow();
+        $formUrl = base_url('Admin/Transaction/otherSalesDataEditAction');
+
+        $view = '';
+        $view .= '<form id="otherSalesUpdateform" action="'. $formUrl .'" method="post">  
+                        <div class="form-group">
+                            <label for="particulars">Particulars </label>
+                            <textarea class="form-control input" rows="3" name="particulars" id="particulars" placeholder="Particulars" required>'.$result->title.'</textarea>
+                        </div>                       
+                        
+                        <div class="form-group databank" id="chaque">
+                            <label for="int">Amount </label>
+                            <input type="hidden" name="trans_id" value="'.$tanId.'"  required/>
+                            <input type="number" step=any class="form-control input" name="amount" oninput="minusValueCheck(this.value,this)" id="amount" value="'.$result->amount.'" placeholder="Amount" required/>
+                        </div>';
+        $view .= '</div>
+                    <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary geniusSubmit-btn"  >Save changes</button>';
+
+        $view .='</form>';
+
+        print $view;
+    }
+
+    /**
+     * @description This method other sales data edit action
+     * @return void
+     */
+    public function otherSalesDataEditAction(){
+        $tanId = $this->request->getPost('trans_id');
+        $particulars = $this->request->getPost('particulars');
+        $amount = $this->request->getPost('amount');
+
+        $table = DB()->table('transaction');
+        $transaction = $table->where('trans_id',$tanId)->get()->getRow();
+
+        DB()->transStart();
+        //insert Transaction table
+        $transdata = array(
+            'title' => $particulars,
+            'amount' => $amount,
+        );
+        $transactionTab = DB()->table('transaction');
+        $transactionTab->where('trans_id',$tanId)->update($transdata);
+
+        //transaction edit log data insert
+        $this->transactionLog->transaction_edit_log_data_insert('transaction','',$tanId,$this->session->userId,$transaction->amount,$amount);
+        //insert Transaction in transaction table (end)
+
+        //insert data
+        $otherSealesledgerInfo = $this->transactionLog->get_table_name_by_row('ledger_other_sales',$tanId);
+        $data = array(
+            'particulars' => $particulars,
+            'amount' => $amount,
+        );
+        $ledger_other_salesTab = DB()->table('ledger_other_sales');
+        $ledger_other_salesTab->where('ledg_oth_sales_id',$otherSealesledgerInfo->id)->update($data);
+
+
+        //update shops balance
+        $shopInfo = $this->transactionLog->get_table_name_by_row('shops',$tanId);
+        $shopsBalance = get_data_by_id('cash', 'shops', 'sch_id', $this->session->shopId);
+        $shopRestBalan = ($shopsBalance - $shopInfo->amount) + $amount;
+        $shopeupdatedata = array(
+            'cash' => $shopRestBalan,
+        );
+        $shopsTable = DB()->table('shops');
+        $shopsTable->where('sch_id', $this->session->shopId)->update($shopeupdatedata);
+        //transaction cash payment calculate cash amount and update cash or create ledger (end)
+
+
+        //insert ledger_nagodan
+        $shopLedInfo = $this->transactionLog->get_table_name_by_row('ledger_nagodan',$tanId);
+        $shopLedBal = get_data_by_id('rest_balance','ledger_nagodan','ledg_nagodan_id',$shopLedInfo->id);
+        $restShopLedgBal = ($shopLedBal - $shopLedInfo->amount) + $amount;
+        $lgNagData = array(
+            'particulars' => $particulars,
+            'amount' => $amount,
+            'rest_balance' => $restShopLedgBal,
+        );
+        $ledger_nagodanTab = DB()->table('ledger_nagodan');
+        $ledger_nagodanTab->where('ledg_nagodan_id',$shopLedInfo->id)->update($lgNagData);
+
+        //transaction log all amount update
+        $this->transactionLog->transaction_log_all_amount_update($tanId,$amount);
+        //transaction log all amount update
+
+        DB()->transComplete();
+
+        print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+    }
+
+    /**
+     * @description This method vat data edit
+     * @return void
+     */
+    public function vatDataEdit(){
+        $tanId = $this->request->getPost('id');
+        $table = DB()->table('transaction');
+        $result = $table->where('trans_id',$tanId)->get()->getRow();
+        $formUrl = base_url('Admin/Transaction/vatDataEditAction');
+        $name = get_data_by_id('name','vat_register','vat_id',$result->vat_id);
+
+        $view = '';
+        $view .= '<form id="vatUpdateform" action="'. $formUrl .'" method="post">
+                        <div class="form-group">
+                            <label for="int">Employee </label>
+                            <select class="form-control "  aria-hidden="true" name="vat_id" required>
+                                <option selected="selected" value="'.$result->vat_id.'">'.$name.' </option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="particulars">Particulars </label>
+                            <textarea class="form-control input" rows="3" name="particulars" id="particulars" placeholder="Particulars" required>'.$result->title.'</textarea>
+                        </div>
+                        
+                        <div class="form-group" id="paymentCus">
+                            <label for="payment_type">Payment
+                                Type </label>
+                            <select class="form-control input" name="payment_type" required>';
+        if ($result->bank_id != null) {
+            $view .='<option value = "1"> Bank</option>';
+        }else {
+            $view .='<option value = "2"> Cash</option>';
+        }
+        $view .= '</select>
+                        </div>
+                        <div class="form-group databank" id="chaque">
+                            <label for="int">Amount </label>
+                            <input type="hidden" name="trans_id" value="'.$tanId.'"  required/>
+                            <input type="number" step=any class="form-control input"
+                                   name="amount" oninput="minusValueCheck(this.value,this)" id="amount" value="'.$result->amount.'" placeholder="Amount"
+                                   required/>
+                        </div>';
+        $view .= '</div>
+                    <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary geniusSubmit-btn"  >Save changes</button>';
+
+        $view .='</form>';
+
+        print $view;
+    }
+
+    /**
+     * @description This method vat data edit action
+     * @return void
+     */
+    public function vatDataEditAction(){
+        $tanId = $this->request->getPost('trans_id');
+        $particulars = $this->request->getPost('particulars');
+        $amount = $this->request->getPost('amount');
+        $paymentType = $this->request->getPost('payment_type');
+
+        $table = DB()->table('transaction');
+        $transaction = $table->where('trans_id',$tanId)->get()->getRow();
+
+        if ($paymentType == 1) {
+            $availableBalance = checkBankBalance($transaction->bank_id, $amount);
+        }
+
+        if ($paymentType == 2) {
+            $availableBalance = checkNagadBalance($amount);
+        }
+
+        if ($availableBalance == true) {
+            $vat_registerT = DB()->table('vat_register');
+            $vatamo = $vat_registerT->where('vat_id', $transaction->vat_id)->get()->getRow()->balance;
+
+            $vatLast = -$vatamo;
+            $vatTotal = $vatLast + $transaction->amount;
+            if ($vatTotal >= $amount) {
+
+                DB()->transStart();
+
+                //insert Transaction table
+                $transdata = array(
+                    'title' => $particulars,
+                    'trangaction_type' => 'Dr.',
+                    'amount' => $amount,
+                );
+                $transactionTab = DB()->table('transaction');
+                $transactionTab->where('trans_id',$tanId)->update($transdata);
+
+                //transaction edit log data insert
+                $this->transactionLog->transaction_edit_log_data_insert('transaction','',$tanId,$this->session->userId,$transaction->amount,$amount);
+                //insert Transaction in transaction table (end)
+
+
+                //insert data ledger_vat
+                $ledVatInfo = $this->transactionLog->get_table_name_by_row('ledger_vat',$tanId);
+                $ledVatBalance = get_data_by_id('rest_balance', 'ledger_vat', 'ledg_vat_id', $ledVatInfo->id);
+                $ledVatRestBalan = ($ledVatBalance - $ledVatInfo->amount) + $amount;
+                $data = array(
+                    'particulars' => $particulars,
+                    'amount' => $amount,
+                    'rest_balance' => $ledVatRestBalan,
+                );
+                $ledger_vatTab = DB()->table('ledger_vat');
+                $ledger_vatTab->where('ledg_vat_id', $ledVatInfo->id)->update($data);
+
+                //all ledger rest balance update
+                $this->vat_ledger_rest_balance_update($tanId,$transaction->vat_id,$amount);
+                //insert transaction in ledger Transaction table (end)
+
+                //vat register Balance Update
+                $vatInfo = $this->transactionLog->get_table_name_by_row('vat_register',$tanId);
+                $vatBalance = get_data_by_id('balance', 'vat_register', 'vat_id', $transaction->vat_id);
+                $vatRestBalan = ($vatBalance + $vatInfo->amount) - $amount;
+                $datavatBlan = array(
+                    'balance' => $vatRestBalan,
+                );
+                $vat_registerTab = DB()->table('vat_register');
+                $vat_registerTab->where('vat_id', $transaction->vat_id)->update($datavatBlan);
+
+                if ($paymentType == 2) {
+                    //transaction cash payment calculet cash amount and update cash or create ledger (start)
+                    $shopLedInfo = $this->transactionLog->get_table_name_by_row('ledger_nagodan',$tanId);
+                    $shopLedBal = get_data_by_id('rest_balance','ledger_nagodan','ledg_nagodan_id',$shopLedInfo->id);
+                    $restShopLedgBal = $shopLedBal - ($shopLedInfo->amount - $amount);
+                    $shopedata = array(
+                        'particulars' => $particulars,
+                        'amount' => $amount,
+                        'rest_balance' => $restShopLedgBal,
+                    );
+                    $ledger_nagodanTab = DB()->table('ledger_nagodan');
+                    $ledger_nagodanTab->where('ledg_nagodan_id',$shopLedInfo->id)->update($shopedata);
+
+                    //shop all ledger rest balance update
+                    $this->shop_ledger_rest_balance_update($tanId,$amount);
+                    //shop all ledger rest balance update
+
+                    //update shops balance
+                    $shopLedInfo = $this->transactionLog->get_table_name_by_row('shops',$tanId);
+                    $shopsBalance = get_data_by_id('cash', 'shops', 'sch_id', $this->session->shopId);
+                    $shopRestBalan = ($shopsBalance + $shopLedInfo->amount) - $amount;
+                    $shopeupdatedata = array(
+                        'cash' => $shopRestBalan,
+                    );
+                    $shopsTab = DB()->table('shops');
+                    $shopsTab->where('sch_id', $this->session->shopId)->update($shopeupdatedata);
+                    //transaction cash payment calculet cash amount and update cash or create ledger (end)
+
+                } else {
+                    //bank amount and update bank or create ledger bank (start)
+                    $bankLedgInfo = $this->transactionLog->get_table_name_by_row('ledger_bank',$tanId);
+                    $bankLedBal = get_data_by_id('rest_balance','ledger_bank','ledgBank_id',$bankLedgInfo->id);
+                    $restbankLedgBal = $bankLedBal - ($bankLedgInfo->amount - $amount);
+                    $lgBankData = array(
+                        'particulars' => $particulars,
+                        'amount' => $amount,
+                        'rest_balance' => $restbankLedgBal,
+                    );
+                    $ledger_bankTab = DB()->table('ledger_bank');
+                    $ledger_bankTab->where('ledgBank_id',$bankLedgInfo->id)->update($lgBankData);
+
+                    //all bank ledger reset balance update
+                    $this->bank_ledger_rest_balance_update($tanId,$transaction->bank_id,$amount);
+                    //all bank ledger reset balance update
+
+                    //update bank balance
+                    $bankInfo = $this->transactionLog->get_table_name_by_row('bank',$tanId);
+                    $bankCash = get_data_by_id('balance', 'bank', 'bank_id', $transaction->bank_id);
+                    $bankRestBalan = ($bankCash + $bankInfo->amount) - $amount;
+                    $bankData2 = array(
+                        'balance' => $bankRestBalan,
+                    );
+                    $bankTab = DB()->table('bank');
+                    $bankTab->where('bank_id', $transaction->bank_id)->update($bankData2);
+                    //transaction bank payment calculate bank amount and update bank or create ledger bank (end)
+
+                }
+
+                //transaction log all amount update
+                $this->transactionLog->transaction_log_all_amount_update($tanId,$amount);
+                //transaction log all amount update
+
+                DB()->transComplete();
+
+                print '<div class="alert alert-success alert-dismissible" role="alert">Your transaction is successful<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            } else {
+                print '<div class="alert alert-danger alert-dismissible" role="alert">Vat amount to large<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            }
+
+        } else {
+            print '<div class="alert alert-danger alert-dismissible" role="alert">Not Enough Balance<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+
+    }
+
+    /**
+     * @description This method vat ledger rest balance update
+     * @param int $transactionId
+     * @param int $vat_id
+     * @param float $amount
+     * @return void
+     */
+    private function vat_ledger_rest_balance_update($transactionId,$vat_id,$amount)
+    {
+            // Get the specific ledger_suppliers log entry using a helper function that returns table data by transaction ID
+        $ledLog = $this->transactionLog->get_table_name_by_row('ledger_vat', $transactionId);
+
+        // Get a reference to the 'ledger_employee' table using the query builder
+        $ledgerTable = DB()->table('ledger_vat');
+
+        // Query all ledger_suppliers entries for the same customer where the ledger ID is greater than the current transaction's ID
+        $result = $ledgerTable->where('ledg_vat_id >', $ledLog->id)->where('vat_id', $vat_id)->get()->getResult();
+
+        // Initialize an array to store updated ledger data
+        $arrayUpData = [];
+
+        foreach ($result as $val) {
+            if ($val->trangaction_type == 'Dr.') {
+                // For Debit transactions, calculate new balance by:
+                // Adding back the original transaction amount (undoing its effect)
+                // Then subtracting the new amount to reflect the update
+                $data['ledg_vat_id']  = $val->ledg_vat_id;
+                $data['rest_balance'] = ($val->rest_balance + $ledLog->amount) + $amount;
+                array_push($arrayUpData, $data);
+            } else {
+                // For Credit transactions, calculate new balance by:
+                // Subtracting the original amount (undoing its effect)
+                // Then adding the new amount to reflect the update
+                $data['ledg_vat_id']  = $val->ledg_vat_id;
+                $data['rest_balance'] = $val->rest_balance + ($ledLog->amount - $amount);
+                array_push($arrayUpData, $data);
+            }
+
+        }
+        if (!empty($arrayUpData)) {
+            $table = DB()->table('ledger_vat');
+            $table->updateBatch($arrayUpData, 'ledg_vat_id');
+        }
+//        return $arrayUpData;
+    }
+
 
 
 }

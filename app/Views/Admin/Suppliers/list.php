@@ -47,7 +47,10 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <?php $start = 1; foreach ($supplier as $suppliers) { ?>
+                            <?php $start = 1;
+                            foreach ($supplier as $suppliers) {
+                                $isDeletable = is_deletable('ledger_suppliers','supplier_id',$suppliers->supplier_id);
+                                ?>
                                 <tr>
                                     <td width="80px"><?php echo $start++ ?></td>
                                     <td><?php echo $suppliers->supplier_id ?></td>
@@ -60,6 +63,9 @@
 
                                         <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Suppliers_ajax/update/' . $suppliers->supplier_id); ?>','<?php echo '/Admin/Suppliers/update/' . $suppliers->supplier_id; ?>')"
                                            class="btn btn-warning btn-xs">Update</a>
+                                        <?php if($isDeletable == true){ ?>
+                                            <a href="<?php echo site_url('/Admin/Suppliers/delete/' . $suppliers->supplier_id); ?>" onclick="return confirm('Are you sure you want to delete this item?');"  class="btn btn-danger btn-xs">Delete</a>
+                                        <?php } ?>
                                     </td>
                                 </tr>
                             <?php } ?>

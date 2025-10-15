@@ -49,7 +49,9 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <?php $start=1; foreach ($bank as $bank) { ?>
+                            <?php $start=1; foreach ($bank as $bank) {
+                                $isDeletable = is_deletable('ledger_bank','bank_id',$bank->bank_id);
+                                ?>
                                 <tr>
                                     <td width="80px"><?php echo $start++ ?></td>
                                     <td><?php echo $bank->name ?></td>
@@ -57,6 +59,9 @@
                                     <td><?php echo showWithCurrencySymbol($bank->balance) ?></td>
                                     <td width="180px">
                                         <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Bank_ajax/update/'.$bank->bank_id); ?>','<?php echo '/Admin/Bank/update/'.$bank->bank_id; ?>')"  class="btn btn-xs btn-info">Update</a>
+                                        <?php if($isDeletable == true){ ?>
+                                            <a href="<?php echo site_url('/Admin/Bank/delete/' . $bank->bank_id); ?>" onclick="return confirm('Are you sure you want to delete this item?');"  class="btn btn-danger btn-xs">Delete</a>
+                                        <?php } ?>
                                     </td>
                                 </tr>
                                 <?php } ?>

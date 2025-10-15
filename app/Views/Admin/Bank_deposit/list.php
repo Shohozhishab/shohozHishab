@@ -22,14 +22,14 @@
                     <div class="box-header">
                         <div class="row">
                             <div class="col-lg-9">
-                                <h3 class="box-title">Bank Deposit List</h3>
+                                <h3 class="box-title">Bank Deposit List </h3>
                             </div>
                             <div class="col-lg-3">
                                 <a href="javascript:void(0)"
                                    onclick="showData('<?php echo site_url('/Admin/Bank_deposit_ajax/create/'); ?>','<?php echo '/Admin/Bank_deposit/create/'; ?>'),activeTab(this)"
                                    class="btn btn-block btn-primary">Deposit</a>
                             </div>
-                            <div class="col-lg-12" style="margin-top: 20px;">
+                            <div class="col-lg-12" style="margin-top: 20px;" id="messageAcc">
                                 <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
                             </div>
                         </div>
@@ -46,7 +46,8 @@
                                         <th>No</th>
                                         <th>Bank Name</th>
                                         <th>Amount</th>
-                                        <th>Commont</th>
+                                        <th>Comment</th>
+                                        <th>Action</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -57,6 +58,11 @@
                                             <td><?php echo get_data_by_id('name', 'bank', 'bank_id', $bank_deposit->bank_id) ?></td>
                                             <td><?php echo showWithCurrencySymbol($bank_deposit->amount) ?></td>
                                             <td><?php echo $bank_deposit->commont ?></td>
+                                            <td>
+                                                <?php if(edit_expire_check($bank_deposit->createdDtm) == true){ ?>
+                                                <a href="javascript:void(0)" class="btn btn-xs btn-warning"  onclick="depositEdit('<?= $bank_deposit->dep_id;?>')" data-toggle="modal" data-target="#modal-default">Edit</a>
+                                                <?php } ?>
+                                            </td>
 
                                         </tr>
                                     <?php } ?>
@@ -104,3 +110,34 @@
     </section>
     <!-- /.content -->
 </div>
+
+<div class="modal fade" id="modal-default">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Edit Data</h4>
+            </div>
+            <div class="modal-body" id="formData">
+
+
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<script>
+    function depositEdit(depId){
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url('Admin/Bank_deposit/depositDataEdit') ?>",
+            data: {id: depId},
+            success: function(data){
+                $('#formData').html(data);
+            }
+        });
+    }
+</script>

@@ -28,7 +28,7 @@
                                    onclick="showData('<?php echo site_url('/Admin/Bank_withdraw_ajax/create/'); ?>','<?php echo '/Admin/Bank_withdraw/create/'; ?>')"
                                    class="btn btn-block btn-primary">Withdraw</a>
                             </div>
-                            <div class="col-lg-12" style="margin-top: 20px;">
+                            <div class="col-lg-12" style="margin-top: 20px;" id="messageAcc">
                                 <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
                             </div>
                         </div>
@@ -46,7 +46,8 @@
                                         <th>Bank Name</th>
                                         <th>Account No</th>
                                         <th>Amount</th>
-                                        <th>Commont</th>
+                                        <th>Comment</th>
+                                        <th>Action</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -58,14 +59,18 @@
                                             <td><?php echo get_data_by_id('account_no', 'bank', 'bank_id', $bank_withdraw->bank_id) ?></td>
                                             <td><?php echo showWithCurrencySymbol($bank_withdraw->amount) ?></td>
                                             <td><?php echo $bank_withdraw->commont ?></td>
-
+                                            <td>
+                                                <?php if(edit_expire_check($bank_withdraw->createdDtm) == true){ ?>
+                                                <a href="javascript:void(0)" class="btn btn-xs btn-warning"  onclick="withdrawEdit('<?= $bank_withdraw->wthd_id;?>')" data-toggle="modal" data-target="#modal-default">Edit</a>
+                                                <?php } ?>
+                                            </td>
                                         </tr>
                                     <?php } ?>
                                     </tbody>
                                 </table>
                             </div>
                             <div class="col-md-4">
-                                <table class="table table-bordered table-striped" >
+                                <table class="table table-bordered table-striped" id="bankData">
                                     <thead>
                                     <tr>
                                         <th>No</th>
@@ -105,3 +110,34 @@
     </section>
     <!-- /.content -->
 </div>
+<div class="modal fade" id="modal-default">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Edit Data</h4>
+            </div>
+            <div class="modal-body" id="formData">
+
+
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+
+<script>
+    function withdrawEdit(wthdId){
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url('Admin/Bank_withdraw/withdrawDataEdit') ?>",
+            data: {id: wthdId},
+            success: function(data){
+                $('#formData').html(data);
+            }
+        });
+    }
+</script>

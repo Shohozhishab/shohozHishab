@@ -155,7 +155,21 @@ class Balance_report_ajax extends BaseController
                     $loanProCash -= $result->balance;
                 }
             }
-            $totalDueCash = $suppCash + $loanProCash;
+
+            //total customer due Cash calculate (start)
+            $cusCash = 0;
+            $customersTab = DB()->table('customers');
+            $cusSearch = $customersTab->where('sch_id', $shopId)->get()->getResult();
+            if (!empty($cusSearch)) {
+                foreach ($cusSearch as $rowCus) {
+                    if ($rowCus->balance < 0) {
+                        $cusCash -= $rowCus->balance;
+                    }
+                }
+            }
+            //total customer due Cash calculate (start)
+
+            $totalDueCash = $suppCash + $loanProCash + $cusCash;
             //total Lone due Cash calculet (end)
 
 

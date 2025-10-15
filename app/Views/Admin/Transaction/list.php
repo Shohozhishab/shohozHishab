@@ -28,7 +28,7 @@
                                    onclick="showData('<?php echo site_url('//Admin/Transaction_ajax/create/'); ?>','<?php echo '//Admin/Transaction/create/'; ?>')"
                                    class="btn btn-block btn-primary">Add</a>
                             </div>
-                            <div class="col-lg-12" style="margin-top: 20px;">
+                            <div class="col-lg-12" style="margin-top: 20px;" id="messageAcc">
                                 <?php if (session()->getFlashdata('message') !== NULL) : echo session()->getFlashdata('message'); endif; ?>
                             </div>
                         </div>
@@ -63,7 +63,7 @@
                                                 <tr>
                                                     <th>No</th>
                                                     <th>Customer</th>
-                                                    <th>Trangaction Type</th>
+                                                    <th>Transaction Type</th>
                                                     <th>Amount</th>
                                                     <th>Action</th>
                                                 </tr>
@@ -80,6 +80,10 @@
                                                             <td>
                                                                 <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/moneyReceipt/' . $row->trans_id); ?>','<?php echo '/Admin/Transaction/moneyReceipt/' . $row->trans_id; ?>')"
                                                                    class="btn btn-xs btn-info">Money Receipt</a>
+                                                                <?php if(edit_expire_check($row->createdDtm) == true){ ?>
+                                                                <a href="javascript:void(0)" class="btn btn-xs btn-warning" onclick="cusTranEdit('<?= $row->trans_id;?>')" data-toggle="modal" data-target="#modal-default" >Edit</a>
+                                                                <?php } ?>
+
                                                                 <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/read/' . $row->trans_id); ?>','<?php echo '/Admin/Transaction/read/' . $row->trans_id; ?>')"
                                                                    class="btn btn-xs btn-success">View</a>
 
@@ -103,7 +107,7 @@
                                                 <tr>
                                                     <th>No</th>
                                                     <th>Supplier</th>
-                                                    <th>Trangaction Type</th>
+                                                    <th>Transaction Type</th>
                                                     <th>Amount</th>
                                                     <th>Action</th>
                                                 </tr>
@@ -118,6 +122,9 @@
                                                             <td><?php echo $row->trangaction_type; ?></td>
                                                             <td><?php echo showWithCurrencySymbol($row->amount); ?></td>
                                                             <td>
+                                                                <?php if(edit_expire_check($row->createdDtm) == true){ ?>
+                                                                <a href="javascript:void(0)" class="btn btn-xs btn-warning" onclick="supplierTranEdit('<?= $row->trans_id;?>')" data-toggle="modal" data-target="#modal-default" >Edit</a>
+                                                                <?php } ?>
                                                                 <a href="javascript:void(0)"
                                                                    onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/read/' . $row->trans_id); ?>','<?php echo '/Admin/Transaction/read/' . $row->trans_id; ?>')"
                                                                    class="btn btn-xs btn-success">View</a>
@@ -142,7 +149,7 @@
                                                 <tr>
                                                     <th>No</th>
                                                     <th>Account Holder</th>
-                                                    <th>Trangaction Type</th>
+                                                    <th>Transaction Type</th>
                                                     <th>Amount</th>
                                                     <th>Action</th>
                                                 </tr>
@@ -157,6 +164,9 @@
                                                             <td><?php echo $row->trangaction_type; ?></td>
                                                             <td><?php echo showWithCurrencySymbol($row->amount); ?></td>
                                                             <td>
+                                                                <?php if(edit_expire_check($row->createdDtm) == true){ ?>
+                                                                <a href="javascript:void(0)" class="btn btn-xs btn-warning" onclick="accountTranEdit('<?= $row->trans_id;?>')" data-toggle="modal" data-target="#modal-default">Edit</a>
+                                                                <?php } ?>
                                                                 <a href="javascript:void(0)"
                                                                    onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/read/' . $row->trans_id); ?>','<?php echo '/Admin/Transaction/read/' . $row->trans_id; ?>')"
                                                                    class="btn btn-xs btn-success">View</a>
@@ -181,7 +191,7 @@
                                                 <tr>
                                                     <th>No</th>
                                                     <th>Bank</th>
-                                                    <th>Trangaction Type</th>
+                                                    <th>Transaction Type</th>
                                                     <th>Amount</th>
                                                     <th>Action</th>
                                                 </tr>
@@ -189,13 +199,16 @@
                                                 <tbody>
                                                 <?php $i = 0;
                                                 foreach ($transaction_data as $row) {
-                                                    if ($row->bank_id != NULL) { ?>
+                                                    if ($row->bank_to_id != NULL){ ?>
                                                         <tr>
                                                             <td><?php echo ++$i; ?></td>
                                                             <td><?php echo get_data_by_id('name', 'bank', 'bank_id', $row->bank_id); ?></td>
                                                             <td><?php echo $row->trangaction_type; ?></td>
                                                             <td><?php echo showWithCurrencySymbol($row->amount); ?></td>
                                                             <td>
+                                                                <?php if(edit_expire_check($row->createdDtm) == true){ ?>
+                                                                <a href="javascript:void(0)" class="btn btn-xs btn-warning" onclick="fundTranEdit('<?= $row->trans_id;?>')" data-toggle="modal" data-target="#modal-default">Edit</a>
+                                                                <?php } ?>
                                                                 <a href="javascript:void(0)"
                                                                    onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/read/' . $row->trans_id); ?>','<?php echo '/Admin/Transaction/read/' . $row->trans_id; ?>')"
                                                                    class="btn btn-xs btn-success">View</a>
@@ -220,7 +233,7 @@
                                                 <tr>
                                                     <th>No</th>
                                                     <th>Expense</th>
-                                                    <th>Trangaction Type</th>
+                                                    <th>Transaction Type</th>
                                                     <th>Amount</th>
                                                     <th>Action</th>
                                                 </tr>
@@ -235,6 +248,9 @@
                                                             <td><?php echo $row->trangaction_type; ?></td>
                                                             <td><?php echo showWithCurrencySymbol($row->amount); ?></td>
                                                             <td>
+                                                                <?php if(edit_expire_check($row->createdDtm) == true){ ?>
+                                                                <a href="javascript:void(0)" class="btn btn-xs btn-warning" onclick="expenseTranEdit('<?= $row->trans_id;?>')" data-toggle="modal" data-target="#modal-default">Edit</a>
+                                                                <?php } ?>
                                                                 <a href="javascript:void(0)"
                                                                    onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/read/' . $row->trans_id); ?>','<?php echo '/Admin/Transaction/read/' . $row->trans_id; ?>')"
                                                                    class="btn btn-xs btn-success">View</a>
@@ -258,7 +274,7 @@
                                                 <tr>
                                                     <th>No</th>
                                                     <th>Other Sales</th>
-                                                    <th>Trangaction Type</th>
+                                                    <th>Transaction Type</th>
                                                     <th>Amount</th>
                                                     <th>Action</th>
                                                 </tr>
@@ -273,6 +289,9 @@
                                                             <td><?php echo $row->trangaction_type; ?></td>
                                                             <td><?php echo showWithCurrencySymbol($row->amount); ?></td>
                                                             <td>
+                                                                <?php if(edit_expire_check($row->createdDtm) == true){ ?>
+                                                                <a href="javascript:void(0)" class="btn btn-xs btn-warning" onclick="otherSalesTranEdit('<?= $row->trans_id;?>')" data-toggle="modal" data-target="#modal-default">Edit</a>
+                                                                <?php } ?>
                                                                 <a href="javascript:void(0)"
                                                                    onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/read/' . $row->trans_id); ?>','<?php echo '/Admin/Transaction/read/' . $row->trans_id; ?>')"
                                                                    class="btn btn-xs btn-success">View</a>
@@ -297,7 +316,7 @@
                                                 <tr>
                                                     <th>No</th>
                                                     <th>Name</th>
-                                                    <th>Trangaction Type</th>
+                                                    <th>Transaction Type</th>
                                                     <th>Salary</th>
                                                     <th>Action</th>
                                                 </tr>
@@ -315,7 +334,9 @@
                                                                 <a href="javascript:void(0)"
                                                                    onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/salaryreceipt/' . $row->trans_id); ?>','<?php echo '/Admin/Transaction/salaryreceipt/' . $row->trans_id; ?>')"
                                                                    class="btn btn-xs btn-info">Salary Receipt</a>
-
+                                                                <?php if(edit_expire_check($row->createdDtm) == true){ ?>
+                                                                <a href="javascript:void(0)" class="btn btn-xs btn-warning " onclick="employeeTranEdit('<?= $row->trans_id;?>')" data-toggle="modal" data-target="#modal-default">Edit</a>
+                                                                <?php } ?>
                                                                 <a href="javascript:void(0)"
                                                                    onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/read/' . $row->trans_id); ?>','<?php echo '/Admin/Transaction/read/' . $row->trans_id; ?>')"
                                                                    class="btn btn-xs btn-success">View</a>
@@ -340,7 +361,7 @@
                                                 <tr>
                                                     <th>No</th>
                                                     <th>Vat Register Name</th>
-                                                    <th>Trangaction Type</th>
+                                                    <th>Transaction Type</th>
                                                     <th>Amount</th>
                                                     <th>Action</th>
                                                 </tr>
@@ -355,6 +376,9 @@
                                                             <td><?php echo $row->trangaction_type; ?></td>
                                                             <td><?php echo showWithCurrencySymbol($row->amount); ?></td>
                                                             <td>
+                                                                <?php if(edit_expire_check($row->createdDtm) == true){ ?>
+                                                                <a href="javascript:void(0)" class="btn btn-xs btn-warning"  onclick="vatTranEdit('<?= $row->trans_id;?>')" data-toggle="modal" data-target="#modal-default">Edit</a>
+                                                                <?php } ?>
                                                                 <a href="javascript:void(0)"
                                                                    onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/read/' . $row->trans_id); ?>','<?php echo '/Admin/Transaction/read/' . $row->trans_id; ?>')"
                                                                    class="btn btn-xs btn-success">View</a>
@@ -366,7 +390,6 @@
                                             </table>
                                         </div>
                                     </div>
-
 
                                 </div>
                             </div>
@@ -383,3 +406,117 @@
     </section>
     <!-- /.content -->
 </div>
+
+
+<div class="modal fade" id="modal-default">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Edit Data</h4>
+            </div>
+            <div class="modal-body" id="formData">
+
+
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<script>
+    function cusTranEdit(tranId){
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url('Admin/Transaction/cusDataEdit') ?>",
+            data: {id: tranId},
+            success: function(data){
+                $('#formData').html(data);
+            }
+        });
+    }
+
+    function submitForm(formId){
+        $('#'+formId).submit();
+    }
+
+    function supplierTranEdit(tranId){
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url('Admin/Transaction/supplierDataEdit') ?>",
+            data: {id: tranId},
+            success: function(data){
+                $('#formData').html(data);
+            }
+        });
+    }
+
+    function accountTranEdit(tranId){
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url('Admin/Transaction/accountDataEdit') ?>",
+            data: {id: tranId},
+            success: function(data){
+                $('#formData').html(data);
+            }
+        });
+    }
+
+    function fundTranEdit(tranId){
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url('Admin/Transaction/fundDataEdit') ?>",
+            data: {id: tranId},
+            success: function(data){
+                $('#formData').html(data);
+            }
+        });
+    }
+
+    function expenseTranEdit(tranId){
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url('Admin/Transaction/expenseDataEdit') ?>",
+            data: {id: tranId},
+            success: function(data){
+                $('#formData').html(data);
+            }
+        });
+    }
+    function employeeTranEdit(tranId){
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url('Admin/Transaction/employeeDataEdit') ?>",
+            data: {id: tranId},
+            success: function(data){
+                $('#formData').html(data);
+            }
+        });
+    }
+    function otherSalesTranEdit(tranId){
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url('Admin/Transaction/otherSalesDataEdit') ?>",
+            data: {id: tranId},
+            success: function(data){
+                $('#formData').html(data);
+            }
+        });
+    }
+    function vatTranEdit(tranId){
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url('Admin/Transaction/vatDataEdit') ?>",
+            data: {id: tranId},
+            success: function(data){
+                $('#formData').html(data);
+            }
+        });
+    }
+
+
+
+
+</script>

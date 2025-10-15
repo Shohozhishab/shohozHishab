@@ -55,7 +55,9 @@
                             </thead>
                             <tbody>
                             <?php $i = 1;
-                            foreach ($customer as $val) { ?>
+                            foreach ($customer as $val) {
+                                $isDeletable = is_deletable('ledger','customer_id',$val->customer_id);
+                                ?>
                                 <tr>
                                     <td><?php echo $i++ ?></td>
                                     <td><?php echo $val->customer_name; ?></td>
@@ -73,6 +75,9 @@
                                         <a href="javascript:void(0)"
                                            onclick="showData('<?php echo site_url('/Admin/Customers_ajax/update/' . $val->customer_id); ?>','<?php echo '/Admin/Customers/update/' . $val->customer_id; ?>')"
                                            class="btn btn-warning btn-xs">Update</a>
+                                        <?php if($isDeletable == true){ ?>
+                                            <a href="<?php echo site_url('/Admin/Customers/delete/' . $val->customer_id); ?>" onclick="return confirm('Are you sure you want to delete this item?');"  class="btn btn-danger btn-xs">Delete</a>
+                                        <?php } ?>
                                     </td>
                                 </tr>
                             <?php } ?>
