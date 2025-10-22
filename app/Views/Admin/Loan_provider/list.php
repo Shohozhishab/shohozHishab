@@ -46,7 +46,9 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <?php $start = 1; foreach ($loan_provider as $val) { ?>
+                            <?php $start = 1; foreach ($loan_provider as $val) {
+                                $isDeletable = is_deletable('ledger_loan','loan_pro_id',$val->loan_pro_id);
+                                ?>
                                 <tr>
                                     <td width="80px"><?php echo $start++ ?></td>
                                     <td><?php echo $val->name ?></td>
@@ -57,6 +59,9 @@
 
                                         <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Loan_provider_ajax/update/' . $val->loan_pro_id); ?>','<?php echo '/Admin/Loan_provider/update/' . $val->loan_pro_id; ?>')"
                                            class="btn btn-warning btn-xs">Update</a>
+                                        <?php if($isDeletable == true){ ?>
+                                            <a href="<?php echo site_url('/Admin/Loan_provider/delete/' . $val->loan_pro_id); ?>" onclick="return confirm('Are you sure you want to delete this item?');"  class="btn btn-danger btn-xs">Delete</a>
+                                        <?php } ?>
                                     </td>
                                 </tr>
                             <?php } ?>

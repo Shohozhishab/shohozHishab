@@ -453,5 +453,17 @@ class Loan_provider extends BaseController
 
     }
 
+    /**
+     * @param int $loan_pro_id
+     * @return void
+     */
+    public function delete($loan_pro_id){
+        $table = DB()->table('loan_provider');
+        $table->where('loan_pro_id',$loan_pro_id)->delete();
+
+        $this->session->setFlashdata('message', '<div class="alert alert-success alert-dismissible" role="alert"> Delete data successfully  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+        return redirect()->to(site_url('Admin/Loan_provider'));
+    }
+
 
 }

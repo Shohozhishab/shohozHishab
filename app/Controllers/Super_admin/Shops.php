@@ -189,6 +189,8 @@ class Shops extends BaseController
                     ),
                     array('sch_id' => $shopsId, 'label' => 'country', 'value' => 'Bangladesh'
                     ),
+                    array('sch_id' => $shopsId, 'label' => 'edit_permission_expire', 'value' => '10'
+                    ),
 
                 );
                 $this->gen_settingsModel->insertBatch($gen_settingsData);

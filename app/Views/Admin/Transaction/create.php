@@ -53,7 +53,6 @@
                                 <div class="tab-content">
                                     <div class="tab-pane fade active in" id="customer">
                                         <div class="box-header">
-                                            <p style="float: right;">Do you want to create a customer? <a href="#" onclick="showData('<?php echo site_url('/Admin/Customers_ajax/create/'); ?>','<?php echo '/Admin/Customers/create/';?>')"> Click here</a> </p>
                                             <h3 class="box-title">Customer Transaction</h3>
                                         </div>
                                         <div class="box-body">
@@ -126,7 +125,7 @@
 
                                     <div class="tab-pane " id="supplier">
                                         <div class="box-header">
-                                            <p style="float: right;">Do you want to create a supplier? <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Suppliers_ajax/create/'); ?>','<?php echo '/Admin/Suppliers/create/'; ?>')"> Click here</a> </p>
+
                                             <h3 class="box-title">Supplier Transaction</h3>
                                         </div>
                                         <div class="box-body">
@@ -203,7 +202,7 @@
 
                                     <div class="tab-pane " id="loanProvider">
                                         <div class="box-header">
-                                            <p style="float: right;">Do you want to create a account head? <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Loan_provider_ajax/create/'); ?>','<?php echo '/Admin/Loan_provider/create/'; ?>')"> Click here</a> </p>
+
                                             <h3 class="box-title">Account Head Transaction</h3>
                                         </div>
                                         <div class="box-body">
@@ -277,7 +276,7 @@
                                     <div class="tab-pane fade  in" id="bank">
                                         <div id="er_msg"></div>
                                         <div class="box-header">
-                                            <p style="float: right;">Do you want to create a bank? <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Bank_ajax/create/'); ?>','<?php echo '/Admin/Bank/create/'; ?>')"> Click here</a> </p>
+
                                             <h3 class="box-title">Bank Transaction</h3>
                                         </div>
                                         <div class="row">
@@ -415,7 +414,7 @@
 
                                     <div class="tab-pane " id="employeeSalary">
                                         <div class="box-header">
-                                            <p style="float: right;">Do you want to create a employee? <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Employee_ajax/create/'); ?>','<?php echo '/Admin/Employee/create/';?>')"> Click here</a> </p>
+
                                             <h3 class="box-title">Employee Salary</h3>
                                         </div>
                                         <div class="box-body">

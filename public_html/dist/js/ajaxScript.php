@@ -2954,11 +2954,29 @@ function opening_status(url){
                   $('#supplierform')[0].reset();
                   $('#supData').html(data.htmlData);
                   $('#supplier_id').html(data.htmlData);
-                  $('#modal-default').modal('hide');
+                  setTimeout(function() {
+                      $('#message2').fadeOut();
+                      $('#modal-default').modal('hide');
+                  }, 2000);
               }
           }
       });
 
+  });
+
+  $('#modal-customer').on('hidden.bs.modal', function () {
+      $('#cusmessage2').empty();
+      $('.error').empty();
+  });
+
+  $('#modal-default').on('hidden.bs.modal', function () {
+      $('#message2').empty();
+      $('.error').empty();
+  });
+
+  $('#modal-account').on('hidden.bs.modal', function () {
+      $('#messageAcc').empty();
+      $('.error').empty();
   });
 
   $(document).on('submit','#customerform',function(e){
@@ -2987,7 +3005,11 @@ function opening_status(url){
               if(data.success == true){
                   $('#customerform')[0].reset();
                   $('#cusData').html(data.htmlData);
-                  $('#modal-customer').modal('hide');
+                  setTimeout(function() {
+                      $('#message').fadeOut();
+                      $('#modal-customer').modal('hide');
+                  }, 2000);
+
               }
           }
       });
@@ -3048,12 +3070,288 @@ function opening_status(url){
               if(data.success == true){
                   $('#accountform')[0].reset();
                   $('#loanData').html(data.htmlData);
-                  $('#modal-account').modal('hide');
+                  setTimeout(function() {
+                      $('#messageAcc').fadeOut();
+                      $('#modal-account').modal('hide');
+                  }, 2000);
               }
           }
       });
 
   });
+
+
+  $(document).on('submit','#cusUpdateform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      var cusUpdateform = $(this);
+      $('button.geniusSubmit-btn').prop('disabled',true);
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $('#modal-default').modal('hide');
+              $('#messageAcc').hide();
+              $('#messageAcc').show();
+              $('#messageAcc').html(data);
+              $('#cusUpdateform')[0].reset();
+              $('#customer2').load(document.URL + ' #customer2');
+          }
+
+      });
+
+  });
+
+  $(document).on('submit','#suppUpdateform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      $('button.geniusSubmit-btn').prop('disabled',true);
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $('#modal-default').modal('hide');
+              $('#messageAcc').hide();
+              $('#messageAcc').show();
+              $('#messageAcc').html(data);
+              $('#suppUpdateform')[0].reset();
+              $('#supplier2').load(document.URL + ' #supplier2');
+          }
+
+      });
+
+  });
+
+  $(document).on('submit','#otherSalesUpdateform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      $('button.geniusSubmit-btn').prop('disabled',true);
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $('#modal-default').modal('hide');
+              $('#messageAcc').hide();
+              $('#messageAcc').show();
+              $('#messageAcc').html(data);
+              $('#otherSalesUpdateform')[0].reset();
+              $('#other2').load(document.URL + ' #other2');
+          }
+
+      });
+
+  });
+
+  $(document).on('submit','#employeeUpdateform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      $('button.geniusSubmit-btn').prop('disabled',true);
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $('#modal-default').modal('hide');
+              $('#messageAcc').hide();
+              $('#messageAcc').show();
+              $('#messageAcc').html(data);
+              $('#employeeUpdateform')[0].reset();
+              $('#employee2').load(document.URL + ' #employee2');
+          }
+
+      });
+
+  });
+  $(document).on('submit','#expenseUpdateform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      $('button.geniusSubmit-btn').prop('disabled',true);
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $('#modal-default').modal('hide');
+              $('#messageAcc').hide();
+              $('#messageAcc').show();
+              $('#messageAcc').html(data);
+              $('#expenseUpdateform')[0].reset();
+              $('#expense2').load(document.URL + ' #expense2');
+          }
+
+      });
+
+  });
+
+  $(document).on('submit','#vatUpdateform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      $('button.geniusSubmit-btn').prop('disabled',true);
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $('#modal-default').modal('hide');
+              $('#messageAcc').hide();
+              $('#messageAcc').show();
+              $('#messageAcc').html(data);
+              $('#vatUpdateform')[0].reset();
+              $('#vat2').load(document.URL + ' #vat2');
+          }
+
+      });
+
+  });
+
+  $(document).on('submit','#fundUpdateform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      $('button.geniusSubmit-btn').prop('disabled',true);
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $('#modal-default').modal('hide');
+              $('#messageAcc').hide();
+              $('#messageAcc').show();
+              $('#messageAcc').html(data);
+              $('#fundUpdateform')[0].reset();
+              $('#fund2').load(document.URL + ' #fund2');
+          }
+
+      });
+
+  });
+
+  $(document).on('submit','#depositUpdateform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      $('button.geniusSubmit-btn').prop('disabled',true);
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $('#modal-default').modal('hide');
+              $('#messageAcc').hide();
+              $('#messageAcc').show();
+              $('#messageAcc').html(data);
+              $('#depositUpdateform')[0].reset();
+              $('#example1').load(document.URL + ' #example1');
+          }
+
+      });
+
+  });
+
+  $(document).on('submit','#withdrawUpdateform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      $('button.geniusSubmit-btn').prop('disabled',true);
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $('#modal-default').modal('hide');
+              $('#messageAcc').hide();
+              $('#messageAcc').show();
+              $('#messageAcc').html(data);
+              $('#withdrawUpdateform')[0].reset();
+              $('#example1').load(document.URL + ' #example1');
+              $('#bankData').load(document.URL + ' #bankData');
+          }
+
+      });
+
+  });
+
 
 </script>
 

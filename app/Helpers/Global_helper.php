@@ -642,6 +642,18 @@ function showWithPhoneNummberCountryCode($number) {
 }
 
 /**
+ * @description This function get gen_settings by lavel.
+ * @param string $lavel
+ * @return mixed
+ */
+function get_gen_settings_by_lavel($lavel) {
+    $table = DB()->table('gen_settings');
+    $query = $table->where('label' , $lavel)->where('sch_id',$_SESSION['shopId'])->get()->getRow();
+    $result = $query->value;
+    return $result;
+}
+
+/**
  * @description This function provides date global date time format.
  * @param string $datetime
  * @return false|string
@@ -1717,4 +1729,34 @@ function showServiceName($selected = '1') {
     $status = serviceArray();
     $row =  $status[$selected];
     return $row;
+}
+
+/**
+ * @description This function is deletable
+ * @param string $table
+ * @param string $whereCol
+ * @param int $whereInfo
+ * @return bool
+ */
+function is_deletable($table,$whereCol, $whereInfo){
+    $tableData = DB()->table($table);
+    $count = $tableData->where($whereCol,$whereInfo)->countAllResults();
+    return ($count === 0);
+}
+
+/**
+ * @description This function edit expire check
+ * @param string $date
+ * @return false|int
+ * @throws Exception
+ */
+function edit_expire_check($date){
+    $start = new DateTime($date);
+    $today = new DateTime();
+    $interval = $start->diff($today);
+
+    $setDay = get_gen_settings_by_lavel('edit_permission_expire');
+    $day = !empty($setDay)?$setDay:'10';
+
+    return ($interval->days <= $day)?true:false;
 }
