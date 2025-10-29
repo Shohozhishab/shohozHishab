@@ -2587,13 +2587,13 @@ class Transaction extends BaseController
 
 
         if ($transaction_type == 2) {
-            $custRestBalan = ($custBalance - $customerInfo->amount) + $amount;
-            $restbalLedger = ($ledgBal - $cusledgerInfo->amount) + $amount;
-            $paymentTransactionType = 'cr';
+            $custRestBalan = $custBalance + ($customerInfo->amount - $amount);
+            $restbalLedger = $ledgBal + ($cusledgerInfo->amount - $amount);
+            $paymentTransactionType = 'Dr.';
         } else {
-            $custRestBalan = ($custBalance +$customerInfo->amount) - $amount;
+            $custRestBalan = $custBalance - ($customerInfo->amount - $amount);
             $restbalLedger = $ledgBal - ($cusledgerInfo->amount - $amount);
-            $paymentTransactionType = 'dr';
+            $paymentTransactionType = 'Cr.';
         }
 
         if ($availableBalance == true) {
@@ -2631,7 +2631,7 @@ class Transaction extends BaseController
             //insert transaction in ledger Transaction table (end)
 
             //transaction payment amount payment cash or bank(start)
-            if($paymentTransactionType == 'cr') {
+            if($paymentTransactionType == 'Cr.') {
                 $this->cr_payment_data_update($paymentType,$particulars,$tanId,$amount,$transaction->bank_id);
             }else{
                 $this->dr_payment_data_update($paymentType,$particulars,$tanId,$amount,$transaction->bank_id);
@@ -3029,19 +3029,19 @@ class Transaction extends BaseController
         }
 
         $supplierLedgerInfo = $this->transactionLog->get_table_name_by_row('ledger_suppliers',$tanId);
-        $ledgBal = get_data_by_id('rest_balance','ledger_suppliers','supplier_id',$supplierLedgerInfo->id);
+        $ledgBal = get_data_by_id('rest_balance','ledger_suppliers','ledg_sup_id',$supplierLedgerInfo->id);
 
         $supplierInfo = $this->transactionLog->get_table_name_by_row('suppliers',$tanId);
         $suppBalance = get_data_by_id('balance', 'suppliers', 'supplier_id', $transaction->supplier_id);
 
         if($transaction_type == 1) {
-            $restbalLedger = ($ledgBal - $supplierLedgerInfo->amount) + $amount;
-            $supRestBalan = ($suppBalance - $supplierInfo->amount) + $amount;
-            $paymentTransactionType == 'cr';
-        }else {
             $restbalLedger = $ledgBal - ($supplierLedgerInfo->amount - $amount);
-            $supRestBalan = ($suppBalance + $supplierInfo->amount) - $amount;
-            $paymentTransactionType == 'dr';
+            $supRestBalan = ($suppBalance - $supplierInfo->amount) + $amount;
+            $paymentTransactionType = 'Cr.';
+        }else {
+            $restbalLedger = $ledgBal + ($supplierLedgerInfo->amount - $amount);
+            $supRestBalan = $suppBalance + ($supplierInfo->amount - $amount);
+            $paymentTransactionType = 'Dr';
         }
 
         if ($availableBalance == true) {
@@ -3065,7 +3065,7 @@ class Transaction extends BaseController
                 'rest_balance' => $restbalLedger,
             );
             $ledger_suppliersTab = DB()->table('ledger_suppliers');
-            $ledger_suppliersTab->where('supplier_id',$supplierLedgerInfo->id)->update($data);
+            $ledger_suppliersTab->where('ledg_sup_id',$supplierLedgerInfo->id)->update($data);
 
             //all ledger rest balance update
             $this->supplier_ledger_rest_balance_update($tanId,$transaction->supplier_id,$amount);
@@ -3079,7 +3079,7 @@ class Transaction extends BaseController
             $suppliersTab->where('supplier_id', $transaction->supplier_id)->update($dataSuppBlan);
 
             //transaction payment amount payment cash or bank(start)
-            if($paymentTransactionType == 'cr') {
+            if($paymentTransactionType == 'Cr.') {
                 $this->cr_payment_data_update($paymentType,$particulars,$tanId,$amount,$transaction->bank_id);
             }else{
                 $this->dr_payment_data_update($paymentType,$particulars,$tanId,$amount,$transaction->bank_id);
@@ -3200,7 +3200,7 @@ class Transaction extends BaseController
         $view .= '</div>
                     <div class="modal-footer">
                 <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
-                <button type="submit" class="btn btn-primary geniusSubmit-btn"  >Save changes</button>';
+                <button type="submit" class="btn btn-primary geniusSubmit-btn" >Save changes</button>';
 
         $view .='</form>';
 
@@ -3235,14 +3235,15 @@ class Transaction extends BaseController
         $accountBalance = get_data_by_id('balance', 'loan_provider', 'loan_pro_id', $transaction->loan_pro_id);
 
         if ($transaction_type == 1) {
-            $restbalLedger = ($ledgBal - $accoLedgerInfo->amount) + $amount;
-            $accountRestBalan = ($accountBalance - $accountInfo->amount) + $amount;
-            $paymentTransactionType == 'cr';
-        }else {
             $restbalLedger = $ledgBal - ($accoLedgerInfo->amount - $amount);
-            $accountRestBalan = ($accountBalance + $accountInfo->amount) - $amount;
-            $paymentTransactionType == 'dr';
+            $accountRestBalan = ($accountBalance - $accountInfo->amount) + $amount;
+            $paymentTransactionType = 'Cr.';
+        }else {
+            $restbalLedger = $ledgBal + ($accoLedgerInfo->amount - $amount);
+            $accountRestBalan = $accountBalance + ($accountInfo->amount - $amount);
+            $paymentTransactionType = 'Dr.';
         }
+
 
         if ($availableBalance == true) {
             DB()->transStart();
@@ -3278,7 +3279,7 @@ class Transaction extends BaseController
             $accountTab->where('loan_pro_id', $transaction->loan_pro_id)->update($dataAccBlan);
 
             //transaction payment amount payment cash or bank(start)
-            if($paymentTransactionType == 'cr') {
+            if($paymentTransactionType == 'Cr.') {
                 $this->cr_payment_data_update($paymentType,$particulars,$tanId,$amount,$transaction->bank_id);
             }else{
                 $this->dr_payment_data_update($paymentType,$particulars,$tanId,$amount,$transaction->bank_id);
@@ -3583,18 +3584,18 @@ class Transaction extends BaseController
             //insert Transaction in transaction table (end)
 
             $shopExpInfo = $this->transactionLog->get_table_name_by_row('shops',$tanId);
-            $shopExpBal = get_data_by_id('expense','shops','sch_id',$this->session->userId);
+            $shopExpBal = get_data_by_id('expense','shops','sch_id',$this->session->shopId);
             $restShopExpBal = ($shopExpBal - $shopExpInfo->amount) + $amount;
             $exData = array(
                 'expense' => $restShopExpBal,
             );
             $shopsTab = DB()->table('shops');
-            $shopsTab->where('sch_id',$this->session->userId)->update($exData);
+            $shopsTab->where('sch_id',$this->session->shopId)->update($exData);
 
             //insert data
             $expLedInfo = $this->transactionLog->get_table_name_by_row('ledger_expense',$tanId);
             $expLedBal = get_data_by_id('rest_balance','ledger_expense','ledg_exp_id',$expLedInfo->id);
-            $restExpLedgBal = ($expLedBal - $expLedInfo->amount) + $amount;
+            $restExpLedgBal = $expLedBal - ($expLedInfo->amount - $amount);
 
             $data = array(
                 'particulars' => $particulars,
@@ -3822,7 +3823,7 @@ class Transaction extends BaseController
 
             //insert data
             $employledgerInfo = $this->transactionLog->get_table_name_by_row('ledger_employee',$tanId);
-            $ledgBal = get_data_by_id('rest_balance','ledger_employee','employee_id',$employledgerInfo->id);
+            $ledgBal = get_data_by_id('rest_balance','ledger_employee','ledg_emp_id',$employledgerInfo->id);
             $restbalLedger = ($ledgBal - $employledgerInfo->amount) + $amount;
             $data = array(
                 'particulars' => $particulars,
@@ -3830,7 +3831,7 @@ class Transaction extends BaseController
                 'rest_balance' =>$restbalLedger
             );
             $ledger_employeeTab = DB()->table('ledger_employee');
-            $ledger_employeeTab->where('employee_id',$employledgerInfo->id)->update($data);
+            $ledger_employeeTab->where('ledg_emp_id',$employledgerInfo->id)->update($data);
 
             //all ledger rest balance update
             $this->employee_ledger_rest_balance_update($tanId,$employledgerInfo->id,$amount);
@@ -3850,7 +3851,11 @@ class Transaction extends BaseController
                 //transaction cash payment calculate cash amount and update cash or create ledger (start)
                 $shopLedInfo = $this->transactionLog->get_table_name_by_row('ledger_nagodan',$tanId);
                 $shopLedBal = get_data_by_id('rest_balance','ledger_nagodan','ledg_nagodan_id',$shopLedInfo->id);
-                $restShopLedgBal = ($shopLedBal - $shopLedInfo->amount) + $amount;
+                if ($shopLedInfo->amount > $amount) {
+                    $restShopLedgBal = ($shopLedBal + $shopLedInfo->amount) - $amount;
+                }else{
+                    $restShopLedgBal = $shopLedBal + ($shopLedInfo->amount - $amount);
+                }
                 $shopedata = array(
                     'particulars' => $particulars,
                     'amount' => $amount,
@@ -3866,7 +3871,11 @@ class Transaction extends BaseController
                 //update shops balance
                 $shopLedInfo = $this->transactionLog->get_table_name_by_row('shops',$tanId);
                 $shopsBalance = get_data_by_id('cash', 'shops', 'sch_id', $this->session->shopId);
-                $shopRestBalan = ($shopsBalance - $shopLedInfo->amount) + $amount;
+                if ($shopLedInfo->amount > $amount) {
+                    $shopRestBalan = ($shopsBalance + $shopLedInfo->amount) - $amount;
+                }else{
+                    $shopRestBalan = $shopsBalance + ($shopLedInfo->amount - $amount);
+                }
                 $shopeupdatedata = array(
                     'cash' => $shopRestBalan,
                 );
@@ -3878,7 +3887,12 @@ class Transaction extends BaseController
                 //bank amount and update bank or create ledger bank (start)
                 $bankLedgInfo = $this->transactionLog->get_table_name_by_row('ledger_bank',$tanId);
                 $bankLedBal = get_data_by_id('rest_balance','ledger_bank','ledgBank_id',$bankLedgInfo->id);
-                $restbankLedgBal = ($bankLedBal - $bankLedgInfo->amount) + $amount;
+
+                if ($bankLedgInfo->amount > $amount) {
+                    $restbankLedgBal = ($bankLedBal + $bankLedgInfo->amount) - $amount;
+                }else{
+                    $restbankLedgBal = $bankLedBal + ($bankLedgInfo->amount - $amount);
+                }
                 $lgBankData = array(
                     'particulars' => $particulars,
                     'amount' => $amount,
@@ -3894,7 +3908,11 @@ class Transaction extends BaseController
                 //update bank balance
                 $bankInfo = $this->transactionLog->get_table_name_by_row('bank',$tanId);
                 $bankCash = get_data_by_id('balance', 'bank', 'bank_id', $transaction->bank_id);
-                $bankRestBalan = ($bankCash - $bankInfo->amount) + $amount;
+                if ($bankInfo->amount > $amount) {
+                    $bankRestBalan = ($bankCash - $bankInfo->amount) - $amount;
+                }else{
+                    $bankRestBalan = $bankCash + ($bankInfo->amount - $amount);
+                }
                 $bankData2 = array(
                     'balance' => $bankRestBalan,
                 );
@@ -4035,8 +4053,13 @@ class Transaction extends BaseController
         $shopInfo = $this->transactionLog->get_table_name_by_row('shops',$tanId);
         $shopsBalance = get_data_by_id('cash', 'shops', 'sch_id', $this->session->shopId);
         $shopRestBalan = ($shopsBalance - $shopInfo->amount) + $amount;
+
+        $shopsProfit = get_data_by_id('profit', 'shops', 'sch_id', $this->session->shopId);
+        $shopRestProfit = ($shopsProfit + $shopInfo->amount) - $amount;
+
         $shopeupdatedata = array(
             'cash' => $shopRestBalan,
+            'profit' => $shopRestProfit,
         );
         $shopsTable = DB()->table('shops');
         $shopsTable->where('sch_id', $this->session->shopId)->update($shopeupdatedata);

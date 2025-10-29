@@ -209,14 +209,11 @@
                                                                 <?php if(edit_expire_check($row->createdDtm) == true){ ?>
                                                                 <a href="javascript:void(0)" class="btn btn-xs btn-warning" onclick="fundTranEdit('<?= $row->trans_id;?>')" data-toggle="modal" data-target="#modal-default">Edit</a>
                                                                 <?php } ?>
-                                                                <a href="javascript:void(0)"
-                                                                   onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/read/' . $row->trans_id); ?>','<?php echo '/Admin/Transaction/read/' . $row->trans_id; ?>')"
+                                                                <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Transaction_ajax/read/' . $row->trans_id); ?>','<?php echo '/Admin/Transaction/read/' . $row->trans_id; ?>')"
                                                                    class="btn btn-xs btn-success">View</a>
-
                                                             </td>
                                                         </tr>
-                                                    <?php }
-                                                } ?>
+                                                <?php } } ?>
                                                 </tbody>
 
                                             </table>
