@@ -3142,6 +3142,36 @@ function opening_status(url){
 
   });
 
+  $(document).on('submit','#accountUpdateform',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      $('button.geniusSubmit-btn').prop('disabled',true);
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $('#modal-default').modal('hide');
+              $('#messageAcc').hide();
+              $('#messageAcc').show();
+              $('#messageAcc').html(data);
+              $('#accountUpdateform')[0].reset();
+              $('#account2').load(document.URL + ' #account2');
+          }
+
+      });
+
+  });
+
   $(document).on('submit','#otherSalesUpdateform',function(e){
       e.preventDefault();
 
@@ -3201,6 +3231,7 @@ function opening_status(url){
       });
 
   });
+
   $(document).on('submit','#expenseUpdateform',function(e){
       e.preventDefault();
 

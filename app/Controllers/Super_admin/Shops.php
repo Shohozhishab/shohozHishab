@@ -555,6 +555,18 @@ class Shops extends BaseController
         $userstab = DB()->table('users');
         $userstab->where('sch_id', $id)->where('is_default', '0')->delete();
 
+        $ledger_service_charge = DB()->table('ledger_service_charge');
+        $ledger_service_charge->where('sch_id', $id)->delete();
+
+        $service_invoice_item = DB()->table('service_invoice_item');
+        $service_invoice_item->where('sch_id', $id)->delete();
+
+        $service_invoice = DB()->table('service_invoice');
+        $service_invoice->where('sch_id', $id)->delete();
+
+        $services = DB()->table('services');
+        $services->where('sch_id', $id)->delete();
+
 
         $cash = array(
             'cash' => 0,
@@ -565,6 +577,7 @@ class Shops extends BaseController
             'purchase_balance' => 0,
             'discount' => 0,
             'sale_balance' => 0,
+            'service_charge' => 0,
         );
         $shopstabUp = DB()->table('shops');
         $shopstabUp->where('sch_id', $id)->update($cash);
