@@ -4204,7 +4204,7 @@ class Transaction extends BaseController
                 //vat register Balance Update
                 $vatInfo = $this->transactionLog->get_table_name_by_row('vat_register',$tanId);
                 $vatBalance = get_data_by_id('balance', 'vat_register', 'vat_id', $transaction->vat_id);
-                $vatRestBalan = ($vatBalance + $vatInfo->amount) - $amount;
+                $vatRestBalan = $vatBalance - ($vatInfo->amount - $amount);
                 $datavatBlan = array(
                     'balance' => $vatRestBalan,
                 );
