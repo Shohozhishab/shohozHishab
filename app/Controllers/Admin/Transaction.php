@@ -2592,7 +2592,7 @@ class Transaction extends BaseController
             $paymentTransactionType = 'Dr.';
         } else {
             $custRestBalan = $custBalance - ($customerInfo->amount - $amount);
-            $restbalLedger = $ledgBal - ($cusledgerInfo->amount - $amount);
+            $restbalLedger = $ledgBal + ($cusledgerInfo->amount - $amount);
             $paymentTransactionType = 'Cr.';
         }
 
@@ -2664,7 +2664,7 @@ class Transaction extends BaseController
             //transaction cash payment calculate cash amount and update cash or create ledger (start)
             $shopLedInfo = $this->transactionLog->get_table_name_by_row('ledger_nagodan',$tanId);
             $shopLedBal = get_data_by_id('rest_balance','ledger_nagodan','ledg_nagodan_id',$shopLedInfo->id);
-            $restShopLedgBal = $shopLedBal - ($shopLedInfo->amount - $amount);
+            $restShopLedgBal = $shopLedBal + ($shopLedInfo->amount - $amount);
             $shopedata = array(
                 'particulars' => $particulars,
                 'amount' => $amount,
