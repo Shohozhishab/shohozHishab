@@ -2857,7 +2857,7 @@ class Transaction extends BaseController
             if ($val->trangaction_type == 'Dr.') {
                 // For 'Dr.' (debit) transactions, subtract the original amount and add the new amount
                 $data['ledg_nagodan_id']  = $val->ledg_nagodan_id;
-                $data['rest_balance'] = ($val->rest_balance - $shopInfo->amount) + $amount;
+                $data['rest_balance'] = $val->rest_balance + ($shopInfo->amount - $amount);
                 array_push($arrayUpData, $data);
             } else {
                 // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount
@@ -2895,7 +2895,7 @@ class Transaction extends BaseController
         foreach ($result as $val) {
             if ($val->trangaction_type == 'Dr.') {
                 $data['ledgBank_id'] = $val->ledgBank_id;
-                $data['rest_balance'] = ($val->rest_balance + $ledLog->amount) - $amount;
+                $data['rest_balance'] = $val->rest_balance + ($ledLog->amount - $amount);
                 array_push($arrayUpData, $data);
             } else {
                 $data['ledgBank_id'] = $val->ledgBank_id;
