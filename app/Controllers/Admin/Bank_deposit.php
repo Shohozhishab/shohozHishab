@@ -304,13 +304,13 @@ class Bank_deposit extends BaseController
                 //insert ledger_nagodan
                 $ledgerShopInfo = $this->transactionLog->get_table_name_or_dep_id_by_row('ledger_nagodan',$dep_id);
                 $ledgBal = get_data_by_id('rest_balance','ledger_nagodan','ledg_nagodan_id',$ledgerShopInfo->id);
-                $restbalLedger = $ledgBal - ($ledgerShopInfo->amount - $amount);
+                $restbalLedger = ($ledgBal - $ledgerShopInfo->amount) + $amount;
                 $lgNagData = array(
                     'amount' => $amount,
                     'rest_balance' => $restbalLedger,
                 );
                 $ledger_nagodanTable = DB()->table('ledger_nagodan');
-                $ledger_nagodanTable->insert($lgNagData);
+                $ledger_nagodanTable->where('ledg_nagodan_id',$ledgerShopInfo->id)->update($lgNagData);
 
                 //shop all ledger rest balance update
                 $this->shop_ledger_rest_balance_update($dep_id,$amount);
@@ -378,7 +378,7 @@ class Bank_deposit extends BaseController
             if ($val->trangaction_type == 'Dr.') {
                 // For 'Dr.' (debit) transactions, subtract the original amount and add the new amount
                 $data['ledg_nagodan_id']  = $val->ledg_nagodan_id;
-                $data['rest_balance'] = ($val->rest_balance - $shopInfo->amount) + $amount;
+                $data['rest_balance'] = $val->rest_balance + ($shopInfo->amount - $amount);
                 array_push($arrayUpData, $data);
             } else {
                 // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount
