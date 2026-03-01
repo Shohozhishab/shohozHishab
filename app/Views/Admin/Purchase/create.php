@@ -69,32 +69,74 @@
 </div>
 
 <div class="modal fade" id="modal-default">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">New Suppliers Add</h4>
             </div>
-            <form id="supplierform" action="<?= base_url('Admin/Suppliers/create_action_ajax');?>" method="post">
             <div class="modal-body">
-                <div id="message2"></div>
-                <div class="form-group">
-                    <label for="varchar">Name </label>
-                    <input type="text" class="form-control" name="name" id="name" placeholder="Name" required />
-                    <div class="error"></div>
-                </div>
-                <div class="form-group">
-                    <label for="int">Phone </label>
-                    <input type="number" class="form-control" name="phone" id="phone" placeholder="Phone" required/>
-                    <div class="error"></div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <form id="supplierform" action="<?= base_url('Admin/Suppliers/create_action_ajax');?>" method="post">
+                            <div class="form-group">
+                                <label for="varchar">Name </label>
+                                <input type="text" class="form-control" name="name" id="name" placeholder="Name" required />
+                                <div class="error"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="int">Phone </label>
+                                <input type="number" class="form-control" name="phone" id="phone" placeholder="Phone" required/>
+                                <div class="error"></div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="suppliersValidat()" >Save</button>
+                        </form>
+                    </div>
+                    <div class="col-md-6" style="border-left: 1px solid #cecdcd;">
+                        <form id="supplierform2" action="<?= base_url('Admin/Suppliers/create_existing_action_ajax');?>" method="post">
+                            <h4>Existing Suppliers</h4>
+                            <div class="form-group">
+                                <label for="varchar">Name </label>
+                                <input type="text" class="form-control" name="name" id="name_ex" placeholder="Name" required />
+                                <div class="error"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="int">Phone </label>
+                                <input type="number" class="form-control" name="phone" id="phone_ex" placeholder="Phone" required />
+                                <div class="error"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address </label>
+                                <textarea class="form-control" rows="3" name="address" id="address" placeholder="Address"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="enum">Transaction Type </label>
+                                <select class="form-control input" name="transaction_type" id="transaction_type" required>
+                                    <option value="">Please Select</option>
+                                    <option value="1">খরচ (Cr.) /পাওনাদার</option>
+                                    <option value="2">জমা (Dr.) /দেনাদার</option>
+                                </select>
+                                <div class="error"></div>
+                            </div>
+
+                            <div class="form-group databank" id="chaque">
+                                <label for="int">Amount</label>
+                                <input type="number" class="form-control input"
+                                       name="amount" id="amount" placeholder="Amount" oninput="minusValueCheck(this.value,this)"
+                                       required/>
+                                <div class="error"></div>
+                            </div>
+
+                            <button type="button" class="btn btn-primary" onclick="suppliersExValidat()"  >Register</button>
+                        </form>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary" onclick="suppliersValidat()" >Save</button>
             </div>
-            </form>
         </div>
     </div>
 </div>

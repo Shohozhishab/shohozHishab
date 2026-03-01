@@ -2522,7 +2522,7 @@ class Transaction extends BaseController
                         <div class="form-group">
                             <label for="enum">Transaction
                                 Type</label>
-                            <select class="form-control input" name="transaction_type" id="transaction_type" required>
+                            <select class="form-control input" name="transaction_type" id="trangaction_type" required>
                                 <option value="">Please Select</option>
                                 <option value="1" '.$cr.'>খরচ (Cr.)</option>
                                 <option value="2" '.$dr.' >জমা (Dr.)</option>
@@ -2601,8 +2601,10 @@ class Transaction extends BaseController
             //insert Transaction in transaction table (start)
             $transdata = array(
                 'title' => $particulars,
+                'trangaction_type' => $paymentTransactionType,
                 'amount' => $amount,
             );
+
             $transactionTab = DB()->table('transaction');
             $transactionTab->where('trans_id',$tanId)->update($transdata);
             //transaction edit log data insert
@@ -2620,6 +2622,7 @@ class Transaction extends BaseController
             //insert transaction in ledger Transaction table (start)
             $cusLedgerData = array(
                 'particulars' => $particulars,
+                'trangaction_type' => $paymentTransactionType,
                 'amount' => $amount,
                 'rest_balance' => $restbalLedger,
             );
@@ -3041,7 +3044,7 @@ class Transaction extends BaseController
         }else {
             $restbalLedger = $ledgBal + ($supplierLedgerInfo->amount - $amount);
             $supRestBalan = $suppBalance + ($supplierInfo->amount - $amount);
-            $paymentTransactionType = 'Dr';
+            $paymentTransactionType = 'Dr.';
         }
 
         if ($availableBalance == true) {
@@ -3049,6 +3052,7 @@ class Transaction extends BaseController
             //insert Transaction table
             $transdata = array(
                 'title' => $particulars,
+                'trangaction_type' => $paymentTransactionType,
                 'amount' => $amount,
             );
             $transactionTab = DB()->table('transaction');
@@ -3061,6 +3065,7 @@ class Transaction extends BaseController
             //insert data
             $data = array(
                 'particulars' => $particulars,
+                'trangaction_type' => $paymentTransactionType,
                 'amount' => $amount,
                 'rest_balance' => $restbalLedger,
             );
@@ -3250,6 +3255,7 @@ class Transaction extends BaseController
 
             $transdata = array(
                 'title' => $particulars,
+                'trangaction_type' => $paymentTransactionType,
                 'amount' => $amount,
             );
             $transactionTab = DB()->table('transaction');
@@ -3261,6 +3267,7 @@ class Transaction extends BaseController
 
             $data = array(
                 'particulars' => $particulars,
+                'trangaction_type' => $paymentTransactionType,
                 'amount' => $amount,
                 'rest_balance' => $restbalLedger,
             );

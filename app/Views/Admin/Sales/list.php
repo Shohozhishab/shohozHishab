@@ -68,7 +68,10 @@
                                     <td>
 
                                         <a href="javascript:void(0)"
-                                           onclick="showData('<?php echo site_url('/Admin/Invoice_ajax/view/' . $sales->invoice_id); ?>','<?php echo '/Admin/Invoice/view/' . $sales->invoice_id; ?>')" class="btn btn-warning btn-xs">View</a>
+                                           onclick="showData('<?php echo site_url('/Admin/Invoice_ajax/view/' . $sales->invoice_id); ?>','<?php echo '/Admin/Invoice/view/' . $sales->invoice_id; ?>')" class="btn btn-primary btn-xs">View</a>
+                                        <?php if(edit_expire_check($sales->createdDtm) == true){ ?>
+                                            <a href="javascript:void(0)" class="btn btn-xs btn-warning"  onclick="saleEdit('<?= $sales->sales_id;?>')" data-toggle="modal" data-target="#modal-default">Edit</a>
+                                        <?php } ?>
                                     </td>
                                 </tr>
                             <?php } ?>
@@ -87,3 +90,33 @@
     </section>
     <!-- /.content -->
 </div>
+
+<div class="modal fade" id="modal-default">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Edit Data</h4>
+            </div>
+            <div class="modal-body" id="formData">
+
+
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<script>
+    function saleEdit(salesId){
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url('Admin/Sales/salesEdit') ?>",
+            data: {id: salesId},
+            success: function(data){
+                $('#formData').html(data);
+            }
+        });
+    }
+</script>

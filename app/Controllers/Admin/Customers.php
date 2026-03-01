@@ -543,6 +543,174 @@ class Customers extends BaseController
 
     }
 
+    public function create_action_existing_ajax()
+    {
+        $shopId = $this->session->shopId;
+        $userId = $this->session->userId;
+
+        $mobile = $this->request->getPost('mobile');
+        $is_unique = is_unique('customers', 'mobile', $mobile);
+        if ($is_unique == true) {
+            $amount = $this->request->getPost('amount');
+            $transaction_type = $this->request->getPost('transaction_type');
+            $name = $this->request->getPost('customer_name');
+
+
+            $data['mobile'] = $this->request->getPost('mobile');
+            $data['customer_name'] = $this->request->getPost('customer_name');
+            $data['cus_type_id'] = $this->request->getPost('cus_type_id');
+            $data['transaction_type'] = $this->request->getPost('transaction_type');
+            $data['amount'] = $this->request->getPost('amount');
+
+            $this->validation->setRules([
+                'mobile' => ['label' => 'Mobile', 'rules' => 'required|alpha_numeric|min_length[5]|max_length[12]'],
+                'customer_name' => ['label' => 'Name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
+                'cus_type_id' => ['label' => 'cus_type_id', 'rules' => 'required'],
+                'transaction_type' => ['label' => 'transaction_type', 'rules' => 'required'],
+                'amount' => ['label' => 'Amount', 'rules' => 'required|alpha_numeric'],
+            ]);
+            if ($this->validation->run($data) == FALSE) {
+                $datamess['message'] = '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            } else {
+                if ($amount !== '0') {
+                    DB()->transStart();
+
+                    if ($transaction_type == '2') {
+                        $cusdata = array(
+                            'sch_id' => $shopId,
+                            'customer_name' => $this->request->getPost('customer_name'),
+                            'balance' => $amount,
+                            'mobile' => $this->request->getPost('mobile'),
+                            'cus_type_id' => $this->request->getPost('cus_type_id'),
+                            'createdBy' => $userId,
+                            'createdDtm' => date('Y-m-d h:i:s')
+                        );
+                        $this->customersModel->insert($cusdata);
+                        $customerId = $this->customersModel->getInsertID();
+
+
+                        //insert customer ledger table (start)
+                        $cusLedgdata = array(
+                            'sch_id' => $shopId,
+                            'customer_id' => $customerId,
+                            'particulars' => 'Customer last balance ',
+                            'trangaction_type' => 'Dr.',
+                            'amount' => $amount,
+                            'rest_balance' => $amount,
+                            'createdBy' => $userId,
+                            'createdDtm' => date('Y-m-d h:i:s')
+                        );
+                        $cusLedTable = DB()->table('ledger');
+                        $cusLedTable->insert($cusLedgdata);
+                        //insert customer ledger table (end)
+
+
+                        //update capital (start)
+                        $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                        $newcap = $oldCap - $amount;
+
+                        $capData = array(
+                            'capital' => $newcap
+                        );
+                        $shopTable = DB()->table('shops');
+                        $shopTable->where('sch_id', $shopId)->update($capData);
+
+                        $capLedgdata = array(
+                            'sch_id' => $shopId,
+                            'particulars' => 'Existing customer (' . $name . ') is added with existing balance',
+                            'trangaction_type' => 'Cr.',
+                            'amount' => $amount,
+                            'rest_balance' => $newcap,
+                            'createdBy' => $userId,
+                            'createdDtm' => date('Y-m-d h:i:s')
+                        );
+                        $ledger_capitalTable = DB()->table('ledger_capital');
+                        $ledger_capitalTable->insert($capLedgdata);
+                        //update capital (end)
+
+                        $datamess['htmlData'] = getAllListInOptionWithStatus($customerId, 'customer_id', 'customer_name', 'customers','customer_name');
+
+                        $datamess['success'] = true;
+                        $datamess['message'] = '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+                    } else {
+                        //capital
+                        $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                        if (-$oldCap >= $amount) {
+
+                            $cusdata2 = array(
+                                'sch_id' => $shopId,
+                                'customer_name' => $this->request->getPost('customer_name'),
+                                'balance' => -$amount,
+                                'mobile' => $this->request->getPost('mobile'),
+                                'cus_type_id' => $this->request->getPost('cus_type_id'),
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $this->customersModel->insert($cusdata2);
+                            $customerId = $this->customersModel->getInsertID();
+
+
+                            //insert customer ledger table (start)
+                            $cusLedgdata = array(
+                                'sch_id' => $shopId,
+                                'customer_id' => $customerId,
+                                'particulars' => 'Customer last balance ',
+                                'trangaction_type' => 'Cr.',
+                                'amount' => $amount,
+                                'rest_balance' => $amount,
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $cusLedTable = DB()->table('ledger');
+                            $cusLedTable->insert($cusLedgdata);
+                            //insert customer ledger table (end)
+
+
+                            //update capital (start)
+                            $newcap = $oldCap + $amount;
+
+                            $capData = array(
+                                'capital' => $newcap
+                            );
+                            $shopTable = DB()->table('shops');
+                            $shopTable->where('sch_id', $shopId)->update($capData);
+
+                            $capLedgdata = array(
+                                'sch_id' => $shopId,
+                                'particulars' => 'Existing customer (' . $name . ') is added with existing balance',
+                                'trangaction_type' => 'Dr.',
+                                'amount' => $amount,
+                                'rest_balance' => $newcap,
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $ledger_capitalTable = DB()->table('ledger_capital');
+                            $ledger_capitalTable->insert($capLedgdata);
+                            //update capital (end)
+                            $datamess['htmlData'] = getAllListInOptionWithStatus($customerId, 'customer_id', 'customer_name', 'customers','customer_name');
+
+                            $datamess['success'] = true;
+                            $datamess['message'] = '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+                        } else {
+                            $datamess['message'] = '<div class="alert alert-danger alert-dismissible" role="alert">Need to update capital for this transaction<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                        }
+                    }
+
+                    DB()->transComplete();
+                }else{
+                    $datamess['message'] = '<div class="alert alert-danger alert-dismissible" role="alert"> Invalid amount <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                }
+            }
+        } else {
+            $datamess['message'] = '<div class="alert alert-danger alert-dismissible" role="alert">This phone number is already in use<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+
+        return json_encode($datamess);
+
+    }
+
     /**
      * @param int $customer_id
      * @return void

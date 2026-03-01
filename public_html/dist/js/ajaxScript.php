@@ -2036,6 +2036,7 @@ function calculateDueAndShowBtn() {
 
       if ((customer_name_validation == true) && (phone_validation == true) && (cus_type_validation == true) && (transaction_type_validation == true) && (amount_validation == true) ){
           $('#geniusform3').submit();
+          $('#customerform2').submit();
       }
   }
 
@@ -2274,6 +2275,7 @@ function calculateDueAndShowBtn() {
 
       if ((name_validation == true) && (phone_validation == true) && (transaction_type_validation == true) && (amount_validation == true)){
           $('#geniusform3').submit();
+          $('#supplierform2').submit();
       }
   }
 
@@ -3005,6 +3007,7 @@ function opening_status(url){
               if(data.success == true){
                   $('#customerform')[0].reset();
                   $('#cusData').html(data.htmlData);
+                  $('#cus').html(data.htmlData);
                   setTimeout(function() {
                       $('#message').fadeOut();
                       $('#modal-customer').modal('hide');
@@ -3379,6 +3382,80 @@ function opening_status(url){
               $('#bankData').load(document.URL + ' #bankData');
           }
 
+      });
+
+  });
+
+  $(document).on('submit','#customerform2',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      var customerform = $(this);
+
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          dataType : 'json',
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $("#message").hide();
+              $('#cusmessage2').html(data.message);
+
+              if(data.success == true){
+                  $('#customerform2')[0].reset();
+                  $('#cusData').html(data.htmlData);
+                  $('#cus').html(data.htmlData);
+                  setTimeout(function() {
+                      $('#message').fadeOut();
+                      $('#modal-customer').modal('hide');
+                  }, 2000);
+
+              }
+          }
+      });
+
+  });
+
+  $(document).on('submit','#supplierform2',function(e){
+      e.preventDefault();
+
+      var fd = new FormData(this);
+
+      var supplierform = $(this);
+
+      $.ajax({
+          method:"POST",
+          url:$(this).prop('action'),
+          data:fd,
+          dataType : 'json',
+          contentType: false,
+          cache: false,
+          processData: false,
+          beforeSend: function() {
+              $("#loading-image").show();
+          },
+          success:function(data){
+              $("#loading-image").hide();
+              $("#message").hide();
+              $('#message2').html(data.message);
+              if(data.success == true){
+                  $('#supplierform2')[0].reset();
+                  $('#supData').html(data.htmlData);
+                  $('#supplier_id').html(data.htmlData);
+                  setTimeout(function() {
+                      $('#message2').fadeOut();
+                      $('#modal-default').modal('hide');
+                  }, 2000);
+              }
+          }
       });
 
   });

@@ -175,6 +175,7 @@
                                                 <option selected="selected" value="">Please Select</option>
                                                 <?php echo getAllListInOptionWithStatus('customer_id', 'customer_id', 'customer_name', 'customers','customer_name'); ?>
                                             </select>
+                                            <a href="javascript:void(0)" type="button" data-toggle="modal" data-target="#modal-customer">Create new</a><br>
                                             <span id="balance"></span>
                                         </div>
                                     </div>
@@ -318,3 +319,92 @@
     </section>
     <!-- /.content -->
 </div>
+
+<!--customer modal-->
+<div class="modal fade" id="modal-customer">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">New Customer Add</h4>
+            </div>
+
+                <div class="modal-body">
+                    <div id="cusmessage2"></div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <form id="customerform" action="<?= base_url('Admin/Customers/create_action_ajax');?>" method="post">
+                                <div class="form-group">
+                                    <label for="varchar">Customer Name </label>
+                                    <input type="text" class="form-control" name="customer_name" id="customer_name" placeholder="Customer Name" required />
+                                    <div class="error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="int">Mobile </label>
+                                    <input type="number" class="form-control" name="mobile" id="mobile" placeholder="Mobile"  required/>
+                                    <div class="error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="int">Customer Type</label>
+                                    <select class="form-control" name="cus_type_id" id="cus_type_id" required>
+                                        <?php echo getAllListInOption('','cus_type_id','type_name','customer_type'); ?>
+                                    </select>
+                                    <div class="error"></div>
+                                </div>
+                                <button type="button" class="btn btn-primary" onclick="customerValidat()" >Save</button>
+                            </form>
+                        </div>
+                        <div class="col-md-6" style="border-left: 1px solid #cecdcd;">
+                            <form id="customerform2" action="<?= base_url('Admin/Customers/create_action_existing_ajax');?>" method="post">
+                                <h4>Existing Customer</h4>
+                                <div class="form-group">
+                                    <label for="varchar">Customer Name </label>
+                                    <input type="text" class="form-control" name="customer_name" id="customer_name_ex" placeholder="Customer Name" required />
+                                    <div class="error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="int">Mobile</label>
+                                    <input type="number" class="form-control" name="mobile" id="mobile_ex" placeholder="Mobile" required/>
+                                    <div class="error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="int">Customer Type</label>
+
+                                    <select class="form-control" name="cus_type_id" id="cus_type_id_ex" required>
+                                        <option value="">Please Select</option>
+                                        <?php echo getAllListInOption('','cus_type_id','type_name','customer_type'); ?>
+                                    </select>
+                                    <div class="error"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="enum">Transaction Type</label>
+                                    <select class="form-control input" name="transaction_type" id="transaction_type" required>
+                                        <option value="">Please Select</option>
+                                        <option value="1">খরচ (Cr.) /পাওনাদার</option>
+                                        <option value="2">জমা (Dr.) /দেনাদার</option>
+                                    </select>
+                                    <div class="error"></div>
+                                </div>
+
+                                <div class="form-group databank" id="chaque">
+                                    <label for="int">Amount</label>
+                                    <input type="number" class="form-control input" name="amount" id="amount" placeholder="Amount" oninput="minusValueCheck(this.value,this)" required/>
+                                    <div class="error"></div>
+                                </div>
+
+                                <button type="button" class="btn btn-primary" onclick="customerExisValidat()"  >Save</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+
+                </div>
+
+        </div>
+    </div>
+</div>
+<!--customer modal-->

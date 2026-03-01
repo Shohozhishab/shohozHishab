@@ -453,7 +453,170 @@ class Suppliers extends BaseController
 
         return json_encode($datamess);
     }
+    public function create_existing_action_ajax(){
+        $shopId = $this->session->shopId;
+        $userId = $this->session->userId;
 
+        $mobile = $this->request->getPost('mobile');
+        $is_unique = is_unique('suppliers', 'phone', $mobile);
+        if ($is_unique == true) {
+            $amount = $this->request->getPost('amount');
+            $transaction_type = $this->request->getPost('transaction_type');
+            $name = $this->request->getPost('name');
+
+
+            $data['name'] = $this->request->getPost('name');
+            $data['phone'] = $this->request->getPost('phone');
+            $data['address'] = $this->request->getPost('address');
+            $data['transaction_type'] = $this->request->getPost('transaction_type');
+            $data['amount'] = $this->request->getPost('amount');
+
+            $this->validation->setRules([
+                'phone' => ['label' => 'phone', 'rules' => 'required|is_natural_no_zero|min_length[5]|max_length[12]'],
+                'name' => ['label' => 'name', 'rules' => 'required|only_numeric_not_allow|max_length[60]'],
+                'address' => ['label' => 'address', 'rules' => 'required'],
+                'transaction_type' => ['label' => 'transaction_type', 'rules' => 'required'],
+                'amount' => ['label' => 'Amount', 'rules' => 'required'],
+            ]);
+            if ($this->validation->run($data) == FALSE) {
+                $datamess['message'] = '<div class="alert alert-danger alert-dismissible" role="alert">' . $this->validation->listErrors() . '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+            } else {
+                if ($amount !== '0') {
+                    DB()->transStart();
+
+                    if ($transaction_type == '2') {
+                        $data = array(
+                            'sch_id' => $shopId,
+                            'name' => $this->request->getPost('name'),
+                            'balance' => $amount,
+                            'address' => $this->request->getPost('address'),
+                            'phone' => $this->request->getPost('name'),
+                            'createdBy' => $userId,
+                            'createdDtm' => date('Y-m-d h:i:s')
+                        );
+                        $this->suppliersModel->insert($data);
+                        $supplierId = $this->suppliersModel->getInsertID();
+
+
+                        //insert Supplier ledger table (start)
+                        $supLedgdata = array(
+                            'sch_id' => $shopId,
+                            'supplier_id' => $supplierId,
+                            'particulars' => 'Supplier last balance ',
+                            'trangaction_type' => 'Dr.',
+                            'amount' => $amount,
+                            'rest_balance' => $amount,
+                            'createdBy' => $userId,
+                            'createdDtm' => date('Y-m-d h:i:s')
+                        );
+                        $ledSup = DB()->table('ledger_suppliers');
+                        $ledSup->insert($supLedgdata);
+                        //insert Supplier ledger table (end)
+
+
+                        //update capital (start)
+                        $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                        $newcap = $oldCap - $amount;
+
+                        $capData = array(
+                            'capital' => $newcap
+                        );
+                        $shopTab = DB()->table('shops');
+                        $shopTab->where('sch_id', $shopId)->update($capData);
+
+                        $capLedgdata = array(
+                            'sch_id' => $shopId,
+                            'particulars' => 'Existing supplier (' . $name . ') is added with existing balance',
+                            'trangaction_type' => 'Cr.',
+                            'amount' => $amount,
+                            'rest_balance' => $newcap,
+                            'createdBy' => $userId,
+                            'createdDtm' => date('Y-m-d h:i:s')
+                        );
+                        $ledCapTab = DB()->table('ledger_capital');
+                        $ledCapTab->insert($capLedgdata);
+                        //update capital (end)
+
+                        $datamess['htmlData'] = getAllListInOptionWithStatus($supplierId,'supplier_id','name','suppliers','name');;
+                        $datamess['success'] = true;
+                        $datamess['message'] = '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+                    } else {
+                        //capital
+                        $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                        if (-$oldCap >= $amount) {
+
+                            $data = array(
+                                'sch_id' => $shopId,
+                                'name' => $this->request->getPost('name'),
+                                'balance' => -$amount,
+                                'address' => $this->request->getPost('address'),
+                                'phone' => $this->request->getPost('phone'),
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $this->suppliersModel->insert($data);
+                            $supplierId = $this->suppliersModel->getInsertID();
+
+
+                            //insert Supplier ledger table (start)
+                            $supLedgdata = array(
+                                'sch_id' => $shopId,
+                                'supplier_id' => $supplierId,
+                                'particulars' => 'Supplier last balance ',
+                                'trangaction_type' => 'Cr.',
+                                'amount' => $amount,
+                                'rest_balance' => $amount,
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $ledSupTable = DB()->table('ledger_suppliers');
+                            $ledSupTable->insert($supLedgdata);
+                            //insert Supplier ledger table (end)
+
+
+                            //update capital (start)
+                            $oldCap = get_data_by_id('capital', 'shops', 'sch_id', $shopId);
+                            $newcap = $oldCap + $amount;
+
+                            $capData = array(
+                                'capital' => $newcap
+                            );
+                            $shopTable = DB()->table('shops');
+                            $shopTable->where('sch_id', $shopId)->update($capData);
+
+                            $capLedgdata = array(
+                                'sch_id' => $shopId,
+                                'particulars' => 'Existing supplier (' . $name . ') is added with existing balance',
+                                'trangaction_type' => 'Dr.',
+                                'amount' => $amount,
+                                'rest_balance' => $newcap,
+                                'createdBy' => $userId,
+                                'createdDtm' => date('Y-m-d h:i:s')
+                            );
+                            $ledCapTable = DB()->table('ledger_capital');
+                            $ledCapTable->insert($capLedgdata);
+                            //update capital (end)
+                            $datamess['htmlData'] = getAllListInOptionWithStatus($supplierId,'supplier_id','name','suppliers','name');;
+                            $datamess['success'] = true;
+                            $datamess['message'] = '<div class="alert alert-success alert-dismissible" role="alert">Create Record Success<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+
+                        } else {
+                            $datamess['message'] = '<div class="alert alert-danger alert-dismissible" role="alert">Need to update capital for this transaction<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                        }
+                    }
+
+                    DB()->transComplete();
+                }else{
+                    $datamess['message'] = '<div class="alert alert-danger alert-dismissible" role="alert"> Invalid amount <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+                }
+
+            }
+        } else {
+            $datamess['message'] = '<div class="alert alert-danger alert-dismissible" role="alert">This phone number is already in use<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>';
+        }
+        return json_encode($datamess);
+    }
     /**
      * @param int $supplier_id
      * @return void
