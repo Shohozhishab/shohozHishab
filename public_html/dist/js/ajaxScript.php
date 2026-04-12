@@ -3108,7 +3108,9 @@ function opening_status(url){
               $('#messageAcc').show();
               $('#messageAcc').html(data);
               $('#cusUpdateform')[0].reset();
+              $('#reload').load(document.URL + ' #reload');
               $('#customer2').load(document.URL + ' #customer2');
+
           }
 
       });
@@ -3138,6 +3140,7 @@ function opening_status(url){
               $('#messageAcc').show();
               $('#messageAcc').html(data);
               $('#suppUpdateform')[0].reset();
+              $('#reload').load(document.URL + ' #reload');
               $('#supplier2').load(document.URL + ' #supplier2');
           }
 
@@ -3168,6 +3171,7 @@ function opening_status(url){
               $('#messageAcc').show();
               $('#messageAcc').html(data);
               $('#accountUpdateform')[0].reset();
+              $('#reload').load(document.URL + ' #reload');
               $('#account2').load(document.URL + ' #account2');
           }
 
@@ -3198,6 +3202,7 @@ function opening_status(url){
               $('#messageAcc').show();
               $('#messageAcc').html(data);
               $('#otherSalesUpdateform')[0].reset();
+              $('#reload').load(document.URL + ' #reload');
               $('#other2').load(document.URL + ' #other2');
           }
 
@@ -3228,6 +3233,7 @@ function opening_status(url){
               $('#messageAcc').show();
               $('#messageAcc').html(data);
               $('#employeeUpdateform')[0].reset();
+              $('#reload').load(document.URL + ' #reload');
               $('#employee2').load(document.URL + ' #employee2');
           }
 
@@ -3258,6 +3264,7 @@ function opening_status(url){
               $('#messageAcc').show();
               $('#messageAcc').html(data);
               $('#expenseUpdateform')[0].reset();
+              $('#reload').load(document.URL + ' #reload');
               $('#expense2').load(document.URL + ' #expense2');
           }
 
@@ -3288,6 +3295,7 @@ function opening_status(url){
               $('#messageAcc').show();
               $('#messageAcc').html(data);
               $('#vatUpdateform')[0].reset();
+              $('#reload').load(document.URL + ' #reload');
               $('#vat2').load(document.URL + ' #vat2');
           }
 
@@ -3318,6 +3326,7 @@ function opening_status(url){
               $('#messageAcc').show();
               $('#messageAcc').html(data);
               $('#fundUpdateform')[0].reset();
+              $('#reload').load(document.URL + ' #reload');
               $('#fund2').load(document.URL + ' #fund2');
           }
 
@@ -3348,6 +3357,7 @@ function opening_status(url){
               $('#messageAcc').show();
               $('#messageAcc').html(data);
               $('#depositUpdateform')[0].reset();
+              $('#reload').load(document.URL + ' #reload');
               $('#example1').load(document.URL + ' #example1');
           }
 
@@ -3378,6 +3388,7 @@ function opening_status(url){
               $('#messageAcc').show();
               $('#messageAcc').html(data);
               $('#withdrawUpdateform')[0].reset();
+              $('#reload').load(document.URL + ' #reload');
               $('#example1').load(document.URL + ' #example1');
               $('#bankData').load(document.URL + ' #bankData');
           }
@@ -3413,6 +3424,7 @@ function opening_status(url){
                   $('#customerform2')[0].reset();
                   $('#cusData').html(data.htmlData);
                   $('#cus').html(data.htmlData);
+                  $('#reload').load(document.URL + ' #reload');
                   setTimeout(function() {
                       $('#message').fadeOut();
                       $('#modal-customer').modal('hide');
@@ -3459,7 +3471,6 @@ function opening_status(url){
       });
 
   });
-
 
 </script>
 

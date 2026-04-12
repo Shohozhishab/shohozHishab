@@ -301,10 +301,11 @@ class Bank_deposit extends BaseController
                 $shopsTable = DB()->table('shops');
                 $shopsTable->where('sch_id', $shopId)->update($shopData);
 
+
                 //insert ledger_nagodan
                 $ledgerShopInfo = $this->transactionLog->get_table_name_or_dep_id_by_row('ledger_nagodan',$dep_id);
                 $ledgBal = get_data_by_id('rest_balance','ledger_nagodan','ledg_nagodan_id',$ledgerShopInfo->id);
-                $restbalLedger = ($ledgBal - $ledgerShopInfo->amount) + $amount;
+                $restbalLedger = $ledgBal + $ledgerShopInfo->amount - $amount;
                 $lgNagData = array(
                     'amount' => $amount,
                     'rest_balance' => $restbalLedger,
@@ -313,7 +314,7 @@ class Bank_deposit extends BaseController
                 $ledger_nagodanTable->where('ledg_nagodan_id',$ledgerShopInfo->id)->update($lgNagData);
 
                 //shop all ledger rest balance update
-                $this->shop_ledger_rest_balance_update($dep_id,$amount);
+                $this->shop_ledger_rest_balance_update($dep_id,$amount,'Cr.');
                 //shop all ledger rest balance update
 
                 //bank In balance
@@ -338,7 +339,7 @@ class Bank_deposit extends BaseController
                 $ledger_bankTable->where('ledgBank_id',$ledgerBankInfo->id)->update($ledBankData);
 
                 //bank all ledger rest balance update
-                $this->bank_ledger_rest_balance_update($dep_id,$result->bank_id,$amount);
+                $this->bank_ledger_rest_balance_update($dep_id,$result->bank_id,$amount,'Cr.');
                 //bank all ledger rest balance update
 
                 //update new balance transaction log
@@ -361,7 +362,7 @@ class Bank_deposit extends BaseController
 
     }
 
-    private function shop_ledger_rest_balance_update($dep_id,$amount){
+    private function shop_ledger_rest_balance_update($dep_id,$amount,$type){
         // Get information about a specific transaction row from the 'ledger_nagodan' table.
         $shopInfo = $this->transactionLog->get_table_name_or_dep_id_by_row('ledger_nagodan',$dep_id);;
 
@@ -375,27 +376,40 @@ class Bank_deposit extends BaseController
 
         // Loop through the retrieved ledger data to update their rest_balance
         foreach ($arrayLedData as $val) {
-            if ($val->trangaction_type == 'Dr.') {
-                // For 'Dr.' (debit) transactions, subtract the original amount and add the new amount
-                $data['ledg_nagodan_id']  = $val->ledg_nagodan_id;
-                $data['rest_balance'] = $val->rest_balance + ($shopInfo->amount - $amount);
-                array_push($arrayUpData, $data);
+            if ($type == 'Cr.') {
+                if ($val->trangaction_type == 'Dr.') {
+                    // For 'Dr.' (debit) transactions, subtract the original amount and add the new amount
+                    $data['ledg_nagodan_id'] = $val->ledg_nagodan_id;
+                    $data['rest_balance'] = $val->rest_balance - $shopInfo->amount + $amount;
+                    array_push($arrayUpData, $data);
+                } else {
+                    // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount
+                    $data['ledg_nagodan_id'] = $val->ledg_nagodan_id;
+                    $data['rest_balance'] = $val->rest_balance + $shopInfo->amount - $amount;
+                    array_push($arrayUpData, $data);
+                }
             } else {
-                // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount
-                $data['ledg_nagodan_id']  = $val->ledg_nagodan_id;
-                $data['rest_balance'] = $val->rest_balance - ($shopInfo->amount - $amount);
-                array_push($arrayUpData, $data);
+                if ($val->trangaction_type == 'Dr.') {
+                    // For 'Dr.' (debit) transactions, subtract the original amount and add the new amount
+                    $data['ledg_nagodan_id'] = $val->ledg_nagodan_id;
+                    $data['rest_balance'] = $val->rest_balance + $shopInfo->amount + $amount;
+                    array_push($arrayUpData, $data);
+                } else {
+                    // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount
+                    $data['ledg_nagodan_id'] = $val->ledg_nagodan_id;
+                    $data['rest_balance'] = $val->rest_balance + $shopInfo->amount + $amount;
+                    array_push($arrayUpData, $data);
+                }
             }
-
         }
+
         if (!empty($arrayUpData)) {
             $table = DB()->table('ledger_nagodan');
             $table->updateBatch($arrayUpData, 'ledg_nagodan_id');
         }
-//        return $arrayUpData;
     }
 
-    private function bank_ledger_rest_balance_update($dep_id,$bank_id,$amount)
+    private function bank_ledger_rest_balance_update($dep_id,$bank_id,$amount,$type)
     {
 
         $ledLog = $this->transactionLog->get_table_name_or_dep_id_by_row('ledger_bank', $dep_id);
@@ -407,14 +421,29 @@ class Bank_deposit extends BaseController
         $arrayUpData = [];
 
         foreach ($result as $val) {
-            if ($val->trangaction_type == 'Dr.') {
-                $data['ledgBank_id'] = $val->ledgBank_id;
-                $data['rest_balance'] = ($val->rest_balance + $ledLog->amount) - $amount;
-                array_push($arrayUpData, $data);
+            if ($type == 'Cr.') {
+                if ($val->trangaction_type == 'Dr.') {
+                    $data['ledgBank_id'] = $val->ledgBank_id;
+                    $data['rest_balance'] = $val->rest_balance - $ledLog->amount + $amount;
+                    array_push($arrayUpData, $data);
+                } else {
+                    // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount-
+                    $data['ledgBank_id'] = $val->ledgBank_id;
+                    $data['rest_balance'] = $val->rest_balance + $ledLog->amount - $amount;
+                    array_push($arrayUpData, $data);
+                }
             } else {
-                $data['ledgBank_id'] = $val->ledgBank_id;
-                $data['rest_balance'] = $val->rest_balance - ($ledLog->amount - $amount);
-                array_push($arrayUpData, $data);
+                if ($val->trangaction_type == 'Dr.') {
+                    // For 'Dr.' (debit) transactions, subtract the original amount and add the new amount
+                    $data['ledgBank_id'] = $val->ledgBank_id;
+                    $data['rest_balance'] = $val->rest_balance + $ledLog->amount + $amount;
+                    array_push($arrayUpData, $data);
+                } else {
+                    // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount;
+                    $data['ledgBank_id'] = $val->ledgBank_id;
+                    $data['rest_balance'] = $val->rest_balance + $ledLog->amount + $amount;
+                    array_push($arrayUpData, $data);
+                }
             }
 
         }
@@ -422,7 +451,6 @@ class Bank_deposit extends BaseController
             $table = DB()->table('ledger_bank');
             $table->updateBatch($arrayUpData, 'ledgBank_id');
         }
-//        return $arrayUpData;
     }
 
 }

@@ -94,5 +94,37 @@ class Return_sale_ajax extends BaseController
         }
     }
 
+    public function view($id){
+        $isLoggedIn = $this->session->isLoggedIn;
+        $role_id = $this->session->role;
+        if (!isset($isLoggedIn) || $isLoggedIn != TRUE) {
+            return redirect()->to(site_url('Admin/login'));
+        } else {
+            $shopId = $this->session->shopId;
+
+            $data['shopsName'] = get_data_by_id('name', 'shops', 'sch_id', $shopId);
+
+            $returnSaleTable = DB()->table('return_sale');
+            $data['returnSaleData'] = $returnSaleTable->where('rtn_sale_id', $id)->get()->getRow();
+
+            $returnItem = DB()->table('return_sale_item');
+            $data['invoiceItame'] = $returnItem->where('rtn_sale_id', $id)->get()->getResult();
+
+
+            $data['menu'] = view('Admin/menu_sales', $data);
+            // All Permissions
+            //$perm = array('create','read','update','delete','mod_access');
+            $perm = $this->permission->module_permission_list($role_id, $this->module_name);
+            foreach ($perm as $key => $val) {
+                $data[$key] = $this->permission->have_access($role_id, $this->module_name, $key);
+            }
+
+            if (isset($data['mod_access']) and $data['mod_access'] == 1) {
+                echo view('Admin/Return_sale/view', $data);
+            } else {
+                echo view('no_permission');
+            }
+        }
+    }
 
 }
