@@ -287,7 +287,7 @@ class Bank_withdraw extends BaseController
                 //bank deduct balance
                 $bankInfo = $this->transactionLog->get_table_name_or_wthd_id_by_row('bank',$wthd_id);
                 $bankBalance = get_data_by_id('balance', 'bank', 'bank_id', $result->bank_id);
-                $bankUpBalance = ($bankBalance + $bankInfo->amount) - $amount;
+                $bankUpBalance = $bankBalance + $bankInfo->amount - $amount;
                 $bankdata = array(
                     'balance' => $bankUpBalance,
                 );
@@ -297,7 +297,7 @@ class Bank_withdraw extends BaseController
                 //insert ledger_bank
                 $ledgerBankInfo = $this->transactionLog->get_table_name_or_wthd_id_by_row('ledger_bank',$wthd_id);
                 $ledgBal = get_data_by_id('rest_balance','ledger_bank','ledgBank_id',$ledgerBankInfo->id);
-                $restbalLedger = $ledgBal - ($ledgerBankInfo->amount - $amount);
+                $restbalLedger = $ledgBal + $ledgerBankInfo->amount - $amount;
                 $ledBankData = array(
                     'amount' => $amount,
                     'trangaction_type' => 'Cr.',
@@ -307,7 +307,7 @@ class Bank_withdraw extends BaseController
                 $ledger_bankTable->where('ledgBank_id',$ledgerBankInfo->id)->update($ledBankData);
 
                 //bank all ledger rest balance update
-                $this->bank_ledger_rest_balance_update($wthd_id,$result->bank_id,$amount);
+                $this->bank_ledger_rest_balance_update($wthd_id,$result->bank_id,$amount,'Dr.');
                 //bank all ledger rest balance update
 
                 //shops in balance
@@ -332,7 +332,7 @@ class Bank_withdraw extends BaseController
                 $ledger_nagodanTable->where('ledg_nagodan_id',$shopLedInfo->id)->update($lgNagData);
 
                 //shop all ledger rest balance update
-                $this->shop_ledger_rest_balance_update($wthd_id,$amount);
+                $this->shop_ledger_rest_balance_update($wthd_id,$amount,'Dr.' );
                 //shop all ledger rest balance update
 
                 //update new balance transaction log
@@ -353,7 +353,7 @@ class Bank_withdraw extends BaseController
 
     }
 
-    private function shop_ledger_rest_balance_update($wthd_id,$amount){
+    private function shop_ledger_rest_balance_update($wthd_id,$amount,$type){
         // Get information about a specific transaction row from the 'ledger_nagodan' table.
         $shopInfo = $this->transactionLog->get_table_name_or_wthd_id_by_row('ledger_nagodan', $wthd_id);
 
@@ -367,16 +367,30 @@ class Bank_withdraw extends BaseController
 
         // Loop through the retrieved ledger data to update their rest_balance
         foreach ($arrayLedData as $val) {
-            if ($val->trangaction_type == 'Dr.') {
-                // For 'Dr.' (debit) transactions, subtract the original amount and add the new amount
-                $data['ledg_nagodan_id']  = $val->ledg_nagodan_id;
-                $data['rest_balance'] = ($val->rest_balance - $shopInfo->amount) + $amount;
-                array_push($arrayUpData, $data);
+            if ($type == 'Cr.') {
+                if ($val->trangaction_type == 'Dr.') {
+                    // For 'Dr.' (debit) transactions, subtract the original amount and add the new amount
+                    $data['ledg_nagodan_id'] = $val->ledg_nagodan_id;
+                    $data['rest_balance'] = $val->rest_balance - $shopInfo->amount - $amount;
+                    array_push($arrayUpData, $data);
+                } else {
+                    // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount
+                    $data['ledg_nagodan_id'] = $val->ledg_nagodan_id;
+                    $data['rest_balance'] = $val->rest_balance - $shopInfo->amount - $amount;
+                    array_push($arrayUpData, $data);
+                }
             } else {
-                // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount
-                $data['ledg_nagodan_id']  = $val->ledg_nagodan_id;
-                $data['rest_balance'] = $val->rest_balance - ($shopInfo->amount - $amount);
-                array_push($arrayUpData, $data);
+                if ($val->trangaction_type == 'Dr.') {
+                    // For 'Dr.' (debit) transactions, subtract the original amount and add the new amount
+                    $data['ledg_nagodan_id'] = $val->ledg_nagodan_id;
+                    $data['rest_balance'] = $val->rest_balance + $shopInfo->amount - $amount;
+                    array_push($arrayUpData, $data);
+                } else {
+                    // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount
+                    $data['ledg_nagodan_id'] = $val->ledg_nagodan_id;
+                    $data['rest_balance'] = $val->rest_balance + $shopInfo->amount - $amount;
+                    array_push($arrayUpData, $data);
+                }
             }
 
         }
@@ -387,7 +401,7 @@ class Bank_withdraw extends BaseController
 //        return $arrayUpData;
     }
 
-    private function bank_ledger_rest_balance_update($wthd_id,$bank_id,$amount)
+    private function bank_ledger_rest_balance_update($wthd_id,$bank_id,$amount,$type)
     {
 
         $ledLog = $this->transactionLog->get_table_name_or_wthd_id_by_row('ledger_bank', $wthd_id);
@@ -399,14 +413,29 @@ class Bank_withdraw extends BaseController
         $arrayUpData = [];
 
         foreach ($result as $val) {
-            if ($val->trangaction_type == 'Dr.') {
-                $data['ledgBank_id'] = $val->ledgBank_id;
-                $data['rest_balance'] = ($val->rest_balance + $ledLog->amount) - $amount;
-                array_push($arrayUpData, $data);
+            if ($type == 'Cr.') {
+                if ($val->trangaction_type == 'Dr.') {
+                    $data['ledgBank_id'] = $val->ledgBank_id;
+                    $data['rest_balance'] = $val->rest_balance - $ledLog->amount - $amount;
+                    array_push($arrayUpData, $data);
+                } else {
+                    // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount-
+                    $data['ledgBank_id'] = $val->ledgBank_id;
+                    $data['rest_balance'] = $val->rest_balance - $ledLog->amount - $amount;
+                    array_push($arrayUpData, $data);
+                }
             } else {
-                $data['ledgBank_id'] = $val->ledgBank_id;
-                $data['rest_balance'] = $val->rest_balance - ($ledLog->amount - $amount);
-                array_push($arrayUpData, $data);
+                if ($val->trangaction_type == 'Dr.') {
+                    // For 'Dr.' (debit) transactions, subtract the original amount and add the new amount
+                    $data['ledgBank_id'] = $val->ledgBank_id;
+                    $data['rest_balance'] = $val->rest_balance + $ledLog->amount - $amount;
+                    array_push($arrayUpData, $data);
+                } else {
+                    // For 'Cr.' (credit) transactions, add the original amount and subtract the new amount;
+                    $data['ledgBank_id'] = $val->ledgBank_id;
+                    $data['rest_balance'] = $val->rest_balance + $ledLog->amount - $amount;
+                    array_push($arrayUpData, $data);
+                }
             }
 
         }

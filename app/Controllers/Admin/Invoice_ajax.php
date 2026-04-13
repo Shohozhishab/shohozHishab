@@ -77,7 +77,8 @@ class Invoice_ajax extends BaseController
 
             //Due calculation (start)
             $invoiceTable = DB()->table('invoice');
-            $invoiceDue = $invoiceTable->where('invoice_id', $id)->get()->getRow()->due;
+            $invoiceDueData = $invoiceTable->where('invoice_id', $id)->get()->getRow();
+            $invoiceDue = !empty($invoiceDueData)?$invoiceDueData->due:0;
 
             $ledgerTable = DB()->table('ledger');
             $rest_balance_count = $ledgerTable->where('invoice_id', $id)->where('trangaction_type', 'Cr.')->countAllResults();

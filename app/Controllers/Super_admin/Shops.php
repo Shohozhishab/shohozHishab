@@ -567,6 +567,12 @@ class Shops extends BaseController
         $services = DB()->table('services');
         $services->where('sch_id', $id)->delete();
 
+        $transactionLog = DB()->table('transaction_log');
+        $transactionLog->where('sch_id', $id)->delete();
+
+        $transactionEditLog = DB()->table('transaction_edit_log');
+        $transactionEditLog->where('sch_id', $id)->delete();
+
 
         $cash = array(
             'cash' => 0,

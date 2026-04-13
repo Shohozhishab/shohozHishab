@@ -69,7 +69,7 @@
                                         ?></td>
                                     <td><?php echo showWithCurrencySymbol($return->amount) ?></td>
                                     <td>
-                                        <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Invoice_ajax/view/'.$return->rtn_sale_id); ?>','<?php echo '/Admin/Invoice/view/'.$return->rtn_sale_id; ?>')" class="btn btn-warning btn-xs">View</a>
+                                        <a href="javascript:void(0)" onclick="showData('<?php echo site_url('/Admin/Return_sale_ajax/view/'.$return->rtn_sale_id); ?>','<?php echo '/Admin/Return_sale/view/'.$return->rtn_sale_id; ?>')" class="btn btn-warning btn-xs">View</a>
                                     </td>
                                 </tr>
                             <?php } ?>
