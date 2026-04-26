@@ -41,9 +41,14 @@
                                         <td><?php echo showWithCurrencySymbol($cash); ?></td>
                                     </tr>
 
+<!--                                    <tr>-->
+<!--                                        <td style="width: 50%;">Stock Amount</td>-->
+<!--                                        <td>--><?php //echo showWithCurrencySymbol($stockAmount); ?><!--</td>-->
+<!--                                    </tr>-->
+
                                     <tr>
-                                        <td style="width: 50%;">Stock Amount</td>
-                                        <td><?php echo showWithCurrencySymbol($stockAmount); ?></td>
+                                        <td style="width: 50%;">Purchase Balance</td>
+                                        <td><?php echo showWithCurrencySymbol($purchaseBalance); ?></td>
                                     </tr>
 
                                     <tr>
@@ -51,6 +56,8 @@
                                         <td><?php echo showWithCurrencySymbol($expensedata); ?></td>
                                     </tr>
                                 </table>
+
+
                                 <h5><b>Bank</b></h5>
 
                                 <table class="table table-bordered table-striped">
@@ -62,50 +69,56 @@
                                     <?php } ?>
                                 </table>
 
-                                <h5><b>Customers</b></h5>
+<!--                                <h5><b>Customers</b></h5>-->
+<!--                                <table class="table table-bordered table-striped" id="">-->
+<!--                                    --><?php //foreach ($customerData as $rowcus) {
+//                                        if ($rowcus->balance > 0) { ?>
+<!--                                            <tr>-->
+<!--                                                <td style="width: 50%;">--><?php //echo $rowcus->customer_name ?><!--</td>-->
+<!--                                                <td>--><?php //echo showWithCurrencySymbol($rowcus->balance) ?><!--</td>-->
+<!--                                            </tr>-->
+<!--                                        --><?php //}
+//                                    } ?>
+<!--                                </table>-->
+<!---->
+<!--                                <h5><b>Account Head</b></h5>-->
+<!--                                <table class="table table-bordered table-striped" id="">-->
+<!--                                    --><?php //foreach ($loanProData as $rowlon) {
+//                                        if ($rowlon->balance > 0) { ?>
+<!--                                            <tr>-->
+<!--                                                <td style="width: 50%;">--><?php //echo $rowlon->name ?><!--</td>-->
+<!--                                                <td>--><?php //echo showWithCurrencySymbol($rowlon->balance) ?><!--</td>-->
+<!--                                            </tr>-->
+<!--                                        --><?php //}
+//                                    } ?>
+<!--                                </table>-->
+<!---->
+<!--                                <h5><b>Suppliers</b></h5>-->
+<!--                                <table class="table table-bordered table-striped" id="">-->
+<!--                                    --><?php //foreach ($supplierData as $rowsup) {
+//                                        if ($rowsup->balance > 0) { ?>
+<!--                                            <tr>-->
+<!--                                                <td style="width: 50%;">--><?php //echo $rowsup->name ?><!--</td>-->
+<!--                                                <td>--><?php //echo showWithCurrencySymbol($rowsup->balance) ?><!--</td>-->
+<!--                                            </tr>-->
+<!--                                        --><?php //}
+//                                    } ?>
+<!--                                </table>-->
+<!---->
+<!--                                <h5><b>Employe </b></h5>-->
+<!--                                <table class="table table-bordered table-striped" id="">-->
+<!--                                    --><?php //foreach ($employee as $rowem) { ?>
+<!--                                        <tr>-->
+<!--                                            <td style="width: 50%;">--><?php //echo $rowem->name ?><!--</td>-->
+<!--                                            <td>--><?php //echo showWithCurrencySymbol($rowem->balance) ?><!--</td>-->
+<!--                                        </tr>-->
+<!--                                    --><?php //} ?>
+<!--                                </table>-->
                                 <table class="table table-bordered table-striped" id="">
-                                    <?php foreach ($customerData as $rowcus) {
-                                        if ($rowcus->balance > 0) { ?>
-                                            <tr>
-                                                <td style="width: 50%;"><?php echo $rowcus->customer_name ?></td>
-                                                <td><?php echo showWithCurrencySymbol($rowcus->balance) ?></td>
-                                            </tr>
-                                        <?php }
-                                    } ?>
-                                </table>
-
-                                <h5><b>Account Head</b></h5>
-                                <table class="table table-bordered table-striped" id="">
-                                    <?php foreach ($loanProData as $rowlon) {
-                                        if ($rowlon->balance > 0) { ?>
-                                            <tr>
-                                                <td style="width: 50%;"><?php echo $rowlon->name ?></td>
-                                                <td><?php echo showWithCurrencySymbol($rowlon->balance) ?></td>
-                                            </tr>
-                                        <?php }
-                                    } ?>
-                                </table>
-
-                                <h5><b>Suppliers</b></h5>
-                                <table class="table table-bordered table-striped" id="">
-                                    <?php foreach ($supplierData as $rowsup) {
-                                        if ($rowsup->balance > 0) { ?>
-                                            <tr>
-                                                <td style="width: 50%;"><?php echo $rowsup->name ?></td>
-                                                <td><?php echo showWithCurrencySymbol($rowsup->balance) ?></td>
-                                            </tr>
-                                        <?php }
-                                    } ?>
-                                </table>
-
-                                <h5><b>Employe </b></h5>
-                                <table class="table table-bordered table-striped" id="">
-                                    <?php foreach ($employee as $rowem) { ?>
-                                        <tr>
-                                            <td style="width: 50%;"><?php echo $rowem->name ?></td>
-                                            <td><?php echo showWithCurrencySymbol($rowem->balance) ?></td>
-                                        </tr>
-                                    <?php } ?>
+                                    <tr>
+                                        <td style="width: 50%;">Total Receivable</td>
+                                        <td style="display: flex;justify-content: space-between;"><?php echo showWithCurrencySymbol($allDue) ?> <a href="<?= base_url('Admin/Acquisition_due')?>">View</a></td>
+                                    </tr>
                                 </table>
 
                                 <table class="table table-bordered table-striped" id="">
@@ -122,10 +135,16 @@
                                         <td style="width: 50%;">Capital</td>
                                         <td><?php echo showWithCurrencySymbol($capitalcr); ?></td>
                                     </tr>
+<!--                                    <tr>-->
+<!--                                        <td style="width: 50%;">Profit</td>-->
+<!--                                        <td>--><?php //echo showWithCurrencySymbol($profit); ?><!--</td>-->
+<!--                                    </tr>-->
+
                                     <tr>
-                                        <td style="width: 50%;">Profit</td>
-                                        <td><?php echo showWithCurrencySymbol($profit); ?></td>
+                                        <td style="width: 50%;">Sale Balance</td>
+                                        <td><?php echo showWithCurrencySymbol($saleBalance); ?></td>
                                     </tr>
+
                                     <tr>
                                         <td style="width: 50%;">Vat</td>
                                         <td><?php echo showWithCurrencySymbol($vatEarn); ?></td>
@@ -138,40 +157,62 @@
 
                                 </table>
 
-                                <h5><b>Account Head</b></h5>
-                                <table class="table table-bordered table-striped" id="">
-                                    <?php foreach ($loanProData as $rowlonc) { if ($rowlonc->balance < 0) {  ?>
-                                        <tr>
-                                            <td style="width: 50%;"><?php echo $rowlonc->name ?></td>
-                                            <td><?php echo showWithCurrencySymbol($rowlonc->balance) ?></td>
-                                        </tr>
-                                    <?php }} ?>
-                                </table>
+<!--                                <h5><b>Account Head</b></h5>-->
+<!--                                <table class="table table-bordered table-striped" id="">-->
+<!--                                    --><?php //foreach ($loanProData as $rowlonc) { if ($rowlonc->balance < 0) {  ?>
+<!--                                        <tr>-->
+<!--                                            <td style="width: 50%;">--><?php //echo $rowlonc->name ?><!--</td>-->
+<!--                                            <td>--><?php //echo showWithCurrencySymbol($rowlonc->balance) ?><!--</td>-->
+<!--                                        </tr>-->
+<!--                                    --><?php //}} ?>
+<!--                                </table>-->
+<!---->
+<!--                                <h5><b>Suppliers</b></h5>-->
+<!--                                <table class="table table-bordered table-striped" id="">-->
+<!--                                    --><?php //foreach ($supplierData as $rowsupc) { if ($rowsupc->balance < 0) {  ?>
+<!--                                        <tr>-->
+<!--                                            <td style="width: 50%;">--><?php //echo $rowsupc->name ?><!--</td>-->
+<!--                                            <td>--><?php //echo showWithCurrencySymbol($rowsupc->balance) ?><!--</td>-->
+<!--                                        </tr>-->
+<!--                                    --><?php //}} ?>
+<!--                                </table>-->
+<!---->
+<!--                                <h5><b>Customers</b></h5>-->
+<!--                                <table class="table table-bordered table-striped" id="">-->
+<!--                                    --><?php //foreach ($customerData as $rowcusc) { if ($rowcusc->balance < 0) {  ?>
+<!--                                        <tr>-->
+<!--                                            <td style="width: 50%;">--><?php //echo $rowcusc->customer_name ?><!--</td>-->
+<!--                                            <td>--><?php //echo showWithCurrencySymbol($rowcusc->balance) ?><!--</td>-->
+<!--                                        </tr>-->
+<!--                                    --><?php //} } ?>
+<!--                                </table>-->
 
-                                <h5><b>Suppliers</b></h5>
                                 <table class="table table-bordered table-striped" id="">
-                                    <?php foreach ($supplierData as $rowsupc) { if ($rowsupc->balance < 0) {  ?>
-                                        <tr>
-                                            <td style="width: 50%;"><?php echo $rowsupc->name ?></td>
-                                            <td><?php echo showWithCurrencySymbol($rowsupc->balance) ?></td>
-                                        </tr>
-                                    <?php }} ?>
-                                </table>
-
-                                <h5><b>Customers</b></h5>
-                                <table class="table table-bordered table-striped" id="">
-                                    <?php foreach ($customerData as $rowcusc) { if ($rowcusc->balance < 0) {  ?>
-                                        <tr>
-                                            <td style="width: 50%;"><?php echo $rowcusc->customer_name ?></td>
-                                            <td><?php echo showWithCurrencySymbol($rowcusc->balance) ?></td>
-                                        </tr>
-                                    <?php } } ?>
+                                    <tr>
+                                        <td style="width: 50%;">Total Payable</td>
+                                        <td style="display: flex;justify-content: space-between"><?php echo showWithCurrencySymbol($totalAmo) ?> <a href="<?= base_url('Admin/Owe_amount')?>">View</a></td>
+                                    </tr>
                                 </table>
 
                                 <table class="table table-bordered table-striped" >
                                     <tr style="background-color: #decf77;">
                                         <td style="width: 50%;">Total</td>
                                         <td><?php echo showWithCurrencySymbol($totalCredit); ?></td>
+                                    </tr>
+                                </table>
+
+
+                                <?php $grossProfit = -$saleBalance - $purchaseBalance;?>
+                                <table class="table table-bordered table-striped" id="">
+                                    <tr>
+                                        <td style="width: 50%;">Gross Profit/Loss</td>
+                                        <td><?php echo showWithCurrencySymbol($grossProfit) ?></td>
+                                    </tr>
+                                </table>
+                                <table class="table table-bordered table-striped" id="">
+                                    <tr>
+                                        <td style="width: 50%;">Net Profit/Loss</td>
+                                        <td><?php echo showWithCurrencySymbol($grossProfit - $expensedata) ?></td>
                                     </tr>
                                 </table>
                             </div>

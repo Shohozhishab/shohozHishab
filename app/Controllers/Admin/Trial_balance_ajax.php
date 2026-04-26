@@ -53,8 +53,12 @@ class Trial_balance_ajax extends BaseController
             }
             // $purchasePri = $queryCash->row()->purchase_balance;
 
-            $stockAmount = $queryCash->getRow()->stockAmount;
-            $profit = $queryCash->getRow()->profit;
+//            $stockAmount = $queryCash->getRow()->stockAmount;
+//            $profit = $queryCash->getRow()->profit;
+            $stockAmount = 0;
+            $profit = 0;
+            $purchaseBalance = $queryCash->getRow()->purchase_balance;
+            $saleBalance = $queryCash->getRow()->sale_balance;
             // shop balance(end)
 
 
@@ -117,7 +121,7 @@ class Trial_balance_ajax extends BaseController
             $totalDue = $customerCash + $loanCash + $supplierCash;
 
 
-            $totalDebit = $totalDue + $cash + $bankCash + $stockAmount + $emplBal + $expense;
+            $totalDebit = $totalDue + $cash + $bankCash + $stockAmount + $emplBal + $expense + $purchaseBalance;
             // all debit (end)
 
 
@@ -180,7 +184,7 @@ class Trial_balance_ajax extends BaseController
             $serviceCharge = $shopsTable->where('sch_id', $shopId)->get()->getRow()->service_charge;
             //service charge
 
-            $totalCredit = $totalAmo + $capital + $profit + $vatEarn + $serviceCharge;
+            $totalCredit = $totalAmo + $capital + $profit + $vatEarn + $serviceCharge + $saleBalance;
 
             // all Credit(end)
 
@@ -209,7 +213,9 @@ class Trial_balance_ajax extends BaseController
                 'profit' => $profit,
                 'service_charge' => $serviceCharge,
                 'stockAmount' => $stockAmount,
-                'employee' => $employee
+                'employee' => $employee,
+                'saleBalance' => $saleBalance,
+                'purchaseBalance' => $purchaseBalance,
 
             );
 
